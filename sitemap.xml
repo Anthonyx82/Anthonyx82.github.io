@@ -6,7 +6,7 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.web82.es/html/SysAdmin/SMTP&DNS/smtp&dns.html</loc>
+    <loc>https://www.web82.es/html/SysAdmin/SMTP&amp;DNS/smtp&amp;dns.html</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.8</priority>
   </url>
@@ -158,6 +158,12 @@
   <url>
     <loc>https://www.web82.es/html/proyectosSysAdmin.html</loc>
     <lastmod>2026-11-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.web82.es/html/SysAdmin/mineopsdocker.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>

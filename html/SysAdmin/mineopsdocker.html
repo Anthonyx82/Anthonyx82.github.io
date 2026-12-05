@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Guía en español para montar tu propio «Aternos» en casa con Docker: Velocity, Pterodactyl y mapa Dynmap detrás de Traefik, un subdominio por servidor y un solo puerto abierto.">
+    <meta name="author" content="Antonio Martin Sosa">
+
+    <title>MineOpsDocker: Minecraft autoalojado con Velocity, Pterodactyl y Dynmap | Antonio Martin Sosa</title>
+
+    <link rel="stylesheet" href="../../css/bootstrap.purged.css?v=20261122b">
+    <link rel="stylesheet" href="../../css/unicons.css">
+
+    <!-- FAVICON -->
+    <link rel="icon" href="../../images/Yo/favicon.ico" type="image/x-icon">
+
+    <!-- MAIN STYLE -->
+    <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/tooplate-style.css?v=20261122b">
+    <link rel="canonical" href="https://www.web82.es/html/SysAdmin/mineopsdocker.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MineOpsDocker: tu propio «Aternos» en casa con Docker">
+    <meta property="og:description" content="Guía en español para montar tu propio «Aternos» en casa con Docker: Velocity, Pterodactyl y mapa Dynmap detrás de Traefik, un subdominio por servidor y un solo puerto abierto.">
+    <meta property="og:url" content="https://www.web82.es/html/SysAdmin/mineopsdocker.html">
+    <meta property="og:image" content="https://www.web82.es/images/project/mineops/mapa.webp">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "MineOpsDocker: tu propio «Aternos» en casa con Docker", "description": "Guía en español para montar tu propio «Aternos» en casa con Docker: Velocity, Pterodactyl y mapa Dynmap detrás de Traefik, un subdominio por servidor y un solo puerto abierto.", "inLanguage": "es", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/mineops/mapa.webp", "mainEntityOfPage": "https://www.web82.es/html/SysAdmin/mineopsdocker.html", "keywords": "Minecraft, servidor Minecraft, Docker, Pterodactyl, Velocity, Dynmap, Traefik, homelab, autoalojado, Aternos", "isBasedOn": "https://github.com/Anthonyx82/MineOpsDocker", "proficiencyLevel": "Intermediate"}</script>
+</head>
+
+<body>
+
+    <!-- MENU -->
+    <nav class="navbar navbar-expand-sm navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html"><i class='uil uil-user'></i>Antonio Martin</a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="lead navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a href="../../index.html#about" class="nav-link"><span data-hover="About">Sobre Mi</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../index.html#project" class="nav-link"><span
+                                data-hover="Projects">Proyectos</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../index.html#resume" class="nav-link"><span data-hover="Resume">Resumen</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../index.html#contact" class="nav-link"><span
+                                data-hover="Contact">Contactar</span></a>
+                    </li>
+                </ul>
+
+                <ul class="lead navbar-nav">
+                    <div class="color-mode">
+                        <i class="color-mode-icon"></i>
+                    </div>
+                </ul>
+            </div>
+        </div>
+    </nav>
+  <main>
+
+    <!-- FEATURES -->
+    <section class="resume py-5 d-lg-flex justify-content-center align-items-center" id="resume">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 col-md-10 mx-auto">
+                    <div class="text-center">
+                        <h1 class="mb-4">MineOpsDocker: tu propio «Aternos» en casa con Docker</h1>
+                        <p class="lead"><small>Minecraft autoalojado con Velocity, Pterodactyl y Dynmap detrás de Traefik · Diciembre de 2026</small></p>
+                    </div>
+                    <p class="lead text-justify">
+                        Hartos de las colas de Aternos y de abrir un puerto en el router por cada servidor, monté en mi
+                        homelab una <strong>red de Minecraft autoalojada</strong>: creo servidores desde una web (o desde el
+                        móvil), cada uno tiene <strong>su propio subdominio</strong> (<code>survival.tudominio.com</code>,
+                        <code>mods.tudominio.com</code>…) y todos los jugadores entran por <strong>un único puerto</strong>.
+                        Además, el mapa de cada mundo se ve por <strong>HTTPS</strong> aunque el servidor esté apagado.
+                    </p>
+                    <p class="lead text-justify">
+                        Lo he publicado como repositorio libre, listo para descargar y usar:
+                        <a href="https://github.com/Anthonyx82/MineOpsDocker" target="_blank" rel="noopener">github.com/Anthonyx82/MineOpsDocker</a>.
+                        Es el hermano de <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a>,
+                        el stack de <a href="inverso.html">proxy inverso y monitorización</a> que pone Traefik y los certificados.
+                        En esta guía te explico cómo funciona, por qué merece la pena y cómo ponerlo en marcha paso a paso.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/mineops-arquitectura.svg" class="img-fluid" width="900" height="520"
+                            alt="Diagrama de MineOpsDocker: los jugadores entran por el puerto 25565 a Velocity, que reparte a los servidores de Pterodactyl por una red interna; panel, wings y mapa van por HTTPS con Traefik">
+                        <figcaption><small>Arquitectura: un puerto para el juego y el 80/443 de Traefik para todo lo web.</small></figcaption>
+                    </figure>
+
+                    <div class="text-center"><h2 id="piezas">Las piezas</h2></div>
+                    <ul class="lead text-justify">
+                        <li><strong>Velocity</strong>: el proxy de Minecraft. Es la <strong>única entrada pública</strong>
+                            (puerto 25565). Mira con qué dominio se conecta cada jugador y lo manda al servidor correcto
+                            (<em>forced hosts</em>). Así ningún servidor queda expuesto a Internet.</li>
+                        <li><strong>Pterodactyl</strong> (panel + wings): la web para crear, arrancar, parar y configurar
+                            servidores. Cada servidor es un contenedor Docker con la RAM y el disco que le asignes, consola en
+                            vivo, gestor de archivos, copias y SFTP.</li>
+                        <li><strong>Dynmap</strong> servido por <strong>nginx</strong>: el mapa del mundo en el navegador. Si el
+                            servidor está encendido va en directo; si está apagado, muestra el último mapa guardado.</li>
+                        <li><strong>Traefik</strong>: proxy inverso con certificados de Let's Encrypt para el panel, wings y el mapa.</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="ventajas">Ventajas frente a lo de siempre</h2></div>
+                    <ul class="lead text-justify">
+                        <li><strong>Un solo puerto abierto</strong> en el router para todos los servidores, tengas 2 o 20.</li>
+                        <li><strong>Más seguro</strong>: los servidores solo escuchan en una red interna de Docker; desde fuera solo
+                            se llega a ellos a través de Velocity.</li>
+                        <li><strong>Direcciones bonitas</strong>: cada servidor tiene su subdominio y se entra <strong>sin poner puerto</strong>.</li>
+                        <li><strong>Como Aternos, pero tuyo</strong>: sin colas, sin límites de RAM y sin apagados por inactividad.</li>
+                        <li><strong>Todo desde la web y el móvil</strong>: crear servidores, ver la consola, descargar el mundo…</li>
+                        <li><strong>Automatización</strong>: al crear un servidor en el panel se publica solo su subdominio
+                            (en Velocity y, si quieres, en Cloudflare); al borrarlo se retira.</li>
+                        <li><strong>Reproducible</strong>: toda la configuración vive en Git con un <code>.env</code> de ejemplo. Si
+                            mañana pierdes el servidor, clonas el repo y vuelves a estar en marcha.</li>
+                    </ul>
+
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/mapa.webp" class="img-fluid rounded" width="1200" height="737" loading="lazy"
+                            alt="Mapa Dynmap de un servidor de Minecraft visto en el navegador por HTTPS">
+                        <figcaption><small>El mapa Dynmap por HTTPS, también disponible con el servidor apagado.</small></figcaption>
+                    </figure>
+
+                    <div class="text-center"><h2 id="requisitos">Qué necesitas</h2></div>
+                    <ul class="lead text-justify">
+                        <li>Un equipo Linux con <strong>Docker</strong> y <strong>docker compose v2</strong> (sirve un PC viejo; cuenta ~4 GB de RAM más la de cada servidor).</li>
+                        <li>Un <strong>dominio</strong> con registros DNS hacia tu IP pública: el raíz, <code>panel.</code>, <code>wings.</code> y <code>mapa.</code>.</li>
+                        <li>Abrir en el router el <strong>25565</strong> y el <strong>80/443</strong>.</li>
+                        <li>Un <strong>Traefik</strong> en la red Docker <code>web</code>. El de
+                            <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a> ya viene preparado.</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="instalacion">Instalación paso a paso</h2></div>
+                    <p class="lead text-justify">
+                        El repositorio trae un asistente, <code>mineops.sh</code>, que hace el trabajo pesado: crea el
+                        <code>.env</code> con contraseñas aleatorias, las carpetas de datos y las redes Docker.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">1. Descargar y preparar</span>
+                        <pre><code>git clone https://github.com/Anthonyx82/MineOpsDocker.git /opt/MineOpsDocker
+cd /opt/MineOpsDocker
+./mineops.sh init      # .env, carpetas y redes
+nano .env              # pon tus dominios: MC_DOMAIN, PANEL_DOMAIN, WINGS_DOMAIN, MAP_DOMAIN
+./mineops.sh up        # arranca Velocity, panel, wings y mapa
+./mineops.sh admin     # crea tu usuario administrador</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        En el primer arranque Velocity se prepara solo: descarga su <code>.jar</code>, crea
+                        <code>velocity.toml</code> a partir del ejemplo y genera su secreto de reenvío. Entra en
+                        <code>https://panel.tudominio.com</code> con el usuario que acabas de crear.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/panel.webp" class="img-fluid rounded" width="1200" height="750" loading="lazy"
+                            alt="Pantalla de acceso del panel de Pterodactyl">
+                        <figcaption><small>El panel de Pterodactyl detrás de Traefik, con HTTPS.</small></figcaption>
+                    </figure>
+                    <div class="code-demo">
+                        <span class="code-demo-title">2. Conectar el panel con wings (una sola vez)</span>
+                        <pre><code># En el panel: Admin → Locations → Create  (p. ej. "casa")
+# Admin → Nodes → Create:
+#   FQDN = wings.tudominio.com · Use SSL · Behind Proxy · Daemon Port 443 · SFTP 2022
+# Nodo → Configuration: copia el YAML a config.yml y:
+./mineops.sh wings-config config.yml
+# Nodo → Allocation: IP 172.24.0.1, puertos 25580-25609
+./mineops.sh eggs      # deja los eggs de Minecraft listos para Velocity</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        La clave está en la <strong>IP 172.24.0.1</strong>: es la puerta de enlace de la red interna, así que
+                        los servidores solo son visibles para Velocity. <code>./mineops.sh eggs</code> ajusta las plantillas de
+                        Paper, Purpur y Fabric para que acepten la EULA, usen el reenvío moderno de Velocity con su secreto,
+                        se creen sin <em>whitelist</em> y usen Java 25. Repítelo tras cada actualización del panel.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">3. Crear un servidor y darle subdominio</span>
+                        <pre><code># Panel → Admin → Servers → Create New: egg Paper, puerto 25580, 2 GB de RAM → arrancar
+# Subdominio automático (recomendado):
+#   en .env: PTERO_API_KEY (Application API, lectura) y, opcional, CF_API_TOKEN (Cloudflare)
+sudo cp extras/systemd/mineops-autodns.* /etc/systemd/system/
+sudo systemctl enable --now mineops-autodns.timer
+# Cada minuto publica nombre-del-servidor.tudominio.com en Velocity (y en el DNS)</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Los jugadores ya pueden entrar con <code>survival.tudominio.com</code>, sin puerto. Si prefieres no
+                        automatizarlo, basta con añadir el servidor y su dominio en <code>velocity.toml</code> y ejecutar
+                        <code>./mineops.sh reload</code>: Velocity recarga la configuración sin echar a nadie.
+                    </p>
+
+                    <div class="text-center"><h2 id="mapa">El mapa, siempre visible</h2></div>
+                    <p class="lead text-justify">
+                        Instala el plugin Dynmap en un servidor, indica en <code>DYNMAP_WEB_DIR</code> su carpeta web y activa
+                        <code>mineops-dynmap-cache.timer</code>. nginx sirve las teselas directamente del disco, pasa los datos
+                        en vivo al Dynmap interno y, si el servidor está apagado, responde con una copia guardada cada 30
+                        segundos. Resultado: <code>https://mapa.tudominio.com</code> funciona siempre.
+                    </p>
+
+                    <div class="text-center"><h2 id="portainer">Con Portainer y Git</h2></div>
+                    <p class="lead text-justify">
+                        Cada parte (<code>velocity/</code>, <code>pterodactyl/panel/</code>, <code>pterodactyl/wings/</code>,
+                        <code>dynmap-web/</code>) tiene su propio <code>docker-compose.yml</code>, así que puedes desplegarlas
+                        como <strong>stacks de Portainer desde el repositorio</strong> y actualizarlas con un clic. Copia las
+                        variables de tu <code>.env</code> en el stack y añade <code>MINEOPS_DIR</code> con la ruta de un clon del
+                        repo (Portainer CE no admite rutas relativas). Así lo tengo yo, incluso con alta disponibilidad: si mi
+                        servidor principal cae, un segundo equipo levanta Velocity y Pterodactyl con los servidores que estaban
+                        encendidos.
+                    </p>
+                    <figure class="text-center my-4">
+                        <a href="https://github.com/Anthonyx82/MineOpsDocker" target="_blank" rel="noopener">
+                        <img src="../../images/project/mineops/github.webp" class="img-fluid rounded" width="1200" height="938" loading="lazy"
+                            alt="Repositorio MineOpsDocker en GitHub con su README y su estructura de carpetas"></a>
+                        <figcaption><small>El repositorio, con instrucciones completas en el README.</small></figcaption>
+                    </figure>
+
+                    <div class="text-center"><h2 id="consejos">Consejos y problemas típicos</h2></div>
+                    <ul class="lead text-justify">
+                        <li><strong>Copias de seguridad</strong>: todo lo importante está en <code>MC_DATA</code>. Ojo con
+                            <code>pterodactyl/panel/app/.env</code>: contiene la <code>APP_KEY</code> del panel y sin ella no se
+                            pueden descifrar sus datos.</li>
+                        <li><strong>«Unable to connect … forwarding request»</strong>: al servidor le falta el reenvío de
+                            Velocity. Ejecuta <code>./mineops.sh eggs</code> y reinícialo.</li>
+                        <li><strong>«Outdated client/server»</strong>: la versión del juego del cliente no coincide con la del
+                            servidor (Velocity 4 admite de la 1.7.2 a la 26.x).</li>
+                        <li><strong>Clientes no premium</strong>: se puede activar (<code>online-mode = false</code>), pero
+                            entonces cualquiera puede usar cualquier nombre. Añade un plugin de login si el servidor es público.</li>
+                        <li><strong>No uses la última versión a ciegas</strong> con Java antiguo: Minecraft 26.x pide Java 25 (los
+                            eggs ya lo traen primero).</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="conclusion">Conclusión</h2></div>
+                    <p class="lead text-justify">
+                        Con un equipo que tengas por casa, Docker y una tarde, tienes un servicio de servidores de Minecraft
+                        mejor que muchos de pago: dominios propios, un solo puerto, HTTPS, mapa siempre visible y todo
+                        versionado en Git. El código es libre: descárgalo, úsalo y mejóralo en
+                        <a href="https://github.com/Anthonyx82/MineOpsDocker" target="_blank" rel="noopener">github.com/Anthonyx82/MineOpsDocker</a>.
+                        Si te sirve, una estrella en GitHub siempre se agradece.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+  </main>
+
+    <!-- FOOTER -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-12">
+                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2026
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  <script defer src="../../js/app.js?v=20261122b"></script>
+</body>
+
+</html>
