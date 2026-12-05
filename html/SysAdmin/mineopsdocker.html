@@ -113,6 +113,12 @@
                         <li><strong>Traefik</strong>: proxy inverso con certificados de Let's Encrypt para el panel, wings y el mapa.</li>
                     </ul>
 
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/ptero-inicio.webp" class="img-fluid rounded" width="1200" height="369" loading="lazy"
+                            alt="Panel de Pterodactyl con la lista de servidores de Minecraft, su dirección interna, CPU, RAM y disco">
+                        <figcaption><small>Panel de Pterodactyl: cada servidor con su dirección interna (172.24.0.1), RAM y disco.</small></figcaption>
+                    </figure>
+
                     <div class="text-center"><h2 id="ventajas">Ventajas frente a lo de siempre</h2></div>
                     <ul class="lead text-justify">
                         <li><strong>Un solo puerto abierto</strong> en el router para todos los servidores, tengas 2 o 20.</li>
@@ -182,6 +188,11 @@ nano .env              # pon tus dominios: MC_DOMAIN, PANEL_DOMAIN, WINGS_DOMAIN
                         Paper, Purpur y Fabric para que acepten la EULA, usen el reenvío moderno de Velocity con su secreto,
                         se creen sin <em>whitelist</em> y usen Java 25. Repítelo tras cada actualización del panel.
                     </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/ptero-nodo.webp" class="img-fluid rounded" width="1200" height="668" loading="lazy"
+                            alt="Asignaciones del nodo de wings en Pterodactyl: IP 172.24.0.1 con los puertos 25580 en adelante">
+                        <figcaption><small>Asignaciones del nodo: todos los puertos en 172.24.0.1, la red interna que solo ve Velocity.</small></figcaption>
+                    </figure>
                     <div class="code-demo">
                         <span class="code-demo-title">3. Crear un servidor y darle subdominio</span>
                         <pre><code># Panel → Admin → Servers → Create New: egg Paper, puerto 25580, 2 GB de RAM → arrancar
@@ -191,6 +202,16 @@ sudo cp extras/systemd/mineops-autodns.* /etc/systemd/system/
 sudo systemctl enable --now mineops-autodns.timer
 # Cada minuto publica nombre-del-servidor.tudominio.com en Velocity (y en el DNS)</code></pre>
                     </div>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/ptero-crear.webp" class="img-fluid rounded" width="1200" height="755" loading="lazy"
+                            alt="Formulario de creación de servidor en Pterodactyl: nombre, nodo, asignación por defecto 172.24.0.1:25580 y límites">
+                        <figcaption><small>Crear un servidor: nombre, nodo y el primer puerto libre de la red interna.</small></figcaption>
+                    </figure>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/ptero-consola.webp" class="img-fluid rounded" width="1200" height="791" loading="lazy"
+                            alt="Consola de un servidor de Minecraft en Pterodactyl con botones de arrancar, reiniciar y parar">
+                        <figcaption><small>Consola del servidor: arrancar, parar y escribir comandos desde el navegador o el móvil.</small></figcaption>
+                    </figure>
                     <p class="lead text-justify">
                         Los jugadores ya pueden entrar con <code>survival.tudominio.com</code>, sin puerto. Si prefieres no
                         automatizarlo, basta con añadir el servidor y su dominio en <code>velocity.toml</code> y ejecutar
@@ -220,6 +241,12 @@ sudo systemctl enable --now mineops-autodns.timer
                         <img src="../../images/project/mineops/github.webp" class="img-fluid rounded" width="1200" height="938" loading="lazy"
                             alt="Repositorio MineOpsDocker en GitHub con su README y su estructura de carpetas"></a>
                         <figcaption><small>El repositorio, con instrucciones completas en el README.</small></figcaption>
+                    </figure>
+
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/ptero-archivos.webp" class="img-fluid rounded" width="1200" height="791" loading="lazy"
+                            alt="Gestor de archivos de Pterodactyl con las carpetas del mundo y los plugins del servidor">
+                        <figcaption><small>Gestor de archivos: subir plugins, editar la configuración o comprimir y descargar el mundo.</small></figcaption>
                     </figure>
 
                     <div class="text-center"><h2 id="consejos">Consejos y problemas típicos</h2></div>
