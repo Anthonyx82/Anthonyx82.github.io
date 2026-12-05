@@ -4,10 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Este entorno ha sido diseñado para ofrecer una infraestructura escalable, segura y completamente monitorizada. Utilizando herramientas modernas de orquesta">
-    <meta name="author" content="">
+    <meta name="description" content="Guía con capturas reales para montar un proxy inverso Traefik con HTTPS automático y monitorización con Prometheus, Jaeger, Uptime Kuma y Glances, desplegado desde Git con Portainer.">
+    <meta name="author" content="Antonio Martin Sosa">
 
-    <title>Entorno para Servidor con Proxy Inverso y Monitorización Completa | Antonio Martin Sosa</title>
+    <title>BlackOpsDocker: proxy inverso con Traefik y monitorización completa | Antonio Martin Sosa</title>
 
     <link rel="stylesheet" href="../../css/bootstrap.purged.css?v=20261122b">
     <link rel="stylesheet" href="../../css/unicons.css">
@@ -18,6 +18,15 @@
     <!-- MAIN STYLE -->
     <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../../css/tooplate-style.css?v=20261122b">
+    <link rel="canonical" href="https://www.web82.es/html/SysAdmin/inverso.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="BlackOpsDocker: proxy inverso con Traefik y monitorización completa">
+    <meta property="og:description" content="Guía con capturas reales para montar un proxy inverso Traefik con HTTPS automático y monitorización con Prometheus, Jaeger, Uptime Kuma y Glances, desplegado desde Git con Portainer.">
+    <meta property="og:url" content="https://www.web82.es/html/SysAdmin/inverso.html">
+    <meta property="og:image" content="https://www.web82.es/images/project/blackops/traefik-dashboard.webp">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "BlackOpsDocker: proxy inverso con Traefik y monitorización completa", "description": "Guía con capturas reales para montar un proxy inverso Traefik con HTTPS automático y monitorización con Prometheus, Jaeger, Uptime Kuma y Glances, desplegado desde Git con Portainer.", "inLanguage": "es", "datePublished": "2025-01-15", "dateModified": "2026-12-05", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/blackops/traefik-dashboard.webp", "mainEntityOfPage": "https://www.web82.es/html/SysAdmin/inverso.html", "keywords": "Traefik, proxy inverso, Docker, Prometheus, Jaeger, Uptime Kuma, Glances, Portainer, homelab, Let's Encrypt, monitorización", "isBasedOn": "https://github.com/Anthonyx82/BlackOpsDocker", "proficiencyLevel": "Intermediate"}</script>
 </head>
 
 <body>
@@ -62,141 +71,200 @@
     </nav>
   <main>
 
-    <!-- FEATURES -->
     <section class="resume py-5 d-lg-flex justify-content-center align-items-center" id="resume">
         <div class="container">
             <div class="row">
                 <div class="col-lg-10 col-md-10 mx-auto">
                     <div class="text-center">
-                        <h2 class="mb-4">Entorno para Servidor con Proxy Inverso y Monitorización Completa</h2>
+                        <h1 class="mb-4">BlackOpsDocker: proxy inverso con Traefik y monitorización completa</h1>
+                        <p class="lead"><small>Traefik, Prometheus, Jaeger, Uptime Kuma, Glances y Portainer en un solo stack · Actualizado en diciembre de 2026</small></p>
                     </div>
                     <p class="lead text-justify">
-                        Este entorno ha sido diseñado para ofrecer una infraestructura escalable, segura y completamente
-                        monitorizada.
-                        Utilizando herramientas modernas de orquestación, proxies inversos y monitoreo de métricas y
-                        trazas, garantizamos un funcionamiento eficiente y seguro para todos los servicios desplegados.
+                        Todo lo que publico en mi servidor (esta web, las APIs, la tienda, el panel y el mapa de Minecraft…)
+                        entra por <strong>un único punto</strong>: un proxy inverso con <strong>HTTPS automático</strong> que reparte
+                        cada petición a su contenedor según el subdominio. Alrededor de él hay un sistema de monitorización que me
+                        dice <strong>qué tráfico llega</strong>, <strong>cuánto tarda cada petición</strong>, <strong>si algo se ha caído</strong>
+                        y <strong>cómo va el hardware</strong>, y me avisa por Telegram.
+                    </p>
+                    <p class="lead text-justify">
+                        Está publicado como repositorio libre:
+                        <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">github.com/Anthonyx82/BlackOpsDocker</a>.
+                        Es la base sobre la que funcionan mis demás proyectos, como
+                        <a href="mineopsdocker.html">MineOpsDocker</a> (Minecraft autoalojado). En esta guía explico cada pieza
+                        con capturas reales y cómo montarlo desde cero.
                     </p>
 
-                    <div class="text-center">
-                        <h3 id="traefik">Traefik: Proxy Inverso y Gestión de SSL</h3>
-                    </div>
-                    <p class="lead text-justify">
-                        Traefik es un proxy inverso y balanceador de carga moderno que permite gestionar el tráfico de
-                        múltiples servicios con facilidad.
-                        Se encarga de enrutar las peticiones HTTP/HTTPS hacia el servicio adecuado, permitiendo también
-                        la gestión automática de certificados SSL para conexiones seguras.
-                        Es ideal para arquitecturas microservicios debido a su integración sencilla con Docker.
-                    </p>
-                    <ul class="lead text-justify">
-                        <li>- Funcionalidades clave: balanceo de carga, soporte para múltiples protocolos (HTTP, HTTPS,
-                            TCP), integración con Docker.</li>
-                        <li>- Documentación oficial:
-                            <a class="lead" href="https://doc.traefik.io/traefik/">Ver documentación de Traefik</a>
-                        </li><br>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/blackops/arquitectura.svg" class="img-fluid" width="900" height="540"
+                            alt="Diagrama de BlackOpsDocker: Internet entra por los puertos 80 y 443 a Traefik, que reparte a la red Docker web; Traefik envía métricas a Prometheus y trazas a Jaeger; Uptime Kuma y Glances vigilan; Portainer despliega desde GitHub">
+                        <figcaption><small>Arquitectura: solo Traefik publica puertos; todo lo demás vive en la red interna <code>web</code>.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="indice">Contenido</h2>
+                    <ul class="lead">
+                        <li><a href="#traefik">Traefik: proxy inverso y certificados</a></li>
+                        <li><a href="#prometheus">Prometheus: métricas</a></li>
+                        <li><a href="#jaeger">Jaeger: trazas</a></li>
+                        <li><a href="#kuma">Uptime Kuma: disponibilidad y avisos</a></li>
+                        <li><a href="#glances">Glances: el hardware en tiempo real</a></li>
+                        <li><a href="#portainer">Portainer: todo desplegado desde Git</a></li>
+                        <li><a href="#instalar">Puesta en marcha desde cero</a></li>
+                        <li><a href="#seguridad">Seguridad</a></li>
                     </ul>
 
-                    <div class="text-center">
-                        <h3 id="docker">Docker y Docker Compose: Orquestación de Servicios</h3>
-                    </div>
+                    <h2 class="mt-5 mb-3" id="traefik">Traefik: proxy inverso y certificados</h2>
                     <p class="lead text-justify">
-                        Docker permite empaquetar aplicaciones y sus dependencias en contenedores ligeros, aislados y
-                        portables. Con Docker Compose, podemos definir y correr múltiples contenedores de manera
-                        sencilla usando un solo archivo de configuración.
-                        Esta herramienta facilita la gestión de la infraestructura y la automatización del despliegue de
-                        servicios.
+                        <strong>Traefik 3</strong> es el único contenedor que abre puertos al exterior (80 y 443). Lee los
+                        contenedores de Docker y, cuando uno lleva la etiqueta <code>traefik.enable=true</code>, crea su ruta y pide
+                        su certificado a <strong>Let's Encrypt</strong> sin que yo haga nada. Para publicar una web nueva solo hay que
+                        unirla a la red <code>web</code> y añadirle cuatro labels:
                     </p>
-                    <ul class="lead text-justify">
-                        <li>- Funcionalidades clave: creación de contenedores, gestión de redes y volúmenes,
-                            orquestación de múltiples servicios con Compose.</li>
-                        <li>- Documentación oficial:
-                            <a class="lead" href="https://docs.docker.com/">Ver documentación de Docker</a>
-                        </li>
-                        <li>- Guía sobre Docker Compose:
-                            <a class="lead" href="https://docs.docker.com/compose/">Ver documentación de Docker
-                                Compose</a>
-                        </li><br>
+                    <ul class="lead">
+                        <li><code>traefik.http.routers.miweb.rule=Host(`miweb.tudominio.com`)</code></li>
+                        <li><code>traefik.http.routers.miweb.entrypoints=websecure</code></li>
+                        <li><code>traefik.http.routers.miweb.tls.certresolver=myresolver</code></li>
+                        <li><code>traefik.http.services.miweb.loadbalancer.server.port=80</code></li>
                     </ul>
-
-                    <div class="text-center">
-                        <h3 id="prometheus">Prometheus: Monitorización de Métricas</h3>
-                    </div>
                     <p class="lead text-justify">
-                        Prometheus es una herramienta de monitorización que permite recolectar y almacenar métricas en
-                        tiempo real. Su arquitectura basada en scraping de métricas facilita la integración con muchos
-                        sistemas y servicios.
-                        Es ampliamente utilizado para monitorizar aplicaciones y servidores en entornos dinámicos.
+                        Ahora mismo gestiona <strong>28 rutas</strong>, 22 servicios y 27 certificados, todos en verde:
                     </p>
-                    <ul class="lead text-justify">
-                        <li>- Funcionalidades clave: almacenamiento de métricas, alertas personalizadas, integración con
-                            Grafana para visualización.</li>
-                        <li>- Documentación oficial:
-                            <a class="lead" href="https://prometheus.io/docs/introduction/overview/">Ver documentación
-                                de Prometheus</a>
-                        </li><br>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/blackops/traefik-dashboard.webp" class="img-fluid rounded" width="1200" height="791" loading="lazy"
+                            alt="Dashboard de Traefik 3.8 con los entrypoints 80, 443 y 8082, y 28 routers, 22 servicios y 8 middlewares sin errores">
+                        <figcaption><small>Dashboard de Traefik: entrypoints web (:80), websecure (:443) y metrics (:8082).</small></figcaption>
+                    </figure>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/blackops/traefik-routers.webp" class="img-fluid rounded" width="1200" height="791" loading="lazy"
+                            alt="Lista de routers HTTP de Traefik: cada dominio y ruta con su servicio, entrypoint websecure y TLS">
+                        <figcaption><small>Cada router es un dominio (o dominio + ruta) apuntando a un contenedor. El escudo indica TLS.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Los <strong>middlewares</strong> se aplican por ruta: <em>basicauth</em> para los paneles de administración,
+                        redirecciones (de <code>web82.es</code> a <code>www</code> y de HTTP a HTTPS) y <em>stripprefix</em>.
+                        Otros ajustes útiles del <code>traefik.yml</code>:
+                    </p>
+                    <ul class="lead">
+                        <li><code>exposedByDefault: false</code>: nada se publica por accidente.</li>
+                        <li><code>api.insecure: false</code>: el dashboard solo por HTTPS y con contraseña.</li>
+                        <li><code>readTimeout: 3600s</code> en <code>websecure</code>, para subir ficheros grandes sin cortes.</li>
+                        <li>Access log en fichero, rotado con <em>logrotate</em> para que no llene el disco.</li>
                     </ul>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/blackops/traefik-middlewares.webp" class="img-fluid rounded" width="1200" height="439" loading="lazy"
+                            alt="Middlewares HTTP de Traefik: basicauth para dashboard, Glances, Jaeger, Prometheus y MDRapidos, redirectscheme, redirectregex y stripprefix">
+                        <figcaption><small>Middlewares: autenticación, redirecciones y reescritura de rutas.</small></figcaption>
+                    </figure>
 
-                    <div class="text-center">
-                        <h3 id="jaeger">Jaeger: Distributed Tracing</h3>
-                    </div>
+                    <h2 class="mt-5 mb-3" id="prometheus">Prometheus: métricas</h2>
                     <p class="lead text-justify">
-                        Jaeger es una herramienta para trazado distribuido (distributed tracing) que permite rastrear
-                        las solicitudes a través de microservicios. Ayuda a visualizar cómo fluye el tráfico y detectar
-                        cuellos de botella en las aplicaciones.
-                        Es muy útil para depurar y optimizar el rendimiento de sistemas distribuidos.
+                        Traefik expone sus métricas en un entrypoint interno (<code>:8082</code>, no accesible desde fuera) y
+                        <strong>Prometheus</strong> las recoge cada 15 segundos. Con eso sé cuántas peticiones recibe cada servicio,
+                        con qué códigos de respuesta y cuánto tardan. Por ejemplo, las peticiones por segundo de cada web en las
+                        últimas 6 horas:
                     </p>
-                    <ul class="lead text-justify">
-                        <li>- Funcionalidades clave: trazado de peticiones a través de múltiples servicios,
-                            visualización de latencia y errores.</li>
-                        <li>- Documentación oficial:
-                            <a class="lead" href="https://www.jaegertracing.io/docs/">Ver documentación de Jaeger</a>
-                        </li><br>
+                    <p class="lead text-center"><code>sum by (service) (rate(traefik_service_requests_total[5m]))</code></p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/blackops/prometheus-grafica.webp" class="img-fluid rounded" width="1200" height="791" loading="lazy"
+                            alt="Gráfica de Prometheus con las peticiones por segundo de cada servicio de Traefik en las últimas 6 horas">
+                        <figcaption><small>Peticiones por segundo por servicio: se ven los picos de cada web.</small></figcaption>
+                    </figure>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/blackops/prometheus-targets.webp" class="img-fluid rounded" width="1200" height="255" loading="lazy"
+                            alt="Prometheus Target health: el objetivo traefik:8082/metrics en estado UP">
+                        <figcaption><small>Objetivos de Prometheus: Traefik en estado UP.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="jaeger">Jaeger: trazas</h2>
+                    <p class="lead text-justify">
+                        Las métricas dicen <em>cuánto</em>; las trazas dicen <em>qué pasó</em> en cada petición. Traefik envía una
+                        traza por petición a <strong>Jaeger</strong> mediante <strong>OpenTelemetry</strong> (OTLP por HTTP,
+                        <code>jaeger:4318</code>). Así puedo buscar las peticiones lentas o con error y ver en qué tramo se fue el tiempo.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/blackops/jaeger-trazas.webp" class="img-fluid rounded" width="1200" height="791" loading="lazy"
+                            alt="Jaeger UI buscando trazas del servicio traefik en la última hora, con la gráfica de duraciones y la lista de peticiones GET">
+                        <figcaption><small>Jaeger: cada punto es una petición; arriba destacan las que tardaron más.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="kuma">Uptime Kuma: disponibilidad y avisos</h2>
+                    <p class="lead text-justify">
+                        <strong>Uptime Kuma</strong> comprueba cada minuto las webs (HTTP), los puertos (como el de Minecraft) y los
+                        contenedores de Docker. Si algo falla me avisa por <strong>Telegram</strong>, y además publica una
+                        <a href="https://status.web82.es/status/monitorizacion" target="_blank" rel="noopener">página de estado pública</a>
+                        con el historial y los días que quedan para que caduque cada certificado.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/blackops/kuma-estado.webp" class="img-fluid rounded" width="860" height="800" loading="lazy"
+                            alt="Página de estado de Uptime Kuma: todos los sistemas operativos, con el mapa de Minecraft, Velocity y las webs, su porcentaje de disponibilidad y la caducidad del certificado">
+                        <figcaption><small>Página de estado: disponibilidad por servicio y caducidad de los certificados.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="glances">Glances: el hardware en tiempo real</h2>
+                    <p class="lead text-justify">
+                        <strong>Glances</strong> muestra en el navegador lo que haría <code>htop</code> en una terminal: CPU, RAM,
+                        carga, discos del RAID, red, temperaturas y el consumo de <strong>cada contenedor</strong>. Va con
+                        <code>pid: host</code> y el socket de Docker en solo lectura. Detalle importante: desde la versión 5 escucha
+                        solo en <code>127.0.0.1</code>, así que hay que arrancarlo con <code>-w -B 0.0.0.0</code> para que Traefik le llegue.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/blackops/glances.webp" class="img-fluid rounded" width="1200" height="791" loading="lazy"
+                            alt="Glances 5 en el navegador: CPU Xeon X5560 al 3 %, 134 GB de RAM, discos, sensores y la lista de contenedores con su CPU y memoria">
+                        <figcaption><small>Glances: el servidor (Xeon X5560, 134 GB de RAM) y sus contenedores.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="portainer">Portainer: todo desplegado desde Git</h2>
+                    <p class="lead text-justify">
+                        Cada proyecto del servidor tiene su repositorio en GitHub y se despliega como un <strong>stack</strong> de
+                        <strong>Portainer</strong> desde ese repositorio. Actualizar es hacer <em>push</em> y pulsar
+                        <em>Pull and redeploy</em>. BlackOpsDocker también es un stack de Git y el propio Portainer va dentro de él:
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/blackops/portainer-blackopsdocker.webp" class="img-fluid rounded" width="1200" height="1098" loading="lazy"
+                            alt="Portainer: detalle del stack blackopsdocker gestionado por Git desde el repositorio BlackOpsDocker, con sus contenedores Traefik, Prometheus, Jaeger, Glances, Portainer y el bot de Telegram en ejecución">
+                        <figcaption><small>El stack <code>blackopsdocker</code> en Portainer, «Managed by Git», con sus contenedores.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        El truco: Portainer no puede redesplegarse a sí mismo, porque se pararía a mitad. Para eso está el script
+                        <code>scripts/redeploy-blackopsdocker</code>, que arranca un <strong>Portainer temporal</strong>, quita el principal,
+                        despliega el stack desde GitHub con las mismas variables y borra el temporal. El Portainer principal vuelve con
+                        todos sus datos y sigue gestionando el stack. Cómo crear un stack desde Git paso a paso está explicado, con
+                        capturas, en la <a href="mineopsdocker.html#portainer">guía de MineOpsDocker</a>.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="instalar">Puesta en marcha desde cero</h2>
+                    <p class="lead text-justify">
+                        Necesitas Docker con Compose v2, un dominio con los subdominios apuntando a tu IP y los puertos 80 y 443
+                        redirigidos al servidor. El README del repositorio tiene todos los comandos; en resumen:
+                    </p>
+                    <ol class="lead">
+                        <li>Clona el repositorio en <code>/mnt/raid0/BlackOpsDocker</code> (o cambia los <code>device:</code> de los volúmenes).</li>
+                        <li>Crea la red y el fichero de certificados: <code>docker network create web</code> y
+                            <code>touch traefik/acme.json &amp;&amp; chmod 600 traefik/acme.json</code>.</li>
+                        <li><code>cp .env.example .env</code> y rellénalo. Las contraseñas de los paneles se generan con
+                            <code>htpasswd -nbB usuario 'contraseña'</code>.</li>
+                        <li>Cambia el dominio en los <code>Host(...)</code> y tu email en <code>traefik/traefik.yml</code>.</li>
+                        <li>Primer arranque a mano: <code>docker compose up -d</code>. Entra en Portainer y crea el administrador en menos de 5 minutos.</li>
+                        <li>Da de alta el stack en Portainer desde el repositorio (<em>Repository</em>, rama <code>refs/heads/main</code>,
+                            <code>docker-compose.yml</code> y <em>Load variables from .env file</em>) y, a partir de ahí, actualiza con el script.</li>
+                        <li>En Uptime Kuma, crea los monitores, la notificación de Telegram y la página de estado.</li>
+                    </ol>
+
+                    <h2 class="mt-5 mb-3" id="seguridad">Seguridad</h2>
+                    <ul class="lead">
+                        <li>Solo los puertos <strong>80 y 443</strong> están abiertos. Prometheus, Jaeger, Glances, Portainer y las métricas solo se ven dentro de la red <code>web</code> o a través de Traefik.</li>
+                        <li>Los paneles de administración piden usuario y contraseña (hash bcrypt) y van siempre por HTTPS.</li>
+                        <li>Los secretos viven en <code>.env</code>, que no se sube a Git; el repositorio incluye un <code>.env.example</code> comentado.</li>
+                        <li>Un servidor de reserva con IP virtual (keepalived) toma el relevo si el principal cae.</li>
                     </ul>
-
-                    <div class="text-center">
-                        <h3 id="kuma">Uptime Kuma: Monitorización de Disponibilidad</h3>
-                    </div>
                     <p class="lead text-justify">
-                        Uptime Kuma es una herramienta de monitorización que permite verificar la disponibilidad de los
-                        servicios y las aplicaciones a través de pings y peticiones HTTP.
-                        Además de mostrar el estado en tiempo real, genera un historial de tiempos de inactividad para
-                        un análisis posterior.
+                        El bastionado del propio servidor (SSH, cortafuegos, protección ante bots) lo explico en el apartado de
+                        <a href="../ciberseguridad/proteccionServidor/proteccionServidor.html">ciberseguridad</a>.
                     </p>
-                    <ul class="lead text-justify">
-                        <li>- Funcionalidades clave: monitorización de estado, alertas por correo electrónico y Slack,
-                            fácil integración en Docker.</li>
-                        <li>- Documentación oficial:
-                            <a class="lead" href="https://github.com/louislam/uptime-kuma">Ver repositorio de Uptime
-                                Kuma</a>
-                        </li><br>
-                    </ul>
 
-                    <div class="text-center">
-                        <h3 id="glances">Glances: Monitorización del Rendimiento del Servidor</h3>
+                    <div class="text-center mt-5">
+                        <a class="btn custom-btn custom-btn-bg custom-btn-link" href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">
+                            <i class="uil uil-github"></i> Ver BlackOpsDocker en GitHub</a>
                     </div>
-                    <p class="lead text-justify">
-                        Glances es una herramienta de monitorización en tiempo real que muestra el estado de los
-                        recursos del servidor, como la CPU, la memoria, el disco, las redes, etc.
-                        Es útil para tener una visión general rápida de cómo está funcionando el servidor sin
-                        sobrecargar la interfaz de usuario.
-                    </p>
-                    <ul class="lead text-justify">
-                        <li>- Funcionalidades clave: monitorización de recursos del sistema, informes en tiempo real,
-                            integración con interfaces web.</li>
-                        <li>- Documentación oficial:
-                            <a class="lead" href="https://nicolargo.github.io/glances/">Ver documentación de Glances</a>
-                        </li><br>
-                    </ul>
-
-                    <div class="text-center">
-                        <h3 id="glances">Seguridad y Accesos</h3>
-                    </div>
-                    <p class="lead text-justify">
-                        Y llegamos a la parte más impotante de la estructura y es su seguridad, donde buscamos, que
-                        nadie
-                        pueda acceder al servidor, que nos podamos proteger ante ataques de bots, y proteger rutas de
-                        administracion. Todo esto lo explico en mi apartado de <a class="lead"
-                            href="../ciberseguridad/proteccionServidor/proteccionServidor.html"> ciberseguridad.</a>
-                    </p>
                 </div>
             </div>
         </div>
@@ -208,7 +276,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-12">
-                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2025
+                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2026
                     </p>
                 </div>
             </div>

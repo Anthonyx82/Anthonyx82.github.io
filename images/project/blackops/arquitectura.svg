@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Arquitectura de BlackOpsDocker</title>
+  <desc>Internet entra por los puertos 80 y 443 a Traefik, que reparte por subdominio a los servicios de la red Docker web. Traefik envía métricas a Prometheus y trazas a Jaeger. Uptime Kuma vigila los servicios y avisa por Telegram. Glances muestra el host y Portainer despliega todos los stacks desde GitHub.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b7f"/></marker>
+    <style>
+      .box{rx:12;stroke-width:2}
+      .t{font-size:17px;font-weight:700;fill:#1d2733}
+      .s{font-size:13px;fill:#3c4a5a}
+      .l{stroke:#5b6b7f;stroke-width:2;fill:none;marker-end:url(#a)}
+      .d{stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect width="900" height="540" fill="#f7f9fc"/>
+  <!-- Internet -->
+  <rect class="box" x="30" y="210" width="150" height="90" fill="#e8eef7" stroke="#7a8ca5"/>
+  <text class="t" x="105" y="248" text-anchor="middle">Internet</text>
+  <text class="s" x="105" y="270" text-anchor="middle">puertos 80 / 443</text>
+  <!-- Traefik -->
+  <rect class="box" x="250" y="180" width="190" height="150" fill="#e3f4fb" stroke="#24a1c1"/>
+  <text class="t" x="345" y="215" text-anchor="middle">Traefik 3</text>
+  <text class="s" x="345" y="240" text-anchor="middle">proxy inverso</text>
+  <text class="s" x="345" y="260" text-anchor="middle">HTTPS Let's Encrypt</text>
+  <text class="s" x="345" y="280" text-anchor="middle">basic auth · redirecciones</text>
+  <text class="s" x="345" y="300" text-anchor="middle">labels de Docker</text>
+  <path class="l" d="M180 255H246"/>
+  <!-- Apps -->
+  <rect class="box" x="520" y="30" width="350" height="110" fill="#eef7ee" stroke="#4c9f50"/>
+  <text class="t" x="695" y="62" text-anchor="middle">Red Docker «web»</text>
+  <text class="s" x="695" y="88" text-anchor="middle">webs, APIs, Minecraft (mapa, panel)…</text>
+  <text class="s" x="695" y="110" text-anchor="middle">cada stack se une a la red y pone sus labels</text>
+  <path class="l" d="M440 215C480 160 480 100 516 90"/>
+  <!-- Prometheus -->
+  <rect class="box" x="520" y="170" width="165" height="80" fill="#fdf0e8" stroke="#e6522c"/>
+  <text class="t" x="602" y="203" text-anchor="middle">Prometheus</text>
+  <text class="s" x="602" y="226" text-anchor="middle">métricas :8082</text>
+  <path class="l" d="M440 240H516"/>
+  <!-- Jaeger -->
+  <rect class="box" x="705" y="170" width="165" height="80" fill="#e7f6f6" stroke="#17a2a2"/>
+  <text class="t" x="787" y="203" text-anchor="middle">Jaeger</text>
+  <text class="s" x="787" y="226" text-anchor="middle">trazas OTLP :4318</text>
+  <path class="l d" d="M440 275C560 290 700 285 760 254"/>
+  <!-- Kuma -->
+  <rect class="box" x="520" y="290" width="165" height="90" fill="#eaf8ef" stroke="#5cdd8b"/>
+  <text class="t" x="602" y="323" text-anchor="middle">Uptime Kuma</text>
+  <text class="s" x="602" y="346" text-anchor="middle">disponibilidad</text>
+  <text class="s" x="602" y="366" text-anchor="middle">avisos a Telegram</text>
+  <!-- Glances -->
+  <rect class="box" x="705" y="290" width="165" height="90" fill="#eef0f3" stroke="#6c7a89"/>
+  <text class="t" x="787" y="323" text-anchor="middle">Glances</text>
+  <text class="s" x="787" y="346" text-anchor="middle">CPU, RAM, discos</text>
+  <text class="s" x="787" y="366" text-anchor="middle">y contenedores</text>
+  <!-- Portainer -->
+  <rect class="box" x="250" y="410" width="620" height="100" fill="#e9f0fb" stroke="#13bef9"/>
+  <text class="t" x="560" y="444" text-anchor="middle">Portainer CE + agente</text>
+  <text class="s" x="560" y="468" text-anchor="middle">despliega cada stack desde su repositorio de GitHub («Pull and redeploy»)</text>
+  <text class="s" x="560" y="490" text-anchor="middle">el propio stack BlackOpsDocker se redespliega con un Portainer temporal</text>
+  <path class="l d" d="M345 410V334"/>
+  <!-- GitHub -->
+  <rect class="box" x="30" y="420" width="150" height="80" fill="#eef0f3" stroke="#24292f"/>
+  <text class="t" x="105" y="455" text-anchor="middle">GitHub</text>
+  <text class="s" x="105" y="477" text-anchor="middle">un repo por stack</text>
+  <path class="l" d="M180 460H246"/>
+</svg>
