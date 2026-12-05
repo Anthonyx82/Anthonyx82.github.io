@@ -1,5 +1,6 @@
 # Currículum https://www.web82.es servido desde casa (nginx + Traefik). Stack de Portainer desde este repositorio.
 # GitHub Pages sigue publicando el mismo repositorio como respaldo (failover de www en serverM).
+name: web82-www   # mismo nombre de proyecto que el stack de Portainer (también con docker compose a mano)
 services:
   web:
     image: nginx:stable-alpine
