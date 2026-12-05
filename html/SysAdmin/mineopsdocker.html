@@ -218,6 +218,46 @@ sudo systemctl enable --now mineops-autodns.timer
                         <code>./mineops.sh reload</code>: Velocity recarga la configuración sin echar a nadie.
                     </p>
 
+                    <div class="text-center"><h2 id="jugar">Entrar a jugar</h2></div>
+                    <p class="lead text-justify">
+                        En Minecraft ve a <strong>Multijugador → Añadir servidor</strong> y escribe el dominio del servidor,
+                        por ejemplo <code>survival.tudominio.com</code>, <strong>sin puerto</strong>. Gracias a que Velocity
+                        pasa la información de cada servidor (<code>ping-passthrough</code>), en la lista sale el
+                        <strong>icono, la descripción y los jugadores de ese servidor</strong>, no los del proxy.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/mc-lista.webp" class="img-fluid rounded" width="1200" height="676" loading="lazy"
+                            alt="Lista multijugador de Minecraft con dos servidores servidos por Velocity, cada uno con su icono y descripción">
+                        <figcaption><small>Dos servidores en la lista multijugador, cada uno con su icono y su descripción, los dos por el mismo puerto.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Cada servidor es un mundo completamente separado con su propia versión: uno puede ir en 1.18.2 y
+                        otro en la última. Velocity 4 admite clientes de la 1.7.2 a la 26.x; lo que importa es que tu
+                        cliente coincida con la versión del servidor al que entras.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/mc-juego.webp" class="img-fluid rounded" width="1200" height="676" loading="lazy"
+                            alt="Jugador dentro de un servidor de Minecraft 1.18.2 alojado en casa con MineOpsDocker">
+                        <figcaption><small>Dentro del servidor, entrando por su subdominio a través de Velocity.</small></figcaption>
+                    </figure>
+                    <div class="text-center"><h3 id="nopremium">¿Y con un launcher no premium (TLauncher)?</h3></div>
+                    <p class="lead text-justify">
+                        Si tus amigos usan <strong>TLauncher</strong> u otro launcher sin cuenta oficial de Microsoft, pon
+                        <code>online-mode = false</code> en <code>velocity.toml</code> y <code>PROXY_ONLINE_MODE=false</code>
+                        en el <code>.env</code>, y ejecuta <code>./mineops.sh reload</code> y <code>./mineops.sh eggs</code>.
+                        En TLauncher basta con escribir un nombre de usuario, elegir la versión del servidor e
+                        <strong>Instalar/Jugar</strong>; después, en Multijugador, añades el dominio igual que arriba.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/tlauncher.webp" class="img-fluid rounded" width="1030" height="642" loading="lazy"
+                            alt="Ventana de TLauncher con el nombre de usuario y el selector de versión de Minecraft">
+                        <figcaption><small>TLauncher: nombre de usuario, versión del servidor y a jugar.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        ⚠ Sin comprobación de cuentas, cualquiera puede entrar con cualquier nombre (también el de un
+                        administrador). Si el servidor es público, añade un plugin de login con contraseña.
+                    </p>
+
                     <div class="text-center"><h2 id="mapa">El mapa, siempre visible</h2></div>
                     <p class="lead text-justify">
                         Instala el plugin Dynmap en un servidor, indica en <code>DYNMAP_WEB_DIR</code> su carpeta web y activa
@@ -226,15 +266,63 @@ sudo systemctl enable --now mineops-autodns.timer
                         segundos. Resultado: <code>https://mapa.tudominio.com</code> funciona siempre.
                     </p>
 
-                    <div class="text-center"><h2 id="portainer">Con Portainer y Git</h2></div>
+                    <div class="text-center"><h2 id="portainer">Desplegar con Portainer (stacks desde Git)</h2></div>
                     <p class="lead text-justify">
-                        Cada parte (<code>velocity/</code>, <code>pterodactyl/panel/</code>, <code>pterodactyl/wings/</code>,
-                        <code>dynmap-web/</code>) tiene su propio <code>docker-compose.yml</code>, así que puedes desplegarlas
-                        como <strong>stacks de Portainer desde el repositorio</strong> y actualizarlas con un clic. Copia las
-                        variables de tu <code>.env</code> en el stack y añade <code>MINEOPS_DIR</code> con la ruta de un clon del
-                        repo (Portainer CE no admite rutas relativas). Así lo tengo yo, incluso con alta disponibilidad: si mi
-                        servidor principal cae, un segundo equipo levanta Velocity y Pterodactyl con los servidores que estaban
-                        encendidos.
+                        Si usas <a href="https://www.portainer.io/" target="_blank" rel="noopener">Portainer</a> (viene en
+                        <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a>),
+                        no hace falta la terminal para el día a día: cada parte del repositorio es un <strong>stack
+                        independiente</strong> que Portainer descarga de GitHub y actualiza con un clic
+                        (<em>Pull and redeploy</em>). La configuración queda versionada y puedes ver, parar o reiniciar cada
+                        pieza desde la web.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/portainer-stacks.webp" class="img-fluid rounded" width="1066" height="800" loading="lazy"
+                            alt="Lista de stacks en Portainer: velocity, pterodactyl-panel, pterodactyl-wings, dynmap-web y otros, todos desplegados desde Git">
+                        <figcaption><small>Todos los servicios como stacks de Portainer, cada uno desde su repositorio de GitHub.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">Crea un stack por carpeta, en este orden:</p>
+                    <ol class="lead text-justify">
+                        <li><code>velocity/docker-compose.yml</code> → stack <strong>velocity</strong></li>
+                        <li><code>pterodactyl/panel/docker-compose.yml</code> → stack <strong>pterodactyl-panel</strong></li>
+                        <li><code>pterodactyl/wings/docker-compose.yml</code> → stack <strong>pterodactyl-wings</strong></li>
+                        <li><code>dynmap-web/docker-compose.yml</code> → stack <strong>dynmap-web</strong></li>
+                    </ol>
+                    <p class="lead text-justify">Para cada uno:</p>
+                    <ol class="lead text-justify">
+                        <li>En el servidor, clona el repositorio en una ruta fija (por ejemplo <code>/opt/MineOpsDocker</code>)
+                            y ejecuta <code>./mineops.sh init</code>: así tendrás las carpetas de datos, las redes Docker y un
+                            <code>.env</code> con contraseñas generadas.</li>
+                        <li><strong>Stacks → Add stack</strong>, ponle nombre y elige <strong>Repository</strong> como
+                            <em>Build method</em>.</li>
+                        <li>En <strong>Source</strong> pulsa <em>Create new source</em> la primera vez y da de alta
+                            <code>https://github.com/Anthonyx82/MineOpsDocker</code> (o tu fork); en los siguientes stacks solo
+                            tendrás que elegirla.</li>
+                        <li><strong>Repository reference</strong>: <code>refs/heads/main</code>. <strong>Compose path</strong>:
+                            la ruta de la lista de arriba.</li>
+                        <li>En <strong>Environment variables</strong> pulsa <em>Load variables from .env file</em> y sube tu
+                            <code>.env</code>, o pégalas en <em>Advanced mode</em>. Añade además
+                            <code>MINEOPS_DIR=/opt/MineOpsDocker</code>: Portainer CE no admite rutas relativas en stacks de Git,
+                            así que los ficheros de configuración (como el nginx del mapa) se leen de ese clon.</li>
+                        <li><strong>Deploy the stack</strong>.</li>
+                    </ol>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/portainer-repo.webp" class="img-fluid rounded" width="1000" height="1107" loading="lazy"
+                            alt="Formulario de Portainer para crear un stack desde un repositorio Git: fuente, referencia refs/heads/main y compose path velocity/docker-compose.yml">
+                        <figcaption><small>Crear el stack desde el repositorio: fuente, rama y ruta del compose.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Una vez creado, el stack muestra de qué repositorio, rama y commit sale. Cuando haya cambios en
+                        GitHub, entra en el stack y pulsa <strong>Pull and redeploy</strong> (o activa la actualización
+                        automática). Tus datos no se tocan: viven en <code>MC_DATA</code>, fuera del repositorio.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/mineops/portainer-stack-git.webp" class="img-fluid rounded" width="1066" height="380" loading="lazy"
+                            alt="Detalle de un stack de Portainer gestionado por Git, con el repositorio MineOpsDocker, la rama main y el fichero velocity/docker-compose.yml">
+                        <figcaption><small>Stack gestionado por Git: repositorio, rama, commit y fichero de compose.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Así lo tengo yo, incluso con alta disponibilidad: si mi servidor principal cae, un segundo equipo
+                        levanta Velocity y Pterodactyl con los servidores que estaban encendidos.
                     </p>
                     <figure class="text-center my-4">
                         <a href="https://github.com/Anthonyx82/MineOpsDocker" target="_blank" rel="noopener">
