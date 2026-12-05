@@ -4,10 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Asegurar un entorno de microservicios es una tarea crítica. Con múltiples servicios corriendo en paralelo, es fundamental implementar capas de protección t">
-    <meta name="author" content="">
+    <meta name="description" content="Capas de seguridad reales de un homelab con Docker: Traefik con fail2ban y límites detrás de Cloudflare, TLS 1.2+, cabeceras, SSH solo con clave y claves de servicio limitadas. Con capturas.">
+    <meta name="author" content="Antonio Martin Sosa">
 
-    <title>Ciberseguridad en Infraestructura con Microservicios | Antonio Martin Sosa</title>
+    <title>Fortalecimiento de servidores: cómo protejo mi homelab | Antonio Martin Sosa</title>
 
     <link rel="stylesheet" href="../../../css/bootstrap.purged.css?v=20261122b">
     <link rel="stylesheet" href="../../../css/unicons.css">
@@ -18,6 +18,15 @@
     <!-- MAIN STYLE -->
     <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../../../css/tooplate-style.css?v=20261122b">
+    <link rel="canonical" href="https://www.web82.es/html/ciberseguridad/proteccionServidor/proteccionServidor.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fortalecimiento de servidores: cómo protejo mi homelab">
+    <meta property="og:description" content="Capas de seguridad reales de un homelab con Docker: Traefik con fail2ban y límites detrás de Cloudflare, TLS 1.2+, cabeceras, SSH solo con clave y claves de servicio limitadas. Con capturas.">
+    <meta property="og:url" content="https://www.web82.es/html/ciberseguridad/proteccionServidor/proteccionServidor.html">
+    <meta property="og:image" content="https://www.web82.es/images/project/seguridad/f2b.webp">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fortalecimiento de servidores: cómo protejo mi homelab", "description": "Capas de seguridad reales de un homelab con Docker: Traefik con fail2ban y límites detrás de Cloudflare, TLS 1.2+, cabeceras, SSH solo con clave y claves de servicio limitadas. Con capturas.", "inLanguage": "es", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/seguridad/f2b.webp", "mainEntityOfPage": "https://www.web82.es/html/ciberseguridad/proteccionServidor/proteccionServidor.html", "keywords": "seguridad servidor, fail2ban Traefik, Cloudflare IP real, TLS, cabeceras de seguridad, SSH clave pública, rrsync, homelab"}</script>
 </head>
 
 <body>
@@ -67,151 +76,156 @@
     </nav>
   <main>
 
-    <!-- FEATURES -->
     <section class="resume py-5 d-lg-flex justify-content-center align-items-center" id="security">
         <div class="container">
             <div class="row">
                 <div class="col-lg-10 col-md-10 mx-auto">
                     <div class="text-center">
-                        <h2 class="mb-4">Ciberseguridad en Infraestructura con Microservicios</h2>
+                        <h1 class="mb-4">Fortalecimiento de servidores: cómo protejo mi homelab</h1>
+                        <p class="lead"><small>Proxy inverso, fail2ban, TLS, SSH por clave y claves de servicio limitadas · Actualizado en diciembre de 2026</small></p>
                     </div>
                     <p class="lead text-justify">
-                        Asegurar un entorno de microservicios es una tarea crítica. Con múltiples servicios corriendo en
-                        paralelo, es fundamental implementar capas de protección tanto a nivel de red como de acceso.
-                        A continuación se describen las prácticas y herramientas clave para proteger tu servidor y sus
-                        servicios usando tecnologías como Docker, Traefik y SSH.
+                        En mi casa funcionan cuatro servidores con webs públicas, una tienda, un servidor de correo y una red de
+                        Minecraft. En esta página explico, con <strong>capturas reales</strong> de los equipos, las capas que los
+                        protegen: qué está abierto a Internet, cómo se filtra el tráfico, cómo se entra por SSH y cómo se limita
+                        lo que puede hacer cada automatización. La parte de infraestructura está en
+                        <a href="../../SysAdmin/inverso.html">BlackOpsDocker</a> y la de copias, en
+                        <a href="copiaSeguridad.html">copias de seguridad</a>.
                     </p>
 
-                    <div class="text-center">
-                        <h3>Traefik: Seguridad desde el Proxy Inverso</h3>
-                    </div>
-                    <p class="lead text-justify">
-                        Traefik no solo gestiona el tráfico hacia los servicios, también permite aplicar políticas de
-                        seguridad centralizadas. Una gran ventaja es que con Traefik no necesitas exponer múltiples
-                        puertos; todo el tráfico puede concentrarse en los puertos 80 (HTTP) y 443 (HTTPS), y desde ahí
-                        enrutar de forma segura hacia los contenedores.
-                        Además, su <strong>dashboard de administración</strong> puede protegerse fácilmente con
-                        autenticación básica o mediante OAuth y middlewares de seguridad.
-                    </p>
-                    <ul class="lead text-justify">
-                        <li>- Reducción de superficie de ataque: solo se abren puertos esenciales.</li>
-                        <li>- Middleware de autenticación: puedes aplicar contraseña HTTP Basic con bcrypt para proteger
-                            el dashboard.</li>
-                        <li>- Filtrado de IPs, rate limiting y redirecciones HTTPS obligatorias desde la propia
-                            configuración de Traefik.</li>
+                    <h2 class="mt-5 mb-3" id="indice">Contenido</h2>
+                    <ul class="lead">
+                        <li><a href="#red">1. Lo mínimo abierto a Internet</a></li>
+                        <li><a href="#traefik">2. Traefik: una cadena de seguridad para todas las webs</a></li>
+                        <li><a href="#tls">3. TLS y cabeceras</a></li>
+                        <li><a href="#ssh">4. SSH: solo con clave</a></li>
+                        <li><a href="#claves">5. Claves de servicio que solo pueden hacer una cosa</a></li>
+                        <li><a href="#docker">6. Docker, paneles y secretos</a></li>
+                        <li><a href="#disponibilidad">7. Vigilancia y disponibilidad</a></li>
+                        <li><a href="#pendiente">8. Lo que aún puedo mejorar</a></li>
                     </ul>
 
-                    <div class="text-center">
-                        <h3>Accesos SSH: Seguridad de Bajo Nivel</h3>
-                    </div>
+                    <h2 class="mt-5 mb-3" id="red">1. Lo mínimo abierto a Internet</h2>
                     <p class="lead text-justify">
-                        El acceso SSH es la puerta de entrada al servidor. Para evitar accesos no autorizados, es
-                        esencial desactivar el login por contraseña y utilizar autenticación mediante <strong>clave
-                            pública/privada</strong>. De esta forma, incluso si alguien intenta forzar el acceso, no
-                        podrá ingresar sin la clave privada correcta.
+                        La primera defensa es no exponer lo que no hace falta. El router solo reenvía los puertos web
+                        (<strong>80 y 443</strong>), los de correo y el de Minecraft, y todos apuntan a <strong>IPs virtuales</strong>
+                        (keepalived) en lugar de a un equipo concreto. Así, si el servidor principal cae, el de reserva toma la IP y
+                        desde fuera no cambia nada. Los paneles (Portainer, Prometheus, Jaeger, Glances…) no tienen puerto propio:
+                        solo se ven a través del proxy inverso, con usuario y contraseña.
                     </p>
-                    <ul class="lead text-justify">
-                        <li>- Desactivar <code class="lead">PasswordAuthentication</code> en <code>/etc/ssh/sshd_config</code>.</li>
-                        <li>- Permitir únicamente acceso con claves SSH seguras, generadas con
-                            <code>ssh-keygen -t ed25519</code>.
-                        </li>
-                        <li>- Cambiar el puerto por defecto (22) para evitar escaneos automáticos de bots.</li>
-                    </ul>
-
-                    <div class="text-center">
-                        <h3>Fail2Ban: Defensa contra Fuerza Bruta</h3>
-                    </div>
                     <p class="lead text-justify">
-                        Fail2Ban es una herramienta que monitoriza los registros del sistema para detectar intentos de
-                        acceso fallidos y bloquear temporal o permanentemente las IPs sospechosas. Aunque se usa
-                        principalmente con SSH, también puede integrarse con otros servicios como Traefik si se
-                        configura adecuadamente.
-                    </p>
-                    <ul class="lead text-justify">
-                        <li>- Bloqueo automático de IPs tras múltiples intentos fallidos de login por SSH.</li>
-                        <li>- Integración personalizada con logs de Traefik para mitigar ataques de bots o fuerza bruta.
-                        </li>
-                        <li>- Posibilidad de crear filtros para servicios Dockerizados.</li>
-                    </ul>
-
-                    <div class="text-center">
-                        <h3>Buenas Prácticas con Docker y Docker Compose</h3>
-                    </div>
-                    <p class="lead text-justify">
-                        La seguridad de los contenedores no debe dejarse de lado. Asegúrate de aplicar buenas prácticas
-                        en los archivos <code>docker-compose.yml</code> y en la construcción de tus imágenes:
-                    </p>
-                    <ul class="lead text-justify">
-                        <li>- No correr contenedores como root: usa la directiva <code>user:</code> en Docker Compose.
-                        </li>
-                        <li>- Minimizar los permisos en los volúmenes montados: <code>read-only</code> si es posible.
-                        </li>
-                        <li>- Usar redes privadas personalizadas entre servicios, evitando la exposición directa.</li>
-                        <li>- No exponer puertos innecesarios al host (solo los que Traefik necesita).</li>
-                        <li>- Mantener las imágenes actualizadas y usar versiones específicas, no <code>:latest</code>.
-                        </li>
-                        <li>- Limitar recursos con <code>mem_limit</code> y <code>cpu_shares</code> para evitar abusos.
-                        </li>
-                    </ul>
-
-                    <div class="text-center">
-                        <h3>Mantenimiento Automatizado del Servidor</h3>
-                    </div>
-                    <p class="lead text-justify">
-                        Además de proteger el entorno, es recomendable automatizar tareas de mantenimiento que aseguren
-                        el rendimiento y limpieza del sistema. Se ha configurado una tarea programada
-                        (<code>cron</code>) para ejecutarse automáticamente una vez al mes. Esta tarea realiza las
-                        siguientes acciones:
-                    </p>
-                    <ul class="lead text-justify">
-                        <li>- Reinicia de forma controlada varios servicios gestionados con Docker Compose, aplicando
-                            <code>--build</code> donde es necesario.
-                        </li>
-                        <li>- Limpia recursos inactivos de Docker: contenedores detenidos, imágenes sin uso, redes no
-                            utilizadas y volúmenes huérfanos.</li>
-                        <li>- Ejecuta una limpieza del sistema operativo Debian: eliminación de paquetes huérfanos,
-                            limpieza de cachés de apt y truncado de logs antiguos.</li>
-                        <li>- Vacía la carpeta <code>/tmp</code> y reinicia el servidor para aplicar todos los cambios
-                            de forma segura.</li>
-                    </ul>
-                    <p class="lead text-justify">
-                        Esta automatización se implementó mediante <code>crontab</code> con una frecuencia mensual,
-                        utilizando un script personalizado. De esta forma, se garantiza que el entorno se mantenga
-                        optimizado y libre de acumulación de residuos digitales que puedan degradar su funcionamiento
-                        con el tiempo.
+                        Casi todos los dominios pasan además por el <strong>proxy de Cloudflare</strong>, que oculta la IP de casa y
+                        absorbe ataques de denegación de servicio antes de que lleguen al router.
                     </p>
 
-                    <div class="text-center">
-                        <h3>Otros Consejos y Herramientas de Protección</h3>
-                    </div>
+                    <h2 class="mt-5 mb-3" id="traefik">2. Traefik: una cadena de seguridad para todas las webs</h2>
                     <p class="lead text-justify">
-                        Además de los aspectos anteriores, considera los siguientes puntos para mejorar aún más la
-                        seguridad general del entorno:
+                        Todas las peticiones HTTPS pasan por <strong>Traefik</strong>, que aplica a cada ruta una cadena global
+                        llamada <code>secure-chain</code>. No depende de acordarme de configurarla en cada proyecto: cualquier web
+                        nueva queda protegida al publicarla.
                     </p>
-                    <ul class="lead text-justify">
-                        <li>- Implementar <strong>copias de seguridad automáticas</strong> de tus volúmenes y
-                            configuraciones. Desde <a class="lead" href="copiaSeguridad.html" target="_blank">este
-                                enlace</a> podrás ver más información sobre cómo
-                            realizar una copia de seguridad de un entorno Docker</li>
-                        <li>- Utilizar <strong>firewalls como UFW</strong> para controlar qué puertos están abiertos.
-                        </li>
-                        <li>- Activar alertas en tus herramientas de monitorización (Prometheus, Uptime Kuma) para
-                            detectar comportamientos anómalos.</li>
-                        <li>- Configurar logs persistentes para todos los servicios y analizarlos regularmente.</li>
-                        <li>- Habilitar protección contra DoS mediante rate limiting en Traefik y reglas específicas.
-                        </li>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/seguridad/mw.webp" class="img-fluid rounded" width="1152" height="162" loading="lazy"
+                            alt="Salida de la API de Traefik en producción: middlewares fail2ban, inflight, ratelimit, secure-chain y security-headers, todos habilitados">
+                        <figcaption><small>Middlewares cargados en producción: la cadena agrupa fail2ban, límites y cabeceras.</small></figcaption>
+                    </figure>
+                    <ul class="lead">
+                        <li><strong>Fail2ban</strong> (plugin de Traefik). Quien pide rutas que solo buscan los escáneres
+                            (<code>/.env</code>, <code>/.git/config</code>, <code>wp-login.php</code>, <code>phpmyadmin</code>…) queda
+                            <strong>baneado 3 horas en todos los dominios</strong>. También banea con 20 fallos de contraseña en 10
+                            minutos. Los bans se guardan en un fichero y sobreviven a los reinicios.</li>
+                        <li><strong>Límite de peticiones</strong>: 100 por segundo por IP (ráfagas de 300) y 100 a la vez.</li>
+                        <li><strong>IP real detrás de Cloudflare</strong>: Traefik solo se fía de la cabecera
+                            <code>X-Forwarded-For</code> cuando la petición viene de las IPs oficiales de Cloudflare. Así el ban cae sobre
+                            el visitante y no sobre el nodo de Cloudflare (que comparten miles de personas), y nadie puede
+                            falsear esa cabecera conectándose directamente.</li>
+                    </ul>
+                    <p class="lead text-justify">
+                        Lo probé en un Traefik paralelo, con los mismos certificados, antes de activarlo en producción:
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/seguridad/f2b.webp" class="img-fluid rounded" width="1152" height="369" loading="lazy"
+                            alt="Prueba de fail2ban: un visitante que pide /.env queda baneado en todos los dominios, otro visitante por el mismo nodo de Cloudflare sigue entrando, y un flood de 3000 peticiones recibe 834 respuestas 429">
+                        <figcaption><small>Quien busca un <code>.env</code> queda fuera en todas las webs; los demás visitantes, no. Un flood recibe <code>429</code>.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="tls">3. TLS y cabeceras</h2>
+                    <p class="lead text-justify">
+                        Los certificados los pide Traefik a <strong>Let's Encrypt</strong> y los renueva solo. La configuración
+                        TLS exige como mínimo <strong>TLS 1.2</strong> con cifrados modernos (ECDHE con AES-GCM o ChaCha20) y activa
+                        <code>sniStrict</code>: quien se conecta a la IP sin un dominio válido no completa ni el saludo TLS, algo
+                        muy común en los escáneres que barren Internet. Todo lo que llega por HTTP se redirige a HTTPS.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/seguridad/tls.webp" class="img-fluid rounded" width="1152" height="414" loading="lazy"
+                            alt="Pruebas con openssl: un cifrado antiguo AES128-SHA es rechazado, TLS 1.2 y 1.3 negocian ChaCha20, certificado de Let's Encrypt, conexión sin SNI rechazada y HTTP redirigido a HTTPS">
+                        <figcaption><small>Cifrado antiguo rechazado, TLS 1.3 con certificado de Let's Encrypt, sin SNI no hay conexión y HTTP redirige a HTTPS.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Cada respuesta lleva además <strong>cabeceras de seguridad</strong>. HSTS obliga al navegador a usar siempre
+                        HTTPS, <code>X-Frame-Options</code> impide incrustar la web en otra para engañar al usuario
+                        (<em>clickjacking</em>) y <code>nosniff</code> evita que el navegador interprete ficheros como lo que no son.
+                        Traefik también borra las cabeceras que revelan qué tecnología hay detrás.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/seguridad/headers.webp" class="img-fluid rounded" width="1152" height="243" loading="lazy"
+                            alt="Cabeceras de la web pública: Strict-Transport-Security de un año, X-Frame-Options SAMEORIGIN, X-Content-Type-Options nosniff, Referrer-Policy y Permissions-Policy">
+                        <figcaption><small>Cabeceras de seguridad de <code>www.web82.es</code>.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="ssh">4. SSH: solo con clave</h2>
+                    <p class="lead text-justify">
+                        En los cuatro servidores el acceso por SSH es <strong>solo con clave pública</strong> (ed25519 con frase de
+                        paso): la contraseña y el teclado interactivo están desactivados, así que la fuerza bruta no tiene nada que
+                        probar. Desde Internet solo se puede llegar por SSH a un equipo, que hace de <strong>bastión</strong>; a los
+                        demás se salta desde él por la red local.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/seguridad/ssh.webp" class="img-fluid rounded" width="1152" height="225" loading="lazy"
+                            alt="Configuración efectiva de sshd: passwordauthentication no, kbdinteractiveauthentication no, pubkeyauthentication yes; un intento sin clave recibe Permission denied (publickey)">
+                        <figcaption><small>Configuración real de <code>sshd</code>: sin clave, «Permission denied (publickey)».</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="claves">5. Claves de servicio que solo pueden hacer una cosa</h2>
+                    <p class="lead text-justify">
+                        Las automatizaciones (réplica al servidor de reserva, copias de seguridad, estado del hardware, el bot de
+                        Telegram…) también usan SSH, pero <strong>ninguna tiene una shell</strong>. Cada clave lleva en
+                        <code>authorized_keys</code> un <code>command=</code> que fija lo único que puede ejecutar, <code>restrict</code>
+                        (sin reenvío de puertos ni terminal) y <code>from=</code> con la única IP desde la que se acepta. Las de copia
+                        usan <code>rrsync</code>, que encierra rsync en una carpeta y, con <code>-ro</code>, solo deja leer.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/seguridad/keys.webp" class="img-fluid rounded" width="1152" height="163" loading="lazy"
+                            alt="authorized_keys con claves de servicio restringidas: command fija el único comando, restrict y from limitan el origen; varias usan rrsync en solo lectura">
+                        <figcaption><small>Si alguien robara una de estas claves, solo podría hacer esa tarea concreta desde esa IP.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="docker">6. Docker, paneles y secretos</h2>
+                    <ul class="lead">
+                        <li>Los contenedores no publican puertos al host: viven en una red Docker interna y solo Traefik los alcanza.</li>
+                        <li>Los paneles de administración piden usuario y contraseña (hash bcrypt) además de ir por HTTPS.</li>
+                        <li>Las contraseñas y tokens viven en ficheros <code>.env</code> con permisos <code>600</code>, que nunca se
+                            suben a Git. Cada repositorio incluye un <code>.env.example</code> sin datos reales.</li>
+                        <li>Todo se despliega desde Git con Portainer, así que cualquier cambio queda registrado y se puede deshacer.</li>
+                        <li>Los logs tienen tope de tamaño (Docker 5 MB × 2 por contenedor, journal 500 MB, <em>logrotate</em> para
+                            Traefik), para que un ataque o un error no llene el disco.</li>
                     </ul>
 
-                    <div class="text-center">
-                        <h3>Resumen</h3>
-                    </div>
+                    <h2 class="mt-5 mb-3" id="disponibilidad">7. Vigilancia y disponibilidad</h2>
                     <p class="lead text-justify">
-                        La seguridad no es un componente opcional, sino una base sobre la cual se debe construir toda
-                        infraestructura moderna. Desde la configuración del acceso al servidor hasta la protección de
-                        cada microservicio mediante el proxy inverso, cada detalle cuenta. Implementar estas medidas
-                        reduce drásticamente la exposición a vulnerabilidades y mejora la resiliencia del sistema.
-                        Puedes ver ejemplos de configuración en los repositorios y documentación oficial de cada
-                        herramienta mencionada.
+                        La seguridad también es que el servicio siga en pie. <strong>Uptime Kuma</strong> comprueba cada minuto webs,
+                        puertos y contenedores y avisa por Telegram. Un <strong>servidor de reserva</strong> con réplica cada 30 minutos
+                        toma las IPs virtuales si el principal cae, y un <strong>SAI</strong> apaga los equipos de forma ordenada en
+                        un corte de luz. Las métricas y trazas de Prometheus y Jaeger permiten ver después qué pasó. Todo está
+                        detallado en <a href="../../SysAdmin/inverso.html">BlackOpsDocker</a> y en
+                        <a href="copiaSeguridad.html">copias de seguridad</a>.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="pendiente">8. Lo que aún puedo mejorar</h2>
+                    <p class="lead text-justify">
+                        Ningún sistema está terminado. Lo siguiente en mi lista es un cortafuegos en cada host (hoy el filtrado lo
+                        hacen el router y Traefik), las actualizaciones de seguridad automáticas del sistema y un segundo factor en
+                        los paneles de administración.
                     </p>
                 </div>
             </div>
@@ -225,7 +239,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-12">
-                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2025
+                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2026
                     </p>
                 </div>
             </div>

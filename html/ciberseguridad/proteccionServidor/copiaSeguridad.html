@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Estoy preparando esta guía sobre cómo realizar copias de seguridad de volúmenes y configuraciones en un entorno Docker. ¡Vuelve pronto!">
+    <meta name="description" content="Cómo hago las copias de seguridad de mi homelab Docker: réplica cada 30 minutos con cuatro defensas, volcados SQL probados, copia completa en otro equipo y claves rrsync que no pueden borrar.">
     <meta name="author" content="Antonio Martin Sosa">
 
     <title>Copias de seguridad de un entorno Docker | Antonio Martin Sosa</title>
@@ -19,6 +19,15 @@
     <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../../../css/tooplate-style.css?v=20261122b">
     <link rel="stylesheet" href="../../../css/blog.css">
+    <link rel="canonical" href="https://www.web82.es/html/ciberseguridad/proteccionServidor/copiaSeguridad.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Copias de seguridad de un entorno Docker">
+    <meta property="og:description" content="Cómo hago las copias de seguridad de mi homelab Docker: réplica cada 30 minutos con cuatro defensas, volcados SQL probados, copia completa en otro equipo y claves rrsync que no pueden borrar.">
+    <meta property="og:url" content="https://www.web82.es/html/ciberseguridad/proteccionServidor/copiaSeguridad.html">
+    <meta property="og:image" content="https://www.web82.es/images/project/seguridad/push.webp">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Copias de seguridad de un entorno Docker", "description": "Cómo hago las copias de seguridad de mi homelab Docker: réplica cada 30 minutos con cuatro defensas, volcados SQL probados, copia completa en otro equipo y claves rrsync que no pueden borrar.", "inLanguage": "es", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/seguridad/push.webp", "mainEntityOfPage": "https://www.web82.es/html/ciberseguridad/proteccionServidor/copiaSeguridad.html", "keywords": "copias de seguridad Docker, rsync, rrsync, réplica, mysqldump, backup homelab, Minecraft backup"}</script>
 </head>
 
 <body>
@@ -64,23 +73,126 @@
     </nav>
   <main>
 
-    <!-- CONTENIDO -->
-    <section class="py-5">
+    <section class="resume py-5 d-lg-flex justify-content-center align-items-center" id="copias">
         <div class="container">
-            <div class="text-center mb-4">
-                <h2>Copias de seguridad de un entorno Docker</h2>
-            </div>
+            <div class="row">
+                <div class="col-lg-10 col-md-10 mx-auto">
+                    <div class="text-center">
+                        <h1 class="mb-4">Copias de seguridad de un entorno Docker</h1>
+                        <p class="lead"><small>Réplica caliente cada 30 minutos, copia completa en otro equipo y claves que no pueden borrar · Diciembre de 2026</small></p>
+                    </div>
+                    <p class="lead text-justify">
+                        Un homelab con webs, tienda, correo y mundos de Minecraft acumula datos que no se pueden volver a crear.
+                        Mi sistema de copias tiene <strong>dos niveles</strong> y una regla de oro: <strong>ningún proceso de copia
+                        puede borrar la copia</strong>, ni por error ni aunque le roben la clave. Así lo tengo montado, con capturas
+                        reales de los equipos.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/seguridad/copias.svg" class="img-fluid" width="900" height="470"
+                            alt="Esquema: serverC (producción) replica cada 30 minutos a serverC2, que guarda versiones 7 días; una copia completa va a server, con un disco para proyectos y otro para Minecraft con zip fechados">
+                        <figcaption><small>Producción → réplica caliente (serverC2) y copia en frío (server), en tres equipos distintos.</small></figcaption>
+                    </figure>
 
-            <!-- Entrada Próximamente -->
-            <div class="blog-entry" style="cursor:default;">
-                <img src="../../../images/blog/coming-soon.png" alt="Próximamente" style="opacity:0.7;">
-                <div class="blog-content">
-                    <h3>Próximamente...</h3>
-                    <p>Estoy preparando esta guía sobre cómo realizar copias de seguridad de volúmenes y
-                        configuraciones en un entorno Docker. ¡Vuelve pronto!</p>
+                    <h2 class="mt-5 mb-3" id="que">Qué se copia</h2>
+                    <p class="lead text-justify">
+                        Todo lo que importa vive en dos discos de serverC: <code>/mnt/raid0</code>, con una carpeta por proyecto
+                        (cada uno con su <code>docker-compose.yml</code>, sus datos y su <code>.env</code>), y el SSD de Minecraft.
+                        Como cada proyecto nuevo se crea en esa ruta, <strong>entra solo en las copias</strong>. Lo que no se copia,
+                        a propósito: el directorio interno de Docker (las imágenes se descargan otra vez), los ficheros crudos de
+                        MySQL (se copian por volcado) y los logs, que no hacen falta para arrancar.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="replica">Nivel 1: réplica caliente cada 30 minutos</h2>
+                    <p class="lead text-justify">
+                        Un segundo servidor (serverC2) <strong>tira</strong> de serverC cada 30 minutos con rsync. Las bases de datos
+                        se copian con un volcado consistente (<code>mysqldump --single-transaction</code>) que, además,
+                        <strong>se importa en serverC2</strong>: así cada ciclo demuestra que la copia se puede restaurar. Los mundos
+                        de Minecraft se congelan un instante (<code>save-off</code> y <code>save-all</code>) para copiarlos sin
+                        corromperlos. Es la copia que usa el servidor de reserva para tomar el relevo si serverC cae.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/seguridad/hapull.webp" class="img-fluid rounded" width="1152" height="183" loading="lazy"
+                            alt="Log de la réplica: réplica OK en 7 segundos y volcados de las tiendas importados en serverC2, cada 30 minutos">
+                        <figcaption><small>Cada media hora: réplica en 7 s y bases de datos importadas (y por tanto verificadas) en serverC2.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        El peligro de una réplica es que copie también los desastres: si un disco de serverC muere y aparece vacío,
+                        un <code>rsync --delete</code> vaciaría la réplica. Por eso, antes de borrar nada, la réplica pasa
+                        <strong>cuatro comprobaciones</strong>:
+                    </p>
+                    <ol class="lead">
+                        <li>serverC confirma que el disco está montado, con su UUID y con sus ficheros clave (composes, mundos…).</li>
+                        <li>La propia conexión de rsync comprueba por su cuenta que esos ficheros existen.</li>
+                        <li>Un ensayo (<code>--dry-run</code>) cuenta cuánto se borraría: si es demasiado, o el origen tiene de golpe un
+                            30 % menos de ficheros, se aborta.</li>
+                        <li>Todo lo que se borra o sobrescribe se guarda en una carpeta de versiones durante 7 días.</li>
+                    </ol>
+                    <p class="lead text-justify">
+                        Si alguna falla, no se copia nada y llega un aviso por Telegram:
+                        <em>«serverC NO confirma su disco (raid0=fail). No copio nada: la réplica queda intacta.»</em>
+                        Lo comprobé con un simulacro de fallo de disco, y la réplica quedó idéntica, fichero a fichero.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/seguridad/versions.webp" class="img-fluid rounded" width="1152" height="75" loading="lazy"
+                            alt="Carpetas de versiones de la réplica, una por cada ciclo de 30 minutos">
+                        <figcaption><small>Una carpeta de versiones por ciclo: un fichero borrado por error se recupera durante 7 días.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="completa">Nivel 2: copia completa en otro equipo</h2>
+                    <p class="lead text-justify">
+                        Un script lanza la copia completa y avisa por Telegram al empezar, al terminar y si algo falla:
+                    </p>
+                    <ol class="lead">
+                        <li>Copia los proyectos y Minecraft a <code>/mnt/backup</code>, un disco aparte del propio serverC.</li>
+                        <li>Envía los proyectos al servidor de copias (server), a un disco de 3,6 TB.</li>
+                        <li>Envía los mundos de Minecraft, sin comprimir, a otro disco de 1,8 TB.</li>
+                        <li>Crea un <strong>zip con la fecha</strong>, lo verifica (<code>zip -T</code>), lo envía al histórico (hay
+                            copias desde 2021) y comprueba por checksum que el de destino es idéntico.</li>
+                    </ol>
+                    <p class="lead text-justify">
+                        Antes de empezar comprueba que los discos de origen están montados y completos, para no copiar un disco
+                        vacío encima de una copia buena.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/seguridad/disks.webp" class="img-fluid rounded" width="1152" height="205" loading="lazy"
+                            alt="Discos del servidor de copias: Server_backup de 3,6 TB al 8 % y Minecraft_backup de 1,8 TB al 16 %, con una carpeta por proyecto">
+                        <figcaption><small>El servidor de copias: un disco para proyectos y otro para Minecraft, con una carpeta por proyecto.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="noborrar">La regla de oro: la copia no se puede borrar</h2>
+                    <p class="lead text-justify">
+                        Lo aprendí por las malas: un <code>rsync --delete</code> mal pensado borró carpetas del disco de copias que no
+                        estaban en el origen. Desde entonces, la clave con la que serverC escribe en el servidor de copias está
+                        limitada a <code>rrsync -no-del</code>: solo puede ejecutar rsync, dentro de <code>/mnt</code> y
+                        <strong>sin borrar</strong>. Aunque alguien añadiera <code>--delete</code> al script, o robara la clave, el
+                        servidor de copias lo rechazaría. Tampoco sirve para abrir una shell.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/seguridad/push.webp" class="img-fluid rounded" width="1152" height="142" loading="lazy"
+                            alt="Intento de ejecutar ls con la clave de copias: rrsync lo rechaza porque no es rsync; en authorized_keys la clave está limitada a rrsync -no-del /mnt desde serverC">
+                        <figcaption><small>Con la clave de copias no se puede ni listar una carpeta: solo rsync, y sin borrar.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        La réplica usa el mismo principio, al revés: serverC2 entra en serverC con una clave
+                        <code>rrsync -ro</code>, de <strong>solo lectura</strong>, así que un fallo en el servidor de reserva nunca
+                        puede tocar producción.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="restaurar">Restaurar</h2>
+                    <ul class="lead">
+                        <li><strong>Un fichero borrado hace poco</strong>: está en las versiones de serverC2 (7 días).</li>
+                        <li><strong>Un proyecto entero</strong>: copiar su carpeta desde <code>Server_backup</code> a
+                            <code>/mnt/raid0</code> y redesplegar el stack en Portainer; la configuración sale de Git y los datos, de la copia.</li>
+                        <li><strong>Una base de datos</strong>: importar el último volcado, que ya se prueba cada 30 minutos.</li>
+                        <li><strong>El servidor entero</strong>: mientras tanto, serverC2 sirve las webs con la réplica.</li>
+                        <li><strong>Un mundo de Minecraft de hace meses</strong>: los zip fechados del histórico.</li>
+                    </ul>
+                    <p class="lead text-justify">
+                        Las medidas de seguridad del resto del servidor están en
+                        <a href="proteccionServidor.html">fortalecimiento de servidores</a>.
+                    </p>
                 </div>
             </div>
-
         </div>
     </section>
   </main>
@@ -90,7 +202,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-12">
-                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2025
+                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2026
                     </p>
                 </div>
             </div>
