@@ -865,8 +865,11 @@ p code, li code, .lead code, code.lead, .blog-content code, td code {
   color: #ffc200;
   padding: 2px 7px;
   border-radius: 6px;
-  white-space: nowrap;
-  word-break: keep-all;
+  white-space: normal;            /* en móvil puede partirse: nunca ensancha la página */
+  overflow-wrap: anywhere;
+  word-break: normal;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* En modo oscuro, enlaces y negritas legibles */
@@ -903,4 +906,13 @@ p code, li code, .lead code, code.lead, .blog-content code, td code {
   color: #e4e4e7;
   background: none;
   white-space: pre;
+}
+
+/* Móvil: nada del contenido puede ser más ancho que la pantalla */
+main a, main p, main li, main figcaption { overflow-wrap: anywhere; }
+main pre { max-width: 100%; overflow-x: auto; }
+main pre code, main pre code.lead { white-space: pre !important; overflow-wrap: normal; word-break: normal; }
+main img, main svg { max-width: 100%; height: auto; }
+@media (max-width: 576px) {
+  main .text-justify { text-align: left !important; }   /* justificado en móvil deja huecos enormes */
 }

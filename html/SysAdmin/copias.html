@@ -17,7 +17,7 @@
 
     <!-- MAIN STYLE -->
     <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../../css/tooplate-style.css?v=20261122b">
+    <link rel="stylesheet" href="../../css/tooplate-style.css?v=20261206">
         <link rel="canonical" href="https://www.web82.es/html/SysAdmin/copias.html">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Copias de seguridad de un entorno Docker">
@@ -99,7 +99,9 @@
                     <h2 class="mt-5 mb-3" id="que">Qué se copia</h2>
                     <p class="lead text-justify">
                         Todo lo que importa vive en dos discos de serverC: <code>/mnt/raid0</code>, con una carpeta por proyecto
-                        (cada uno con su <code>docker-compose.yml</code>, sus datos y su <code>.env</code>), y el SSD de Minecraft.
+                        (cada uno con su <code>docker-compose.yml</code>, sus datos y su <code>.env</code>, como
+                        <a href="inverso.html">BlackOpsDocker</a>), y el SSD de Minecraft con la red de
+                        <a href="mineopsdocker.html">MineOpsDocker</a>.
                         Como cada proyecto nuevo se crea en esa ruta, <strong>entra solo en las copias</strong>. Lo que no se copia,
                         a propósito: el directorio interno de Docker (las imágenes se descargan otra vez), los ficheros crudos de
                         MySQL (se copian por volcado) y los logs, que no hacen falta para arrancar.
@@ -190,15 +192,6 @@
                         <li><strong>El servidor entero</strong>: mientras tanto, serverC2 sirve las webs con la réplica.</li>
                         <li><strong>Un mundo de Minecraft de hace meses</strong>: los zip fechados del histórico.</li>
                     </ul>
-
-                    <div class="mt-5 p-4 rounded" style="border:1px solid rgba(127,127,127,.35)">
-                        <h2 class="h4 mb-3">Relacionado</h2>
-                        <ul class="lead mb-0">
-                            <li><a href="../ciberseguridad/proteccionServidor/proteccionServidor.html">Fortalecimiento de servidores</a> <small>(Ciberseguridad: claves limitadas, SSH, fail2ban, TLS)</small></li>
-                            <li><a href="inverso.html">BlackOpsDocker: proxy inverso y monitorización</a> <small>(SysAdmin)</small></li>
-                            <li><a href="mineopsdocker.html">MineOpsDocker: Minecraft autoalojado</a> <small>(SysAdmin)</small></li>
-                        </ul>
-                    </div>
                 </div>
             </div>
         </div>
