@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Arquitectura del Proyecto Taller 82</title>
+  <desc>El coche se conecta por OBD-II a un lector ELM327, que va por USB o Bluetooth al portátil del taller con el cliente en Python. El cliente envía los datos por HTTPS a la API FastAPI, que los guarda en MySQL. La web en Angular consulta la API, y la API envía el informe por correo al cliente con un enlace público.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b7f"/></marker>
+    <style>.t{font-size:16px;font-weight:700;fill:#1d2733}.s{font-size:12.5px;fill:#3c4a5a}.l{stroke:#5b6b7f;stroke-width:2;fill:none;marker-end:url(#a)}.k{font-size:12px;fill:#5b6b7f;font-style:italic}</style>
+  </defs>
+  <rect width="900" height="400" fill="#f7f9fc"/>
+  <rect x="20" y="60" width="150" height="90" rx="12" fill="#fdf0e8" stroke="#ff6b00" stroke-width="2"/>
+  <text class="t" x="95" y="95" text-anchor="middle">🚗 Coche</text>
+  <text class="s" x="95" y="118" text-anchor="middle">centralita (ECU)</text>
+  <text class="s" x="95" y="136" text-anchor="middle">toma OBD-II</text>
+  <rect x="210" y="60" width="150" height="90" rx="12" fill="#fdf0e8" stroke="#ff6b00" stroke-width="2"/>
+  <text class="t" x="285" y="95" text-anchor="middle">ELM327</text>
+  <text class="s" x="285" y="118" text-anchor="middle">lector OBD</text>
+  <text class="s" x="285" y="136" text-anchor="middle">USB o Bluetooth</text>
+  <path class="l" d="M170 105H206"/>
+  <rect x="400" y="40" width="190" height="130" rx="12" fill="#e9f0fb" stroke="#3b82f6" stroke-width="2"/>
+  <text class="t" x="495" y="72" text-anchor="middle">💻 Portátil del taller</text>
+  <text class="s" x="495" y="96" text-anchor="middle">cliente Python + Tkinter</text>
+  <text class="s" x="495" y="116" text-anchor="middle">lee VIN, RPM, velocidad</text>
+  <text class="s" x="495" y="136" text-anchor="middle">y códigos de avería</text>
+  <text class="s" x="495" y="156" text-anchor="middle">+ revisión visual</text>
+  <path class="l" d="M360 105H396"/>
+  <rect x="640" y="40" width="240" height="130" rx="12" fill="#eef7ee" stroke="#4c9f50" stroke-width="2"/>
+  <text class="t" x="760" y="72" text-anchor="middle">⚙️ API FastAPI</text>
+  <text class="s" x="760" y="96" text-anchor="middle">JWT · bcrypt · Pydantic</text>
+  <text class="s" x="760" y="116" text-anchor="middle">SQLAlchemy → MySQL</text>
+  <text class="s" x="760" y="136" text-anchor="middle">informes con token UUID</text>
+  <text class="s" x="760" y="156" text-anchor="middle">envío por correo</text>
+  <path class="l" d="M590 105H636"/>
+  <text class="k" x="613" y="95" text-anchor="middle">HTTPS</text>
+  <rect x="640" y="240" width="240" height="110" rx="12" fill="#fff3e6" stroke="#ff8c00" stroke-width="2"/>
+  <text class="t" x="760" y="272" text-anchor="middle">🌐 Web Angular 18</text>
+  <text class="s" x="760" y="296" text-anchor="middle">mis vehículos, errores,</text>
+  <text class="s" x="760" y="316" text-anchor="middle">edición e informes</text>
+  <text class="s" x="760" y="336" text-anchor="middle">(nginx detrás de Traefik)</text>
+  <path class="l" d="M760 236V174"/>
+  <path class="l" d="M770 174V236"/>
+  <rect x="330" y="250" width="250" height="90" rx="12" fill="#f3eefb" stroke="#8b5cf6" stroke-width="2"/>
+  <text class="t" x="455" y="282" text-anchor="middle">📧 Cliente del taller</text>
+  <text class="s" x="455" y="306" text-anchor="middle">recibe el informe por correo</text>
+  <text class="s" x="455" y="324" text-anchor="middle">y lo abre o descarga en PDF</text>
+  <path class="l" d="M680 170C640 220 610 260 584 280"/>
+  <text class="k" x="455" y="385" text-anchor="middle">Todo en Docker: MySQL solo en una red interna; la API y la web, publicadas por Traefik con HTTPS</text>
+</svg>

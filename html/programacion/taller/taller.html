@@ -4,10 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Este proyecto ha sido diseñado con una arquitectura modular distribuida, compuesta por tres capas independientes: una aplicación cliente en Python que se c">
-    <meta name="author" content="">
+    <meta name="description" content="Mi proyecto fin de ciclo de DAW: un portátil lee el coche por OBD-II con un ELM327 (VIN, RPM y códigos de avería), una API FastAPI lo guarda y una web Angular muestra los vehículos y envía informes.">
+    <meta name="author" content="Antonio Martin Sosa">
 
-    <title>Desarrollo del Proyecto | Antonio Martin Sosa</title>
+    <title>Proyecto Taller 82: diagnóstico de coches por OBD-II con Python, FastAPI y Angular | Antonio Martin Sosa</title>
 
     <link rel="stylesheet" href="../../../css/bootstrap.purged.css?v=20261122b">
     <link rel="stylesheet" href="../../../css/unicons.css">
@@ -18,6 +18,15 @@
     <!-- MAIN STYLE -->
     <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../../../css/tooplate-style.css?v=20261206">
+    <link rel="canonical" href="https://www.web82.es/html/programacion/taller/taller.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Proyecto Taller 82: diagnóstico de coches por OBD-II con Python, FastAPI y Angular">
+    <meta property="og:description" content="Mi proyecto fin de ciclo de DAW: un portátil lee el coche por OBD-II con un ELM327 (VIN, RPM y códigos de avería), una API FastAPI lo guarda y una web Angular muestra los vehículos y envía informes.">
+    <meta property="og:url" content="https://www.web82.es/html/programacion/taller/taller.html">
+    <meta property="og:image" content="https://www.web82.es/images/project/taller/web-detalle.webp">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Proyecto Taller 82: diagnóstico de coches por OBD-II con Python, FastAPI y Angular", "description": "Mi proyecto fin de ciclo de DAW: un portátil lee el coche por OBD-II con un ELM327 (VIN, RPM y códigos de avería), una API FastAPI lo guarda y una web Angular muestra los vehículos y envía informes.", "inLanguage": "es", "datePublished": "2025-06-01", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/taller/web-detalle.webp", "mainEntityOfPage": "https://www.web82.es/html/programacion/taller/taller.html", "keywords": "OBD-II, ELM327, Python, Tkinter, FastAPI, Angular, MySQL, diagnóstico de coches, taller mecánico, proyecto fin de ciclo DAW", "isBasedOn": "https://github.com/Anthonyx82/GestionTallerPFC"}</script>
 </head>
 
 <body>
@@ -67,245 +76,259 @@
     </nav>
   <main>
 
-    <!-- FEATURES -->
-    <section class="resume py-5 d-lg-flex justify-content-center align-items-center" id="resume">
+    <section class="resume py-5 d-lg-flex justify-content-center align-items-center" id="taller">
         <div class="container">
             <div class="row">
                 <div class="col-lg-10 col-md-10 mx-auto">
                     <div class="text-center">
-                        <h2 class="mb-4">Desarrollo del Proyecto</h2>
-                    </div>
-
-                    <p class="lead text-justify">
-                        Este proyecto ha sido diseñado con una arquitectura modular distribuida, compuesta por tres
-                        capas
-                        independientes:
-                        una aplicación cliente en Python que se conecta a un vehículo vía OBD2, una API REST
-                        desarrollada
-                        con FastAPI y una aplicación web frontend en Angular 18.
-                        Cada componente ha sido creado bajo principios de escalabilidad, mantenibilidad y seguridad.
-                    </p>
-
-                    <div class="text-center">
-                        <h2 class="mb-4">Casos de Uso y Escenarios Prácticos</h2>
+                        <h1 class="mb-4">Proyecto Taller 82: diagnóstico de coches por OBD-II con Python, FastAPI y Angular</h1>
+                        <p class="lead"><small>Proyecto Fin de Ciclo de Desarrollo de Aplicaciones Web (DAW) · IES Castelar · 2025 · Actualizado en diciembre de 2026</small></p>
                     </div>
                     <p class="lead text-justify">
-                        El sistema ha sido diseñado para adaptarse a distintos tamaños de talleres mecánicos,
-                        permitiendo una implementación
-                        flexible, eficiente y rentable. A continuación, se resumen los escenarios más comunes de uso
-                        real:
+                        Taller 82 fue mi <strong>proyecto de fin de ciclo de DAW</strong>. Es un sistema para talleres mecánicos
+                        pequeños: un portátil se conecta al coche por la toma <strong>OBD-II</strong>, lee sus datos y sus
+                        <strong>códigos de avería</strong>, el mecánico marca qué piezas ha revisado, y todo llega a una
+                        <strong>web</strong> donde se consulta cada vehículo y se le envía al cliente un <strong>informe por correo</strong>.
                     </p>
-
-                    <ul class="lead text-justify">
-                        <li>🔧 <strong>Taller pequeño (1–3 mecánicos):</strong> instalación local en un único equipo con
-                            el cliente OBD2,
-                            interfaz web para diagnóstico básico y generación de informes desde el mismo dispositivo.
-                        </li>
-                        <li>🔧 <strong>Taller mediano (4–10 mecánicos):</strong> servidor local centralizado que conecta
-                            múltiples
-                            pantallas, cada una asociada a un mecánico. Permite gestión simultánea de vehículos y
-                            coordinación de informes.
-                        </li>
-                        <li>🔧 <strong>Taller grande (+10 mecánicos):</strong> infraestructura escalada con contenedores
-                            distribuidos,
-                            control de acceso por usuario, múltiples clientes OBD2, y uso intensivo de trazabilidad e
-                            informes.</li>
-                    </ul>
                     <p class="lead text-justify">
-                        Además, el sistema incluye:
+                        La idea salió de algo que vi en talleres humildes: el cliente casi nunca sabe qué le han mirado al coche ni
+                        por qué. Con un lector ELM327 de unos pocos euros y software libre, cualquier taller puede darle un informe claro.
                     </p>
-                    <ul class="lead text-justify">
-                        <li>📩 Envío automático de informes por email al cliente con acceso seguro por token único.</li>
-                        <li>📘 Guía paso a paso para diagnósticos basada en errores OBD-II detectados.</li>
-                        <li>🔄 Historial completo de intervenciones para cada vehículo, con opción de aceptación/rechazo
-                            por parte del
-                            cliente.</li>
+                    <ul class="lead">
+                        <li>🌐 Demo en marcha: <a href="https://taller-front.web82.es/taller-front/" target="_blank" rel="noopener">taller-front.web82.es</a>
+                            (usuario <code>demo</code>, contraseña <code>demo1234</code>).</li>
+                        <li>⚙️ API: <a href="https://taller-api.web82.es/taller/api/docs" target="_blank" rel="noopener">documentación interactiva (Swagger)</a>.</li>
+                        <li>💾 Código: <a href="https://github.com/Anthonyx82/GestionTallerPFC" target="_blank" rel="noopener">github.com/Anthonyx82/GestionTallerPFC</a>.</li>
                     </ul>
 
-                    <div class="text-center">
-                        <h2 class="mb-4">Seguridad del Sistema</h2>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/taller/arquitectura.svg" class="img-fluid" width="900" height="400"
+                            alt="Esquema: coche, lector ELM327, portátil con el cliente Python, API FastAPI con MySQL, web Angular y el informe que recibe el cliente por correo">
+                        <figcaption><small>Del coche al cliente: tres programas que hablan entre sí por HTTPS.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="indice">Contenido</h2>
+                    <ul class="lead">
+                        <li><a href="#cliente">1. El programa del portátil (cliente OBD-II)</a></li>
+                        <li><a href="#api">2. La API (FastAPI + MySQL)</a></li>
+                        <li><a href="#web">3. La web (Angular 18)</a></li>
+                        <li><a href="#documentacion">4. Cómo hice la documentación</a></li>
+                        <li><a href="#despliegue">5. Despliegue</a></li>
+                        <li><a href="#2026">6. Lo que arreglé al volver a desplegarlo</a></li>
+                    </ul>
+
+                    <h2 class="mt-5 mb-3" id="cliente">1. El programa del portátil (cliente OBD-II)</h2>
+                    <p class="lead text-justify">
+                        Es una aplicación de escritorio en <strong>Python</strong> con <strong>Tkinter</strong> y ttkbootstrap, que se
+                        distribuye como <code>.exe</code> con PyInstaller. El mecánico inicia sesión con su usuario de la web, elige
+                        el puerto donde está el lector (USB o Bluetooth) y escribe la marca, el modelo y el año.
+                    </p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <figure class="text-center my-3">
+                                <img src="../../../images/project/taller/obd-login.webp" class="img-fluid rounded" width="488" height="500" loading="lazy"
+                                    alt="Cliente OBD-II: ventana de inicio de sesión con usuario y contraseña">
+                                <figcaption><small>Inicio de sesión contra la API.</small></figcaption>
+                            </figure>
+                        </div>
+                        <div class="col-md-6">
+                            <figure class="text-center my-3">
+                                <img src="../../../images/project/taller/obd-formulario.webp" class="img-fluid rounded" width="508" height="581" loading="lazy"
+                                    alt="Cliente OBD-II: puerto del lector ELM327 detectado y formulario con marca Renault, modelo Clio y año 2018">
+                                <figcaption><small>Detecta el lector ELM327 y pide los datos del coche.</small></figcaption>
+                            </figure>
+                        </div>
                     </div>
                     <p class="lead text-justify">
-                        La seguridad ha sido un pilar desde la concepción del proyecto. Se aplicaron buenas prácticas en
-                        todos los niveles,
-                        desde el backend hasta la infraestructura de red:
+                        Después viene la <strong>revisión visual</strong>: sobre una imagen del coche en «rayos X», el mecánico marca qué
+                        partes ha revisado (motor, chasis, caja de cambios) y, dentro de cada una, las piezas concretas.
                     </p>
-                    <ul class="lead text-justify">
-                        <li>🔒 <strong>Contraseñas:</strong> almacenadas con hashing robusto (bcrypt) mediante
-                            <code>passlib</code>.
-                        </li>
-                        <li>🔐 <strong>Autenticación:</strong> basada en JWT, con control de expiración y validación por
-                            roles.</li>
-                        <li>🔑 <strong>Tokens UUID:</strong> para compartir informes de forma segura con el cliente.
-                        </li>
-                        <li>🧾 <strong>Variables sensibles:</strong> gestionadas mediante archivos <code>.env</code>
-                            fuera del repositorio.
-                        </li>
-                        <li>🌐 <strong>Comunicación cifrada:</strong> todo el tráfico usa HTTPS con certificados SSL
-                            gestionados por
-                            <code>Traefik</code> y Let's Encrypt.
-                        </li>
-                        <li>🚫 <strong>Protección contra ataques:</strong> mitigación de SQL Injection, XSS y fuerza
-                            bruta mediante
-                            integración con Fail2Ban y el uso de Angular.</li>
-                        <li>📈 <strong>Trazabilidad:</strong> integración con Prometheus y Jaeger para detectar patrones
-                            sospechosos y
-                            diagnósticos anómalos.</li>
-                    </ul>
-
-                    <div class="text-center">
-                        <h2 class="mb-4">Estrategia de Pruebas y Validación</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <figure class="text-center my-3">
+                                <img src="../../../images/project/taller/obd-revision.webp" class="img-fluid rounded" width="800" height="800" loading="lazy"
+                                    alt="Revisión de partes del vehículo: coche en rayos X con interruptores para motor, chasis y caja de cambios">
+                                <figcaption><small>Partes generales del coche.</small></figcaption>
+                            </figure>
+                        </div>
+                        <div class="col-md-6">
+                            <figure class="text-center my-3">
+                                <img src="../../../images/project/taller/obd-motor.webp" class="img-fluid rounded" width="800" height="800" loading="lazy"
+                                    alt="Revisión del motor: foto del motor con interruptores para filtro de aire, bujías, inyectores, correa de distribución, turbo, alternador, batería, refrigerante y aceite">
+                                <figcaption><small>Piezas del motor, señaladas sobre la foto.</small></figcaption>
+                            </figure>
+                        </div>
                     </div>
                     <p class="lead text-justify">
-                        El proyecto ha sido validado exhaustivamente mediante múltiples capas de pruebas, asegurando su
-                        fiabilidad en
-                        entornos reales:
+                        Al terminar, el programa habla con el coche. El ELM327 se maneja con comandos de texto por el puerto serie:
                     </p>
-                    <ul class="lead text-justify">
-                        <li>✅ <strong>Pruebas unitarias:</strong> desarrolladas con <code>pytest</code> para validar los
-                            endpoints y la
-                            lógica del backend.</li>
-                        <li>🔗 <strong>Pruebas de integración:</strong> entre cliente, API y base de datos para
-                            garantizar la coherencia de
-                            los flujos.</li>
-                        <li>📊 <strong>Pruebas de rendimiento:</strong> realizadas con herramientas como
-                            <code>Locust</code> para evaluar el
-                            comportamiento ante carga alta.
-                        </li>
-                        <li>🧩 <strong>Entornos diferenciados:</strong> desarrollo, staging y producción, con control de
-                            versiones y
-                            rollback seguro mediante Docker.</li>
-                        <li>🚗 <strong>Validación con hardware real:</strong> pruebas con adaptadores OBD2 en múltiples
-                            modelos de
-                            vehículos, verificando la estabilidad del cliente.</li>
-                        <li>👀 <strong>Pruebas manuales de UI:</strong> simulación de flujos completos desde la lectura
-                            del vehículo hasta
-                            el envío del informe por correo.</li>
+                    <ul class="lead">
+                        <li><code>ATZ</code>, <code>ATE0</code> y <code>ATSP0</code>: reinicia el lector, quita el eco y elige el protocolo del coche automáticamente.</li>
+                        <li><code>0902</code>: el <strong>número de bastidor</strong> (VIN), que llega como bytes ASCII.</li>
+                        <li><code>010C</code>: las <strong>RPM</strong>; responde dos bytes A y B y las RPM son (A·256 + B) / 4.</li>
+                        <li><code>010D</code>: la <strong>velocidad</strong> en km/h.</li>
+                        <li><code>03</code>: los <strong>códigos de avería</strong> guardados. Cada código ocupa dos bytes: los dos primeros bits dicen
+                            si es de motor (P), chasis (C), carrocería (B) o red (U), y el resto, el número. Así <code>01 33</code> es
+                            <strong>P0133</strong> (sonda lambda lenta) y <code>04 20</code>, <strong>P0420</strong> (catalizador).</li>
                     </ul>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/taller/obd-enviado.webp" class="img-fluid rounded" width="508" height="581" loading="lazy"
+                            alt="Cliente OBD-II tras enviar: VIN VF1RJA00X68123456 leído y mensaje de datos enviados con errores detectados P0133 y P0420">
+                        <figcaption><small>VIN leído del coche y errores P0133 y P0420 enviados a la web.</small></figcaption>
+                    </figure>
                     <p class="lead text-justify">
-                        Este enfoque permite mantener una alta calidad en cada entrega del sistema y facilita el
-                        mantenimiento evolutivo del
-                        proyecto.
+                        <small>Las capturas son de una prueba con un <strong>ELM327 simulado</strong>: un pequeño script que crea un puerto
+                        serie virtual y responde como un lector conectado a un Renault Clio. Está en el repositorio
+                        (<code>taller-back-api/tools/fake_elm327.py</code>) para probar el cliente sin coche.</small>
                     </p>
 
-                    <!-- API Section -->
-                    <div class="text-center">
-                        <h2 class="mb-4">API REST en Python (FastAPI)</h2>
+                    <h2 class="mt-5 mb-3" id="api">2. La API (FastAPI + MySQL)</h2>
+                    <p class="lead text-justify">
+                        Es el centro del sistema. Está hecha con <strong>FastAPI</strong>: valida cada petición con Pydantic, guarda
+                        los datos en <strong>MySQL</strong> con SQLAlchemy y genera los informes.
+                    </p>
+                    <ul class="lead">
+                        <li>🔐 Registro e inicio de sesión con contraseñas cifradas con <strong>bcrypt</strong> y sesiones con <strong>JWT</strong>. Cada usuario solo ve sus vehículos.</li>
+                        <li>🚗 Endpoints para guardar, consultar, editar y borrar vehículos y sus códigos de avería.</li>
+                        <li>📧 Al pedir un informe, crea un <strong>token UUID</strong> y envía al cliente un correo con un enlace público a su
+                            informe, sin que tenga que registrarse.</li>
+                        <li>🖼 Busca automáticamente una foto de cada modelo de coche para la web.</li>
+                    </ul>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/taller/doc-swagger.webp" class="img-fluid rounded" width="1200" height="791" loading="lazy"
+                            alt="Swagger de la API del taller con los endpoints register, login, guardar-vehiculo, guardar-errores, mis-vehiculos y mis-errores">
+                        <figcaption><small>FastAPI genera sola la documentación interactiva (Swagger) de todos los endpoints.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="web">3. La web (Angular 18)</h2>
+                    <p class="lead text-justify">
+                        La web está hecha con <strong>Angular 18</strong> y Angular Material, y funciona igual en el ordenador que en el móvil.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/taller/web-inicio.webp" class="img-fluid rounded" width="1200" height="755" loading="lazy"
+                            alt="Página de inicio de Taller 82 con la foto de un taller y los botones de registro e inicio de sesión">
+                        <figcaption><small>Página de inicio.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        En <strong>Mis vehículos</strong> aparece cada coche revisado con su foto. Al pulsar uno se abren sus datos: VIN,
+                        RPM, velocidad y los <strong>códigos de avería</strong> que leyó el cliente. Desde ahí se escribe el correo del
+                        dueño y se le envía el informe.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/taller/web-vehiculos.webp" class="img-fluid rounded" width="1200" height="492" loading="lazy"
+                            alt="Mis vehículos: tarjetas de Seat León, Volkswagen Golf, Toyota Corolla y Ford Focus con su foto y botones de editar y borrar">
+                        <figcaption><small>Los vehículos del taller, con foto automática según el modelo.</small></figcaption>
+                    </figure>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/taller/web-detalle.webp" class="img-fluid rounded" width="1200" height="685" loading="lazy"
+                            alt="Detalle del Ford Focus: año, VIN, RPM, velocidad, errores P0562, U0100 y P0128 y campo para enviar el informe por email al cliente">
+                        <figcaption><small>Detalle de un coche con sus errores y el envío del informe.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        El cliente recibe un correo con un enlace a su <strong>informe</strong>: los datos del coche, las piezas revisadas y
+                        los errores, con botones para descargarlo en <strong>PDF</strong> (jsPDF y html2pdf.js) o compartirlo.
+                    </p>
+                    <div class="row">
+                        <div class="col-md-7">
+                            <figure class="text-center my-3">
+                                <img src="../../../images/project/taller/web-informe.webp" class="img-fluid rounded" width="800" height="898" loading="lazy"
+                                    alt="Informe público del vehículo: datos del Seat León, puntos revisados de motor y chasis, errores P0301 y P0171 y botones Descargar PDF y Compartir">
+                                <figcaption><small>Informe público que recibe el cliente.</small></figcaption>
+                            </figure>
+                        </div>
+                        <div class="col-md-5">
+                            <figure class="text-center my-3">
+                                <img src="../../../images/project/taller/web-movil.webp" class="img-fluid rounded" width="390" height="844" loading="lazy"
+                                    alt="Mis vehículos en la pantalla de un móvil, con las tarjetas una debajo de otra">
+                                <figcaption><small>La misma web en el móvil.</small></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <figure class="text-center my-4">
+                        <img src="../../../images/project/taller/web-editar.webp" class="img-fluid rounded" width="900" height="659" loading="lazy"
+                            alt="Formulario Editar vehículo con marca, modelo, año, RPM, velocidad y VIN">
+                        <figcaption><small>Edición de un vehículo.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="documentacion">4. Cómo hice la documentación</h2>
+                    <p class="lead text-justify">
+                        Una de las partes de las que estoy más contento. En vez de escribir la documentación a mano en un Word, la
+                        <strong>genero a partir del propio código</strong>, así que nunca se queda desactualizada:
+                    </p>
+                    <ul class="lead">
+                        <li><strong>API, con Sphinx.</strong> Cada endpoint tiene un comentario (<em>docstring</em>) con sus parámetros,
+                            lo que devuelve y sus errores. Sphinx, con las extensiones <code>autodoc</code>, <code>napoleon</code> y
+                            <code>sphinxcontrib-httpdomain</code>, lo convierte en una web y también en un <strong>PDF con LaTeX</strong>, con
+                            colores y tipografía propios. La API sirve esa web en
+                            <a href="https://taller-api.web82.es/taller/api/docs_html/" target="_blank" rel="noopener">/docs_html</a>.</li>
+                        <li><strong>Frontend, con Compodoc.</strong> Compodoc lee todos los componentes, servicios y rutas de Angular, junto
+                            con sus comentarios, y genera
+                            <a href="https://taller-front.web82.es/docs_html/" target="_blank" rel="noopener">su propia web de documentación</a>.</li>
+                        <li><strong>Capturas automáticas, con Puppeteer.</strong> El script <code>capture-and-inject.ts</code> inicia sesión
+                            en la API con un usuario de prueba, mete el token en un Chrome sin pantalla, recorre todas las páginas (inicio,
+                            registro, login, mis vehículos, edición e informe) y hace una captura de cada una. Además, puede insertar cada
+                            captura en el comentario de su componente para que salga dentro de Compodoc. Con un solo comando,
+                            <code>npm run docs:build</code>, se rehacen las capturas y la documentación entera.</li>
+                    </ul>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <figure class="text-center my-3">
+                                <img src="../../../images/project/taller/doc-sphinx.webp" class="img-fluid rounded" width="1200" height="791" loading="lazy"
+                                    alt="Documentación de la API generada con Sphinx: introducción, endpoints, modelos de datos y configuración">
+                                <figcaption><small>API documentada con Sphinx.</small></figcaption>
+                            </figure>
+                        </div>
+                        <div class="col-md-6">
+                            <figure class="text-center my-3">
+                                <img src="../../../images/project/taller/doc-compodoc.webp" class="img-fluid rounded" width="1200" height="791" loading="lazy"
+                                    alt="Documentación del frontend generada con Compodoc: descripción, instalación y desarrollo">
+                                <figcaption><small>Frontend documentado con Compodoc.</small></figcaption>
+                            </figure>
+                        </div>
                     </div>
                     <p class="lead text-justify">
-                        La API es el núcleo del sistema. Está desarrollada con <strong>FastAPI</strong> e implementa
-                        autenticación con <code>JWT</code>, validación de datos con <code>Pydantic</code>, y gestión ORM
-                        con
-                        <code>SQLAlchemy</code>. Expone múltiples endpoints para la gestión de usuarios, vehículos,
-                        errores
-                        OBD-II e informes técnicos.
+                        El proyecto también tiene <strong>pruebas automáticas</strong> de la API con pytest (registro, login, vehículos,
+                        errores e informes), que se ejecutan en Docker con <code>make test</code>.
                     </p>
-                    <ul class="lead text-justify">
-                        <li>🔐 Autenticación segura con tokens JWT y control de acceso.</li>
-                        <li>📋 Endpoints RESTful para CRUD de vehículos, errores e informes.</li>
-                        <li>📨 Envío automático de informes por correo con <code>FastAPI-Mail</code>.</li>
-                        <li>🧪 Validación exhaustiva de datos gracias a Pydantic.</li>
-                        <li>📄 Documentación Swagger accesible desde <code>/docs</code>.</li>
-                        <li>🔧 Código disponible en GitHub:
-                            <a class="lead"
-                                href="https://github.com/Anthonyx82/GestionTallerPFC/blob/main/taller-back-api/main.py">Ver
-                                código API</a>
-                        </li>
-                    </ul>
 
-                    <!-- Python Client Section -->
-                    <div class="text-center">
-                        <h2 class="mb-4">Cliente de Diagnóstico (Python + OBD2)</h2>
-                    </div>
+                    <h2 class="mt-5 mb-3" id="despliegue">5. Despliegue</h2>
                     <p class="lead text-justify">
-                        La aplicación cliente se comunica directamente con el vehículo usando un adaptador OBD2 ELM327.
-                        Ha
-                        sido desarrollada en Python, con una interfaz gráfica simple usando <code>Tkinter</code>, y se
-                        distribuye como ejecutable para Windows mediante <code>PyInstaller</code>.
+                        Todo corre en <strong>Docker</strong> en mi servidor de casa: MySQL, la API y la web (nginx). Se despliega con
+                        <strong>Portainer</strong> directamente desde el repositorio de GitHub, que construye las imágenes, y se publica con
+                        <strong>Traefik</strong> y certificados de Let's Encrypt, como el resto de mis proyectos. Cómo está montada esa
+                        infraestructura lo cuento en <a href="../../SysAdmin/inverso.html">BlackOpsDocker</a>, cómo se protege en
+                        <a href="../../ciberseguridad/proteccionServidor/proteccionServidor.html">fortalecimiento de servidores</a> y cómo
+                        se hacen sus copias en <a href="../../SysAdmin/copias.html">copias de seguridad</a>.
                     </p>
-                    <ul class="lead text-justify">
-                        <li>⚙️ Captura de datos en tiempo real: RPM, velocidad, temperatura, errores DTC.</li>
-                        <li>📤 Comunicación directa con la API vía <code>requests</code>.</li>
-                        <li>🔁 Envío automático de datos periódicos para almacenamiento y análisis.</li>
-                        <li>💻 Compatible con Windows 7 en adelante, sin dependencias externas.</li>
-                        <li>🔗 Código fuente disponible:
-                            <a class="lead"
-                                href="https://github.com/Anthonyx82/GestionTallerPFC/blob/main/taller-back-api/client.py">Ver
-                                cliente OBD2</a>
-                        </li>
-                    </ul>
-
-                    <!-- Frontend Angular -->
-                    <div class="text-center">
-                        <h2 class="mb-4">Interfaz Web (Frontend Angular 18)</h2>
-                    </div>
                     <p class="lead text-justify">
-                        La aplicación web permite gestionar toda la información del sistema de forma intuitiva.
-                        Desarrollada
-                        en Angular 18, proporciona una experiencia fluida tanto en escritorio como en móviles.
+                        La base de datos está en una <strong>red interna</strong> que solo ve la API, y los secretos (contraseñas de la base de
+                        datos y del correo) van en variables del stack, nunca en el repositorio, que trae un <code>.env.example</code>.
+                        Los informes salen desde un buzón propio, <code>taller@web82.es</code>, de mi
+                        <a href="../../SysAdmin/SMTP&amp;DNS/smtp&amp;dns.html">servidor de correo</a>.
                     </p>
-                    <ul class="lead text-justify">
-                        <li>🧑‍🔧 Registro de usuarios, login con JWT y control de sesión.</li>
-                        <li>🚗 Gestión completa de vehículos, errores e informes técnicos.</li>
-                        <li>📊 Visualización de métricas en tablas y paneles dinámicos.</li>
-                        <li>📎 Generación de informes en PDF desde el navegador con <code>html2pdf.js</code>.</li>
-                        <li>🎨 Diseño responsive con Angular Material.</li>
-                        <li>🌐 Repositorio:
-                            <a class="lead"
-                                href="https://github.com/Anthonyx82/GestionTallerPFC/tree/main/taller-front">Ver
-                                Frontend Angular</a>
-                        </li>
-                    </ul>
 
-                    <!-- Infraestructura -->
-                    <div class="text-center">
-                        <h2 class="mb-4">Despliegue y Arquitectura General</h2>
-                    </div>
+                    <h2 class="mt-5 mb-3" id="2026">6. Lo que arreglé al volver a desplegarlo</h2>
                     <p class="lead text-justify">
-                        Todo el sistema está contenedorizado con <code>Docker</code> y se expone mediante
-                        <code>Traefik</code> como proxy inverso, con subdominios personalizados para cada servicio. La
-                        solución permite un despliegue ágil y seguro, ideal para talleres pequeños sin conocimientos
-                        técnicos avanzados.
+                        Tras unos meses apagado, al volver a levantarlo no funcionaba. Arreglarlo fue una buena lección de mantenimiento:
                     </p>
-                    <ul class="lead text-justify">
-                        <li>🔗 Frontend: <a class="lead"
-                                href="https://anthonyx82.ddns.net/taller-front/">https://anthonyx82.ddns.net/taller-front/</a>
-                        </li>
-                        <li>🔗 API: <a class="lead"
-                                href="https://anthonyx82.ddns.net/taller/api/saludo">https://anthonyx82.ddns.net/taller/api/saludo</a>
-                        </li>
-                        <li>⚙️ Configuración completa:
-                            <a class="lead" href="https://github.com/Anthonyx82/GestionTallerPFC/tree/main">Ver
-                                configuración Docker & Traefik</a>
-                        </li>
+                    <ul class="lead">
+                        <li><strong>El login daba error 500.</strong> Las librerías de Python no tenían versión fija, y al reconstruir la imagen
+                            se instaló una combinación de <code>passlib</code> sin <code>bcrypt</code>. Ahora todas las versiones están fijadas.</li>
+                        <li><strong>La API se conectaba a veces a otra base de datos.</strong> En la red de Docker que comparten mis proyectos
+                            había tres servicios llamados <code>db</code>, y Docker repartía las conexiones entre ellos. La base de datos del
+                            taller pasó a una red interna propia con un nombre único.</li>
+                        <li><strong>La web no cargaba.</strong> Se compila para la ruta <code>/taller-front/</code>, pero nginx la servía en la raíz.</li>
+                        <li><strong>El enlace del informe usaba un dominio antiguo</strong> y el correo no tenía credenciales reales. Ahora la URL
+                            es configurable y los informes se envían de verdad.</li>
+                        <li><strong>El cliente del portátil no leía los códigos de avería</strong> (faltaba el comando <code>03</code>), mandaba
+                            las RPM con decimales y le faltaba un <code>import</code>. Ahora lee los errores, los envía y funciona también en Linux.</li>
+                        <li>El fichero <code>.env</code> con contraseñas estaba subido al repositorio público: lo quité y cambié esas contraseñas.</li>
                     </ul>
 
-                    <!-- DevOps Section (sin cambios importantes) -->
-                    <div class="text-center">
-                        <h2 class="mb-4">Integración con DevOps</h2>
+                    <div class="text-center mt-5">
+                        <a class="btn custom-btn custom-btn-bg custom-btn-link" href="https://github.com/Anthonyx82/GestionTallerPFC" target="_blank" rel="noopener">
+                            <i class="uil uil-github"></i> Ver el proyecto en GitHub</a>
                     </div>
-                    <p class="lead text-justify">
-                        El proyecto incorpora herramientas modernas de DevOps que aseguran trazabilidad, automatización
-                        y
-                        control del estado del sistema. A continuación puedes ver los apartados detallados para cada
-                        componente:
-                    </p>
-                    <ul class="lead text-justify">
-                        <li>- Traefik (proxy inverso) - <a class="lead" href="../../SysAdmin/inverso.html#traefik">Ver
-                                sección Traefik</a></li>
-                        <li>- Docker y Docker Compose - <a class="lead" href="../../SysAdmin/inverso.html#docker">Ver
-                                sección Docker</a></li>
-                        <li>- Prometheus (métricas) - <a class="lead" href="../../SysAdmin/inverso.html#prometheus">Ver
-                                sección Prometheus</a></li>
-                        <li>- Jaeger (tracing) - <a class="lead" href="../../SysAdmin/inverso.html">Ver sección
-                                Jaeger</a>
-                        </li>
-                        <li>- Uptime Kuma (uptime monitor) - <a class="lead" href="../../SysAdmin/inverso.html#kuma">Ver
-                                sección Uptime Kuma</a></li>
-                        <li>- Glances (monitorización del servidor) - <a class="lead"
-                                href="../../SysAdmin/inverso.html#glances">Ver sección Glances</a></li>
-                    </ul>
-
                 </div>
             </div>
         </div>
@@ -318,7 +341,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-12">
-                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2025
+                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2026
                     </p>
                 </div>
             </div>
