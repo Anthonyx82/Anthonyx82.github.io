@@ -109,7 +109,7 @@
                         <li><a href="#glances">Glances: el hardware en tiempo real</a></li>
                         <li><a href="#portainer">Portainer: todo desplegado desde Git</a></li>
                         <li><a href="#instalar">Puesta en marcha desde cero</a></li>
-                        <li><a href="#seguridad">Seguridad: fail2ban, límites, cabeceras y TLS</a></li>
+                        <li><a href="#seguridad">Seguridad (resumen)</a></li>
                     </ul>
 
                     <h2 class="mt-5 mb-3" id="traefik">Traefik: proxy inverso y certificados</h2>
@@ -250,49 +250,33 @@
                         <li>En Uptime Kuma, crea los monitores, la notificación de Telegram y la página de estado.</li>
                     </ol>
 
-                    <h2 class="mt-5 mb-3" id="seguridad">Seguridad: una cadena para todas las webs</h2>
+                    <h2 class="mt-5 mb-3" id="seguridad">Seguridad</h2>
                     <p class="lead text-justify">
-                        La seguridad no depende de que me acuerde de añadirla a cada proyecto. Traefik aplica a
-                        <strong>todas las rutas HTTPS</strong> una cadena global de middlewares, <code>secure-chain</code>, definida en
-                        <code>traefik/dynamic_conf.yml</code>. Cualquier web nueva que publique queda protegida desde el primer segundo:
+                        El stack trae la seguridad de serie. <code>traefik/dynamic_conf.yml</code> define una cadena,
+                        <code>secure-chain</code>, que <code>traefik.yml</code> aplica a <strong>todas las rutas HTTPS</strong>: fail2ban
+                        contra escáneres y fuerza bruta, límite de peticiones por IP, cabeceras de seguridad y TLS 1.2 como mínimo,
+                        con la IP real del visitante aunque llegue por Cloudflare. Además:
                     </p>
-                    <ol class="lead">
-                        <li><strong>Fail2ban</strong> (plugin <code>tomMoulard/fail2ban</code>). Las peticiones a rutas que solo buscan los
-                            escáneres (<code>/.env</code>, <code>/.git/config</code>, <code>wp-login.php</code>, <code>phpmyadmin</code>,
-                            <code>cgi-bin</code>…) se cortan y la IP queda <strong>baneada 3 horas en todos los dominios</strong>.
-                            También cuenta los fallos de contraseña (401/403): con 20 en 10 minutos, ban. Los bans se guardan en un
-                            fichero y sobreviven a los reinicios; mi red local nunca se banea.</li>
-                        <li><strong>Límite de peticiones</strong>: 100 por segundo por IP, con ráfagas de 300 y un máximo de 100
-                            simultáneas. No se nota al navegar ni al cargar el mapa, pero frena un ataque de fuerza bruta o un flood.</li>
-                        <li><strong>Cabeceras de seguridad</strong>: HSTS de un año, protección contra <em>clickjacking</em>
-                            (<code>X-Frame-Options</code>), <code>nosniff</code>, <code>Referrer-Policy</code> y <code>Permissions-Policy</code>.
-                            Además oculta las cabeceras que revelan la tecnología del backend.</li>
-                    </ol>
-                    <p class="lead text-justify">Y en la propia entrada de Traefik:</p>
                     <ul class="lead">
-                        <li><strong>TLS 1.2 como mínimo</strong>, solo cifrados modernos (ECDHE con AES-GCM o ChaCha20) y
-                            <code>sniStrict</code>: quien se conecta a la IP sin un dominio válido ni siquiera completa el saludo TLS.</li>
-                        <li><strong>HTTP → HTTPS</strong> para todo, sin romper la renovación de certificados de Let's Encrypt.</li>
-                        <li>Rechazo de rutas con caracteres codificados peligrosos (<code>%00</code>, <code>%5C</code>) y borrado de
-                            cabeceras «disfrazadas», como <code>X_Auth_User</code> haciéndose pasar por <code>X-Auth-User</code>, que
-                            algunos backends PHP o NGINX confunden.</li>
-                        <li>Solo los puertos <strong>80 y 443</strong> están abiertos. Prometheus, Jaeger, Glances, Portainer y las
-                            métricas solo se ven dentro de la red <code>web</code> o a través de Traefik con usuario y contraseña.</li>
-                        <li>Los secretos viven en <code>.env</code>, que nunca se sube a Git, y un servidor de reserva con IP virtual
-                            (keepalived) toma el relevo si el principal cae.</li>
+                        <li>Solo los puertos <strong>80 y 443</strong> están abiertos; el resto solo se ve dentro de la red <code>web</code>.</li>
+                        <li>Los paneles de administración piden usuario y contraseña (bcrypt) y van siempre por HTTPS.</li>
+                        <li>Los secretos viven en <code>.env</code>, que nunca se sube a Git; el repositorio trae un <code>.env.example</code>.</li>
                     </ul>
                     <p class="lead text-justify">
-                        Antes de activarlo lo probé en un Traefik paralelo con los mismos certificados. Comprobé que todas las webs
-                        respondían igual, que <code>/.env</code> provocaba el ban en todos los dominios, que un flood de 3000 peticiones
-                        recibía <code>429</code> a partir de unas 100 por segundo y que TLS 1.1 o la conexión sin dominio se rechazaban.
-                        El reinicio de producción duró 15 segundos.
+                        Qué hace cada capa, por qué y las pruebas con capturas (fail2ban en acción, TLS, cabeceras, SSH y las claves de
+                        servicio limitadas) están en
+                        <a href="../ciberseguridad/proteccionServidor/proteccionServidor.html">fortalecimiento de servidores</a>, en la
+                        sección de ciberseguridad.
                     </p>
-                    <p class="lead text-justify">
-                        El bastionado del propio servidor (SSH, cortafuegos, protección ante bots) lo explico, con capturas, en
-                        <a href="../ciberseguridad/proteccionServidor/proteccionServidor.html">fortalecimiento de servidores</a>, y cómo
-                        hago las copias (réplica cada 30 minutos y claves que no pueden borrar), en
-                        <a href="../ciberseguridad/proteccionServidor/copiaSeguridad.html">copias de seguridad</a>.
-                    </p>
+
+                    <div class="mt-5 p-4 rounded" style="border:1px solid rgba(127,127,127,.35)">
+                        <h2 class="h4 mb-3">Relacionado</h2>
+                        <ul class="lead mb-0">
+                            <li><a href="../ciberseguridad/proteccionServidor/proteccionServidor.html">Fortalecimiento de servidores</a> <small>(Ciberseguridad: cómo y por qué está protegido)</small></li>
+                            <li><a href="copias.html">Copias de seguridad de un entorno Docker</a> <small>(SysAdmin: réplica cada 30 min y backups)</small></li>
+                            <li><a href="mineopsdocker.html">MineOpsDocker: Minecraft autoalojado</a> <small>(SysAdmin: funciona sobre este stack)</small></li>
+                        </ul>
+                    </div>
 
                     <div class="text-center mt-5">
                         <a class="btn custom-btn custom-btn-bg custom-btn-link" href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">

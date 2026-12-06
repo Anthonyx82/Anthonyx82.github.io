@@ -88,9 +88,12 @@
                         En mi casa funcionan cuatro servidores con webs públicas, una tienda, un servidor de correo y una red de
                         Minecraft. En esta página explico, con <strong>capturas reales</strong> de los equipos, las capas que los
                         protegen: qué está abierto a Internet, cómo se filtra el tráfico, cómo se entra por SSH y cómo se limita
-                        lo que puede hacer cada automatización. La parte de infraestructura está en
-                        <a href="../../SysAdmin/inverso.html">BlackOpsDocker</a> y la de copias, en
-                        <a href="copiaSeguridad.html">copias de seguridad</a>.
+                        lo que puede hacer cada automatización.
+                    </p>
+                    <p class="lead text-justify"><small>Esta página es la parte de ciberseguridad. Cómo está montada la
+                        infraestructura (Traefik, monitorización, Portainer) está en
+                        <a href="../../SysAdmin/inverso.html">BlackOpsDocker</a>, y el sistema de copias y réplica, en
+                        <a href="../../SysAdmin/copias.html">copias de seguridad</a> (SysAdmin).</small>
                     </p>
 
                     <h2 class="mt-5 mb-3" id="indice">Contenido</h2>
@@ -122,7 +125,8 @@
                     <p class="lead text-justify">
                         Todas las peticiones HTTPS pasan por <strong>Traefik</strong>, que aplica a cada ruta una cadena global
                         llamada <code>secure-chain</code>. No depende de acordarme de configurarla en cada proyecto: cualquier web
-                        nueva queda protegida al publicarla.
+                        nueva queda protegida al publicarla. Cómo se publica una web en Traefik y el resto de su
+                        configuración están en <a href="../../SysAdmin/inverso.html#traefik">BlackOpsDocker</a>.
                     </p>
                     <figure class="text-center my-4">
                         <img src="../../../images/project/seguridad/mw.webp" class="img-fluid rounded" width="1152" height="162" loading="lazy"
@@ -199,6 +203,12 @@
                             alt="authorized_keys con claves de servicio restringidas: command fija el único comando, restrict y from limitan el origen; varias usan rrsync en solo lectura">
                         <figcaption><small>Si alguien robara una de estas claves, solo podría hacer esa tarea concreta desde esa IP.</small></figcaption>
                     </figure>
+                    <p class="lead text-justify">
+                        El caso más importante es el de las copias de seguridad. La clave con la que se escribe en el servidor de
+                        copias solo admite <code>rrsync -no-del</code>: puede añadir y actualizar, pero <strong>nunca borrar</strong>.
+                        Ni un ransomware que se hiciera con ella podría vaciar la copia. El sistema completo está en
+                        <a href="../../SysAdmin/copias.html#noborrar">copias de seguridad</a>.
+                    </p>
 
                     <h2 class="mt-5 mb-3" id="docker">6. Docker, paneles y secretos</h2>
                     <ul class="lead">
@@ -218,7 +228,7 @@
                         toma las IPs virtuales si el principal cae, y un <strong>SAI</strong> apaga los equipos de forma ordenada en
                         un corte de luz. Las métricas y trazas de Prometheus y Jaeger permiten ver después qué pasó. Todo está
                         detallado en <a href="../../SysAdmin/inverso.html">BlackOpsDocker</a> y en
-                        <a href="copiaSeguridad.html">copias de seguridad</a>.
+                        <a href="../../SysAdmin/copias.html">copias de seguridad</a>.
                     </p>
 
                     <h2 class="mt-5 mb-3" id="pendiente">8. Lo que aún puedo mejorar</h2>
@@ -227,6 +237,15 @@
                         hacen el router y Traefik), las actualizaciones de seguridad automáticas del sistema y un segundo factor en
                         los paneles de administración.
                     </p>
+
+                    <div class="mt-5 p-4 rounded" style="border:1px solid rgba(127,127,127,.35)">
+                        <h2 class="h4 mb-3">Relacionado</h2>
+                        <ul class="lead mb-0">
+                            <li><a href="../../SysAdmin/inverso.html">BlackOpsDocker: proxy inverso y monitorización</a> <small>(SysAdmin: Traefik, Prometheus, Jaeger, Kuma, Portainer)</small></li>
+                            <li><a href="../../SysAdmin/copias.html">Copias de seguridad de un entorno Docker</a> <small>(SysAdmin: réplica, backups y restauración)</small></li>
+                            <li><a href="../ataquesDDOS.html">Ataques DDoS</a> <small>(Ciberseguridad)</small></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
