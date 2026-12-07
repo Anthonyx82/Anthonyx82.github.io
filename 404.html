@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Página no encontrada (404) | Antonio Martin Sosa</title>
+    <meta name="description" content="La página que buscas no existe o ha cambiado de dirección. Vuelve al inicio del currículum de Antonio Martin Sosa o visita sus proyectos.">
+    <meta name="author" content="Antonio Martin Sosa">
+    <!-- Una página de error no debe indexarse, pero sí se siguen sus enlaces -->
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="stylesheet" href="/css/bootstrap.purged.css?v=20261122b">
+    <link rel="stylesheet" href="/css/unicons.css">
+    <link rel="icon" href="/images/Yo/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/tooplate-style.css?v=20261206">
+    <style>
+        .error-404 { min-height: 70vh; }
+        .error-404 .code {
+            font-size: clamp(5rem, 22vw, 11rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            background: linear-gradient(135deg, #ffc200, #ff6b00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .error-404 .sugerencias { list-style: none; padding: 0; margin: 2rem auto 0; max-width: 32rem; }
+        .error-404 .sugerencias li { margin: 0.6rem 0; }
+        .error-404 .sugerencias a { font-weight: 700; }
+        .error-404 .ruta { word-break: break-all; opacity: 0.75; }
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU -->
+    <nav class="navbar navbar-expand-sm navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class='uil uil-user'></i>Antonio Martin</a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="lead navbar-nav mx-auto">
+                    <li class="nav-item"><a href="/#about" class="nav-link"><span data-hover="About">Sobre Mi</span></a></li>
+                    <li class="nav-item"><a href="/#project" class="nav-link"><span data-hover="Projects">Proyectos</span></a></li>
+                    <li class="nav-item"><a href="/#resume" class="nav-link"><span data-hover="Resume">Resumen</span></a></li>
+                    <li class="nav-item"><a href="/#contact" class="nav-link"><span data-hover="Contact">Contactar</span></a></li>
+                </ul>
+                <ul class="lead navbar-nav">
+                    <div class="color-mode"><i class="color-mode-icon"></i></div>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="error-404 py-5 d-flex justify-content-center align-items-center">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 col-md-10 mx-auto text-center">
+                        <p class="code" aria-hidden="true">404</p>
+                        <h1 class="mb-3">Esta página no existe</h1>
+                        <p class="lead">
+                            Puede que la dirección esté mal escrita o que la página haya cambiado de sitio.
+                            No pasa nada: desde aquí puedes volver a todo lo demás.
+                        </p>
+                        <p class="ruta"><small id="ruta"></small></p>
+
+                        <a class="btn custom-btn custom-btn-bg custom-btn-link mt-3" href="/">
+                            <i class="uil uil-estate"></i> Volver al inicio</a>
+
+                        <ul class="sugerencias lead">
+                            <li><a href="/html/proyectosSysAdmin.html">Proyectos de sistemas y DevOps</a></li>
+                            <li><a href="/html/proyectosProgramacion.html">Proyectos de programación</a></li>
+                            <li><a href="/html/proyectosCiberseguridad.html">Proyectos de ciberseguridad</a></li>
+                            <li><a href="/#contact">Contactar conmigo</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-12">
+                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2026</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Muestra qué dirección se pidió (texto, sin HTML)
+        document.getElementById("ruta").textContent = "Dirección pedida: " + location.pathname;
+    </script>
+    <script defer src="/js/app.js?v=20261122b"></script>
+</body>
+
+</html>
