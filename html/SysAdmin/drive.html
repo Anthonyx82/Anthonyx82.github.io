@@ -26,7 +26,7 @@
     <meta property="og:image" content="https://www.web82.es/images/project/drive/amigo.webp">
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Drive autoalojado: Nextcloud con Traefik, SMTP propio y carpeta por usuario", "description": "Guía para montar tu propio Google Drive en casa: Nextcloud con Docker y Traefik, servidor SMTP propio, registro con aprobación y una carpeta por usuario por NFS.", "inLanguage": "es", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/drive/amigo.webp", "mainEntityOfPage": "https://www.web82.es/html/SysAdmin/drive.html", "keywords": "Nextcloud, Drive autoalojado, Docker, Traefik, proxy inverso, SMTP, docker-mailserver, NFS, homelab, Google Drive alternativa", "isBasedOn": "https://github.com/Anthonyx82/nextcloud-drive", "proficiencyLevel": "Intermediate"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Drive autoalojado: Nextcloud con Traefik, SMTP propio y carpeta por usuario", "description": "Guía para montar tu propio Google Drive en casa: Nextcloud con Docker y Traefik, servidor SMTP propio, registro con aprobación y una carpeta por usuario por NFS.", "inLanguage": "es", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/drive/amigo.webp", "mainEntityOfPage": "https://www.web82.es/html/SysAdmin/drive.html", "keywords": "Nextcloud, Drive autoalojado, Docker, Traefik, proxy inverso, SMTP, docker-mailserver, NFS, homelab, Google Drive alternativa", "isBasedOn": "https://github.com/Anthonyx82/CloudOpsDocker", "proficiencyLevel": "Intermediate"}</script>
 </head>
 
 <body>
@@ -90,11 +90,11 @@
                     </p>
                     <p class="lead text-justify">
                         Todo está publicado como repositorio libre:
-                        <a href="https://github.com/Anthonyx82/nextcloud-drive" target="_blank" rel="noopener">github.com/Anthonyx82/nextcloud-drive</a>.
+                        <a href="https://github.com/Anthonyx82/CloudOpsDocker" target="_blank" rel="noopener">github.com/Anthonyx82/CloudOpsDocker</a>.
                         Se apoya en el <a href="inverso.html">proxy inverso con Traefik</a> de
                         <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a> y en el
                         servidor de correo
-                        <a href="https://github.com/Anthonyx82/web82-mail-server" target="_blank" rel="noopener">web82-mail-server</a>.
+                        <a href="https://github.com/Anthonyx82/MailOpsDocker" target="_blank" rel="noopener">MailOpsDocker</a>.
                         Aquí cuento cómo funciona, por qué merece la pena, cómo ponerlo en marcha y los tropiezos que tuve por el camino.
                     </p>
                     <figure class="text-center my-4">
@@ -125,7 +125,7 @@
                         <li><strong>Traefik</strong>: proxy inverso con certificados de Let's Encrypt. El de
                             <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a> ya trae el certresolver preparado.</li>
                         <li><strong>docker-mailserver</strong> (Postfix + Dovecot + Rspamd): el servidor SMTP, en su propio repositorio
-                            (<a href="https://github.com/Anthonyx82/web82-mail-server" target="_blank" rel="noopener">web82-mail-server</a>).</li>
+                            (<a href="https://github.com/Anthonyx82/MailOpsDocker" target="_blank" rel="noopener">MailOpsDocker</a>).</li>
                         <li><strong>Un servidor de archivos con NFS</strong> (en mi caso el equipo de las copias de seguridad).</li>
                     </ul>
 
@@ -141,7 +141,7 @@
                     <div class="text-center"><h2 id="instalacion">Instalación paso a paso</h2></div>
                     <div class="code-demo">
                         <span class="code-demo-title">1. Descargar y preparar</span>
-                        <pre><code>git clone https://github.com/Anthonyx82/nextcloud-drive.git /mnt/raid0/nextcloud-drive
+                        <pre><code>git clone https://github.com/Anthonyx82/CloudOpsDocker.git /mnt/raid0/nextcloud-drive
 cd /mnt/raid0/nextcloud-drive
 cp .env.example .env      # rellena contraseñas largas y aleatorias y tu dominio
 mkdir -p html db          # datos propios de Nextcloud
@@ -195,7 +195,7 @@ $OCC background:cron                  # tareas de fondo por cron (ver más abajo
                         configúralo con el script del repositorio, que lee la contraseña de una variable de entorno. Cómo montar el servidor de correo en sí
                         (Postfix, Dovecot, DNS y certificados) lo explico en la guía de
                         <a href="SMTP&amp;DNS/smtp&amp;dns.html">servidor SMTP y DNS con Docker</a> y en el repositorio
-                        <a href="https://github.com/Anthonyx82/web82-mail-server" target="_blank" rel="noopener">web82-mail-server</a>:
+                        <a href="https://github.com/Anthonyx82/MailOpsDocker" target="_blank" rel="noopener">MailOpsDocker</a>:
                     </p>
                     <div class="code-demo">
                         <span class="code-demo-title">Configurar el SMTP</span>
@@ -373,11 +373,11 @@ $OCC files_external:applicable --add-group=amigos 3</code></pre>
                     <p class="lead text-justify">
                         Con un Traefik, un servidor de correo y un disco en red tienes un servicio parecido a Google Drive, con tus reglas: quién entra,
                         dónde se guardan los archivos y qué pasa si algo se cae. Los tres repositorios son libres:
-                        <a href="https://github.com/Anthonyx82/nextcloud-drive" target="_blank" rel="noopener">nextcloud-drive</a>,
-                        <a href="https://github.com/Anthonyx82/web82-mail-server" target="_blank" rel="noopener">web82-mail-server</a> y el proxy
+                        <a href="https://github.com/Anthonyx82/CloudOpsDocker" target="_blank" rel="noopener">CloudOpsDocker</a>,
+                        <a href="https://github.com/Anthonyx82/MailOpsDocker" target="_blank" rel="noopener">MailOpsDocker</a> y el proxy
                         <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a>. Con el mismo patrón
                         publiqué también el de
-                        <a href="https://github.com/Anthonyx82/adguard" target="_blank" rel="noopener">AdGuard Home</a>, que bloquea anuncios en toda la red
+                        <a href="https://github.com/Anthonyx82/VoidOpsDocker" target="_blank" rel="noopener">AdGuard Home</a>, que bloquea anuncios en toda la red
                         de casa. Si te sirve, una estrella en GitHub siempre se agradece.
                     </p>
                 </div>
