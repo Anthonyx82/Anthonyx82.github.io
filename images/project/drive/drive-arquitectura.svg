@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" width="900" height="490" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Arquitectura del Drive con Nextcloud</title>
+  <desc id="d">Los usuarios entran por Traefik con HTTPS a Nextcloud, que usa MariaDB y Redis en una red interna, monta por NFS el disco de otro servidor y envía correo por un servidor SMTP propio. Un servidor de reserva levanta el Drive con un volcado de la base de datos.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="900" height="490" fill="#f8fafc"/>
+
+  <!-- grupo serverC -->
+  <rect x="235" y="28" width="440" height="290" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="250" y="52" font-size="15" font-weight="700" fill="#3730a3">serverC (Docker)</text>
+
+  <!-- usuarios -->
+  <rect x="20" y="215" width="180" height="70" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="110" y="244" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Navegador, móvil</text>
+  <text x="110" y="266" font-size="15" text-anchor="middle" fill="#334155">o app de escritorio</text>
+
+  <!-- traefik -->
+  <rect x="255" y="215" width="170" height="70" rx="10" fill="#fff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="340" y="244" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Traefik</text>
+  <text x="340" y="266" font-size="14" text-anchor="middle" fill="#334155">443 · Let's Encrypt</text>
+
+  <!-- app -->
+  <rect x="480" y="215" width="170" height="70" rx="10" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+  <text x="565" y="244" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">nextcloud-app</text>
+  <text x="565" y="266" font-size="14" text-anchor="middle" fill="#334155">Apache + PHP</text>
+
+  <!-- db y redis -->
+  <rect x="290" y="68" width="170" height="62" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+  <text x="375" y="95" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">nextcloud-db</text>
+  <text x="375" y="115" font-size="14" text-anchor="middle" fill="#334155">MariaDB 11.4</text>
+  <rect x="490" y="68" width="170" height="62" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+  <text x="575" y="95" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">nextcloud-redis</text>
+  <text x="575" y="115" font-size="14" text-anchor="middle" fill="#334155">cache y bloqueos</text>
+
+  <!-- server (NFS) -->
+  <rect x="725" y="215" width="160" height="70" rx="10" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+  <text x="805" y="244" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">server (archivos)</text>
+  <text x="805" y="266" font-size="14" text-anchor="middle" fill="#334155">disco real · NFS</text>
+
+  <!-- smtp -->
+  <rect x="480" y="372" width="170" height="70" rx="10" fill="#fff" stroke="#9333ea" stroke-width="2"/>
+  <text x="565" y="401" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Servidor SMTP</text>
+  <text x="565" y="423" font-size="14" text-anchor="middle" fill="#334155">mail.web82.es · 587</text>
+
+  <!-- serverC2 -->
+  <rect x="255" y="372" width="170" height="70" rx="10" fill="#fff" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="340" y="401" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">serverC2 (reserva)</text>
+  <text x="340" y="423" font-size="14" text-anchor="middle" fill="#334155">levanta el Drive si cae</text>
+
+  <!-- flechas -->
+  <line x1="200" y1="250" x2="253" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="226" y="240" font-size="13" text-anchor="middle" fill="#475569">HTTPS</text>
+  <line x1="425" y1="250" x2="478" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="452" y="240" font-size="13" text-anchor="middle" fill="#475569">HTTP</text>
+  <line x1="520" y1="215" x2="405" y2="132" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="580" y1="215" x2="578" y2="132" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="650" y1="250" x2="723" y2="250" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="687" y="240" font-size="13" text-anchor="middle" fill="#475569">NFS</text>
+  <line x1="565" y1="285" x2="565" y2="370" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="577" y="335" font-size="13" fill="#475569">correo (STARTTLS)</text>
+  <line x1="480" y1="275" x2="400" y2="370" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="318" y="338" font-size="13" text-anchor="middle" fill="#475569">volcado de la BD</text>
+  <text x="318" y="355" font-size="13" text-anchor="middle" fill="#475569">cada 30 min</text>
+  <!-- serverC2 monta el mismo NFS -->
+  <path d="M340 442 V464 H805 V287" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="580" y="482" font-size="13" text-anchor="middle" fill="#475569">serverC2 monta el mismo NFS</text>
+</svg>

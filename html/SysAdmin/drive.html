@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Guía para montar tu propio Google Drive en casa: Nextcloud con Docker y Traefik, servidor SMTP propio, registro con aprobación y una carpeta por usuario por NFS.">
+    <meta name="author" content="Antonio Martin Sosa">
+
+    <title>Drive autoalojado: Nextcloud con Traefik, SMTP propio y carpeta por usuario | Antonio Martin Sosa</title>
+
+    <link rel="stylesheet" href="../../css/bootstrap.purged.css?v=20261122b">
+    <link rel="stylesheet" href="../../css/unicons.css">
+
+    <!-- FAVICON -->
+    <link rel="icon" href="../../images/Yo/favicon.ico" type="image/x-icon">
+
+    <!-- MAIN STYLE -->
+    <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/tooplate-style.css?v=20261206">
+    <link rel="canonical" href="https://www.web82.es/html/SysAdmin/drive.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Drive autoalojado: Nextcloud con Traefik, SMTP propio y carpeta por usuario">
+    <meta property="og:description" content="Guía para montar tu propio Google Drive en casa: Nextcloud con Docker y Traefik, servidor SMTP propio, registro con aprobación y una carpeta por usuario por NFS.">
+    <meta property="og:url" content="https://www.web82.es/html/SysAdmin/drive.html">
+    <meta property="og:image" content="https://www.web82.es/images/project/drive/amigo.webp">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Drive autoalojado: Nextcloud con Traefik, SMTP propio y carpeta por usuario", "description": "Guía para montar tu propio Google Drive en casa: Nextcloud con Docker y Traefik, servidor SMTP propio, registro con aprobación y una carpeta por usuario por NFS.", "inLanguage": "es", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/drive/amigo.webp", "mainEntityOfPage": "https://www.web82.es/html/SysAdmin/drive.html", "keywords": "Nextcloud, Drive autoalojado, Docker, Traefik, proxy inverso, SMTP, docker-mailserver, NFS, homelab, Google Drive alternativa", "isBasedOn": "https://github.com/Anthonyx82/nextcloud-drive", "proficiencyLevel": "Intermediate"}</script>
+</head>
+
+<body>
+
+    <!-- MENU -->
+    <nav class="navbar navbar-expand-sm navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html"><i class='uil uil-user'></i>Antonio Martin</a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="lead navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a href="../../index.html#about" class="nav-link"><span data-hover="About">Sobre Mi</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../index.html#project" class="nav-link"><span
+                                data-hover="Projects">Proyectos</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../index.html#resume" class="nav-link"><span data-hover="Resume">Resumen</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../index.html#contact" class="nav-link"><span
+                                data-hover="Contact">Contactar</span></a>
+                    </li>
+                </ul>
+
+                <ul class="lead navbar-nav">
+                    <div class="color-mode">
+                        <i class="color-mode-icon"></i>
+                    </div>
+                </ul>
+            </div>
+        </div>
+    </nav>
+  <main>
+
+    <!-- FEATURES -->
+    <section class="resume py-5 d-lg-flex justify-content-center align-items-center" id="resume">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 col-md-10 mx-auto">
+                    <div class="text-center">
+                        <h1 class="mb-4">Drive autoalojado: Nextcloud con Traefik, SMTP propio y carpeta por usuario</h1>
+                        <p class="lead"><small>Tu propio «Google Drive» en casa, sin duplicar archivos · Diciembre de 2026</small></p>
+                    </div>
+                    <p class="lead text-justify">
+                        Quería un sitio web donde mis amigos pudieran <strong>subir y bajar archivos</strong> (sobre todo los
+                        vídeos que grabo con la cámara) sin que nadie tuviera que entrar por SCP a mi servidor de copias.
+                        Lo resolví montando <strong>Nextcloud</strong> detrás de <strong>Traefik</strong>, con un
+                        <strong>servidor de correo propio</strong> para recuperar contraseñas y avisarme de las altas, un
+                        <strong>registro con aprobación</strong> limitado a los dominios que yo decida y
+                        <strong>una carpeta por usuario</strong> en otro equipo de la red, montada por NFS y sin copiar nada.
+                    </p>
+                    <p class="lead text-justify">
+                        Todo está publicado como repositorio libre:
+                        <a href="https://github.com/Anthonyx82/nextcloud-drive" target="_blank" rel="noopener">github.com/Anthonyx82/nextcloud-drive</a>.
+                        Se apoya en el <a href="inverso.html">proxy inverso con Traefik</a> de
+                        <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a> y en el
+                        servidor de correo
+                        <a href="https://github.com/Anthonyx82/web82-mail-server" target="_blank" rel="noopener">web82-mail-server</a>.
+                        Aquí cuento cómo funciona, por qué merece la pena, cómo ponerlo en marcha y los tropiezos que tuve por el camino.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/drive/drive-arquitectura.svg" class="img-fluid" width="900" height="490"
+                            alt="Diagrama del Drive: el navegador entra por Traefik con HTTPS a Nextcloud, que usa MariaDB y Redis en una red interna, monta por NFS el disco de otro servidor y envía correo por un servidor SMTP; un servidor de reserva levanta el Drive con un volcado de la base de datos">
+                        <figcaption><small>Arquitectura: Traefik delante, la base de datos en una red interna y los archivos en otro equipo por NFS.</small></figcaption>
+                    </figure>
+
+                    <div class="text-center"><h2 id="ventajas">Ventajas frente a lo de siempre</h2></div>
+                    <ul class="lead text-justify">
+                        <li><strong>Tus datos, en tu casa</strong>, con una interfaz web como la de Google Drive y aplicaciones de escritorio y móvil.</li>
+                        <li><strong>Sin duplicar archivos</strong>: el disco de otro servidor se monta por NFS y Nextcloud lo muestra como
+                            almacenamiento externo. No hay una segunda copia en el servidor del Drive.</li>
+                        <li><strong>Multiusuario de verdad</strong>: cada amigo se registra con su correo, yo lo apruebo y tiene su
+                            carpeta (<code>usuarios/&lt;nombre&gt;/</code>). Como administrador veo todas; ellos solo la suya.</li>
+                        <li><strong>Correo que funciona</strong>: «¿Has olvidado la contraseña?» y los avisos de alta salen por mi propio
+                            servidor SMTP, sin depender de nadie.</li>
+                        <li><strong>Alta disponibilidad barata</strong>: si el servidor principal cae, uno de reserva levanta el Drive con
+                            sus usuarios y su configuración. Los archivos no se mueven porque ya viven en el NFS.</li>
+                        <li><strong>Reproducible</strong>: todo vive en Git con un <code>.env.example</code>; si pierdes el servidor,
+                            clonas y vuelves a estar en marcha (<a href="copias.html">las copias de seguridad</a> hacen el resto).</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="piezas">Las piezas</h2></div>
+                    <ul class="lead text-justify">
+                        <li><strong>nextcloud-app</strong> (Apache + PHP): la aplicación. Es el único contenedor en dos redes: la de Traefik y una interna.</li>
+                        <li><strong>nextcloud-db</strong> (MariaDB 11.4) y <strong>nextcloud-redis</strong> (cache y bloqueos de ficheros): solo en la red interna.</li>
+                        <li><strong>Traefik</strong>: proxy inverso con certificados de Let's Encrypt. El de
+                            <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a> ya trae el certresolver preparado.</li>
+                        <li><strong>docker-mailserver</strong> (Postfix + Dovecot + Rspamd): el servidor SMTP, en su propio repositorio
+                            (<a href="https://github.com/Anthonyx82/web82-mail-server" target="_blank" rel="noopener">web82-mail-server</a>).</li>
+                        <li><strong>Un servidor de archivos con NFS</strong> (en mi caso el equipo de las copias de seguridad).</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="requisitos">Qué necesitas</h2></div>
+                    <ul class="lead text-justify">
+                        <li>Un equipo Linux con <strong>Docker</strong> y <strong>docker compose v2</strong>.</li>
+                        <li>Un <strong>Traefik</strong> en una red Docker externa llamada <code>web</code>, con un certresolver llamado <code>myresolver</code>.</li>
+                        <li>Un <strong>dominio</strong> y los puertos 80/443 abiertos hacia tu Traefik.</li>
+                        <li>Un <strong>servidor SMTP</strong> con un buzón para el Drive. Sin él no hay recuperación de contraseña ni avisos.</li>
+                        <li>Opcional: un servidor de archivos con NFS.</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="instalacion">Instalación paso a paso</h2></div>
+                    <div class="code-demo">
+                        <span class="code-demo-title">1. Descargar y preparar</span>
+                        <pre><code>git clone https://github.com/Anthonyx82/nextcloud-drive.git /mnt/raid0/nextcloud-drive
+cd /mnt/raid0/nextcloud-drive
+cp .env.example .env      # rellena contraseñas largas y aleatorias y tu dominio
+mkdir -p html db          # datos propios de Nextcloud
+docker compose --env-file .env up -d</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Si usas Portainer, crea un stack desde el repositorio y pon las variables del <code>.env</code>
+                        (explicado con capturas en la <a href="mineopsdocker.html#portainer">guía de MineOpsDocker</a>).
+                        Traefik pide el certificado en cuanto el dominio resuelve, así que crea el registro DNS antes o justo después de arrancar.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">2. Ajustes de una sola vez</span>
+                        <pre><code>OCC="docker exec -u www-data nextcloud-app php occ"
+$OCC config:system:set overwritehost --value=drive.tudominio.com
+$OCC config:system:set overwriteprotocol --value=https
+$OCC config:system:set trusted_proxies 0 --value=172.16.0.0/12   # la red de Traefik
+$OCC app:enable files_external
+$OCC background:cron                  # tareas de fondo por cron (ver más abajo)</code></pre>
+                    </div>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/drive/login.webp" class="img-fluid rounded" width="1200" height="750" loading="lazy"
+                            alt="Pantalla de inicio de sesión de Nextcloud con los enlaces «¿Contraseña olvidada?» y «Registrarse»">
+                        <figcaption><small>El acceso al Drive: con «¿Contraseña olvidada?» y «Registrarse» activos gracias al correo y a la app de registro.</small></figcaption>
+                    </figure>
+
+                    <div class="text-center"><h2 id="traefik">El proxy inverso: Traefik</h2></div>
+                    <p class="lead text-justify">
+                        Nextcloud se publica con cuatro etiquetas, como cualquier otro servicio del
+                        <a href="inverso.html">stack con Traefik</a>. Hay una que es fácil olvidar:
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Etiquetas de nextcloud-app</span>
+                        <pre><code>- "traefik.enable=true"
+- "traefik.docker.network=web"      # ¡imprescindible: el contenedor está en dos redes!
+- "traefik.http.routers.nextcloud.rule=Host(`drive.tudominio.com`)"
+- "traefik.http.routers.nextcloud.entrypoints=websecure"
+- "traefik.http.routers.nextcloud.tls.certresolver=myresolver"
+- "traefik.http.services.nextcloud.loadbalancer.server.port=80"</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Sin <code>traefik.docker.network=web</code>, Traefik puede elegir la IP de la red interna, a la que no llega. El síntoma es
+                        raro: el <strong>HTTP responde pero el HTTPS se queda colgado</strong>. Me costó un rato darme cuenta, porque el contenedor
+                        funcionaba perfectamente por dentro. Además, para subidas largas conviene subir el
+                        <code>respondingTimeouts.readTimeout</code> del entrypoint <code>websecure</code> (yo lo tengo en 3600 s).
+                    </p>
+
+                    <div class="text-center"><h2 id="smtp">Correo propio (SMTP)</h2></div>
+                    <p class="lead text-justify">
+                        Nextcloud necesita enviar correo para tres cosas: recuperar contraseñas, verificar el correo de quien se registra y
+                        avisarme de las solicitudes pendientes. Usa un buzón dedicado (<code>drive@tudominio.com</code>) en tu servidor de correo y
+                        configúralo con el script del repositorio, que lee la contraseña de una variable de entorno:
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Configurar el SMTP</span>
+                        <pre><code># 1) crear el buzón en docker-mailserver
+docker exec mailserver setup email add drive@tudominio.com
+# 2) configurarlo en Nextcloud (587, STARTTLS)
+SMTP_HOST=mail.tudominio.com SMTP_USER=drive@tudominio.com \
+SMTP_PASSWORD='…' MAIL_DOMAIN=tudominio.com ./scripts/configurar-smtp.sh</code></pre>
+                    </div>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/drive/smtp.webp" class="img-fluid rounded" width="904" height="318" loading="lazy"
+                            alt="Ajustes de Nextcloud: servidor de correo con modo SMTP, cifrado STARTTLS, remitente drive en web82.es y puerto 587">
+                        <figcaption><small>Administración → Ajustes básicos: el servidor de correo ya configurado (la contraseña no se muestra).</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Para comprobar que el contenedor llega al servidor y que el TLS es válido, basta con una conexión de prueba:
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/drive/term-smtp.webp" class="img-fluid rounded" width="1000" height="318" loading="lazy"
+                            alt="Terminal con una conexión openssl STARTTLS al servidor de correo en el puerto 587: TLS 1.3, certificado válido y verificación correcta">
+                        <figcaption><small>Desde el propio contenedor: TLS 1.3 y «Verification: OK» contra el puerto 587.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        ⚠ <strong>Cuidado con los secretos:</strong> <code>occ config:system:set … --value=&lt;secreto&gt;</code>
+                        <strong>imprime el valor</strong> por pantalla (y a los logs). A mí se me coló así la contraseña del buzón; la cambié
+                        al momento. El script del repositorio descarta la salida de esos comandos. Y para que tu correo llegue bien a Gmail y similares,
+                        el dominio necesita sus registros SPF, DKIM y DMARC (eso se configura en el servidor de correo, no en Nextcloud).
+                    </p>
+
+                    <div class="text-center"><h2 id="registro">Registro con aprobación y dominios permitidos</h2></div>
+                    <p class="lead text-justify">
+                        Quería que mis amigos pudieran darse de alta solos, pero <strong>no que cualquiera en Internet</strong> pudiera crearse una
+                        cuenta en mi servidor. La app <strong>registration</strong> de Nextcloud lo permite con tres capas: lista de dominios de correo,
+                        verificación del correo y aprobación del administrador.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Registro limitado y con aprobación</span>
+                        <pre><code>$OCC app:install registration
+$OCC config:app:set registration allowed_domains --value="tudominio.com;gmail.com"   # separador ;
+$OCC config:app:set registration domains_is_blocklist --value=no
+$OCC config:app:set registration admin_approval_required --value=yes
+$OCC group:add amigos
+$OCC config:app:set registration registered_user_group --value=amigos</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Lo que me importaba comprobar era el <em>typosquatting</em>: que <code>@fakeweb82.es</code> o <code>@web82.es.otro.com</code> no
+                        pasaran al permitir <code>web82.es</code>. Lo verifiqué leyendo el código de la app: compara el dominio del correo con
+                        <strong>igualdad exacta</strong> (salvo que uses comodines con <code>*</code>), así que no hay coincidencias parciales.
+                        Quien se registra recibe un enlace de verificación (debe poseer ese buzón) y su cuenta queda pendiente de que yo la apruebe.
+                        Ojo: la configuración está comprobada en los ajustes y en el código, pero <strong>todavía no he pasado por el flujo completo con un
+                        registro real</strong> (incluido el aviso por correo al administrador).
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/drive/registro.webp" class="img-fluid rounded" width="1200" height="750" loading="lazy"
+                            alt="Página de registro de Nextcloud que avisa de que solo se permiten los dominios web82.es y gmail.com">
+                        <figcaption><small>La página pública de registro avisa de los dominios permitidos.</small></figcaption>
+                    </figure>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/drive/registro-admin.webp" class="img-fluid rounded" width="1200" height="750" loading="lazy"
+                            alt="Ajustes de la app de registro: requerir aprobación del administrador, grupo predeterminado amigos y dominios permitidos web82.es y gmail.com">
+                        <figcaption><small>Los ajustes del administrador: aprobación obligatoria, grupo «amigos» y dominios permitidos.</small></figcaption>
+                    </figure>
+
+                    <div class="text-center"><h2 id="nfs">Los archivos de otro servidor, por NFS y sin copiarlos</h2></div>
+                    <p class="lead text-justify">
+                        Mi servidor de copias ya tenía cientos de GB. En lugar de copiarlos al servidor del Drive, el servidor de archivos los
+                        <strong>exporta por NFS</strong> solo a las IP del Drive, y Nextcloud los usa como almacenamiento externo. Las escrituras
+                        remotas se guardan como un usuario normal (<code>all_squash</code>), sin root remoto.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">En el servidor de archivos: /etc/exports</span>
+                        <pre><code>/mnt/Server_backup  192.168.1.130(rw,sync,all_squash,anonuid=1000,anongid=1000,no_subtree_check)</code></pre>
+                    </div>
+                    <div class="code-demo">
+                        <span class="code-demo-title">En el servidor del Drive: /etc/fstab y almacenamiento externo</span>
+                        <pre><code>192.168.1.131:/mnt/Server_backup  /mnt/nfs-server_backup  nfs  rw,soft,timeo=30,retrans=3,_netdev,nofail  0  0
+
+$OCC files_external:create "Server_backup" local null::null -c datadir=/mnt/server_backup
+$OCC files_external:applicable --add-user=admin 1     # solo el administrador</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        <code>soft,nofail</code> es importante: si el servidor de archivos se apaga, esas carpetas dejan de verse, pero el Drive y el
+                        sistema siguen funcionando en lugar de quedarse colgados. Dos detalles más: esas carpetas las ve <strong>solo el administrador</strong>
+                        (son datos importantes) y, en mi caso, el Drive tiene escritura sobre ellas, así que borrar desde la web es borrar de verdad.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/drive/almacenamiento.webp" class="img-fluid rounded" width="1200" height="750" loading="lazy"
+                            alt="Ajustes de almacenamiento externo de Nextcloud con tres carpetas locales: Server_backup, Minecraft_backup y Mis archivos, cada una disponible para usuarios o grupos concretos">
+                        <figcaption><small>Almacenamiento externo. El icono rojo de «Mis archivos» es normal: usa la variable <code>$user</code> y Nextcloud no puede comprobar esa ruta hasta que entra un usuario concreto.</small></figcaption>
+                    </figure>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/drive/term-nfs.webp" class="img-fluid rounded" width="1000" height="384" loading="lazy"
+                            alt="Terminal con df mostrando los discos de server montados por NFS, el tamaño de los datos propios de Nextcloud y los tres contenedores en marcha">
+                        <figcaption><small>Los terabytes viven en el servidor de archivos (NFS); en el del Drive solo quedan unos GB de datos propios.</small></figcaption>
+                    </figure>
+
+                    <div class="text-center"><h2 id="carpetas">Una carpeta por amigo</h2></div>
+                    <p class="lead text-justify">
+                        Un segundo almacenamiento externo con la variable <code>$user</code> da a cada miembro del grupo <code>amigos</code> su propia carpeta:
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Carpeta personal por usuario</span>
+                        <pre><code>$OCC files_external:create "Mis archivos" local null::null -c 'datadir=/mnt/server_backup/usuarios/$user'
+$OCC files_external:applicable --add-group=amigos 3</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Nextcloud <strong>no crea</strong> el directorio si no existe, así que un pequeño script
+                        (<code>nextcloud-mkuserdirs</code>, con cron cada 5 minutos) crea <code>usuarios/&lt;nombre&gt;/</code> en el servidor de archivos
+                        para cada miembro del grupo, con el nombre saneado para evitar rutas raras. Otro (<code>nextcloud-scan-amigos</code>) reescanea
+                        solo esas carpetas: Nextcloud cachea cada almacenamiento externo por usuario, y sin él lo que yo dejo en la carpeta de un amigo
+                        no aparece en su vista hasta que alguien la reindexa.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/drive/amigo.webp" class="img-fluid rounded" width="1200" height="750" loading="lazy"
+                            alt="Vista de un usuario normal en Nextcloud: su carpeta Mis archivos con fotos, vídeos y un PDF de ejemplo">
+                        <figcaption><small>Lo que ve un amigo (cuenta de demostración): su carpeta «Mis archivos» y nada más.</small></figcaption>
+                    </figure>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/drive/admin-ve.webp" class="img-fluid rounded" width="1200" height="750" loading="lazy"
+                            alt="Vista del administrador: la ruta Server_backup, usuarios, demo con los mismos archivos que ve el usuario">
+                        <figcaption><small>El administrador ve esa misma carpeta dentro de <code>Server_backup / usuarios / demo</code>: es el mismo directorio físico.</small></figcaption>
+                    </figure>
+
+                    <div class="text-center"><h2 id="subidas">Subir vídeos grandes: tres tropiezos</h2></div>
+                    <p class="lead text-justify">Cuando mis amigos empezaron a subir vídeos de cámara fallaron tres cosas, una detrás de otra:</p>
+                    <ol class="lead text-justify">
+                        <li><strong>Cloudflare corta a 100 MB por fichero</strong> en el plan gratuito, antes de llegar a tu servidor (por eso no sale
+                            nada en los logs de Nextcloud ni de Traefik). La solución es que el registro DNS del Drive vaya <strong>sin proxy</strong> (nube
+                            gris). Contrapartida: ya no ocultas tu IP en ese subdominio y debes mantenerla al día con un cliente DDNS como ddclient; a mí me pasó
+                            que la IP cambió y el Drive quedó inalcanzable hasta que lo añadí a ddclient.</li>
+                        <li><strong>Error 429 (demasiadas peticiones)</strong>: sin Cloudflare, el límite de peticiones de Traefik ve la IP real, y el
+                            navegador sube una carpeta con decenas de peticiones simultáneas. Con 100 simultáneas y ráfaga 300 saltaba; con 250 y 600
+                            dejó de saltar en mis subidas y el límite sigue frenando las avalanchas de verdad.</li>
+                        <li><strong>3,4 GB de subidas a medias</strong>: las subidas troceadas que fallan dejan sus trozos en <code>data/&lt;usuario&gt;/uploads</code>.
+                            Nextcloud los limpia con sus tareas de fondo, pero por defecto solo se ejecutan cuando alguien navega. Con
+                            <code>occ background:cron</code> y una línea de cron (<code>scripts/nextcloud-cron</code>) se limpian solos.</li>
+                    </ol>
+                    <p class="lead text-justify">
+                        Dos más pequeños: los registros binarios de MariaDB 11.4 no caducan por defecto (el compose fija
+                        <code>--binlog-expire-logs-seconds=86400</code>) y, si reescaneas <em>todo</em> el almacenamiento externo del administrador cada pocos minutos,
+                        un escaneo de cientos de GB por NFS se eterniza (<code>nextcloud-scan-amigos</code> escanea solo las carpetas por usuario y usa un candado para no solaparse).
+                        Para carpetas gigantes, el cliente de escritorio de Nextcloud o WebDAV suben de forma más ordenada que el navegador.
+                    </p>
+
+                    <div class="text-center"><h2 id="ha">Alta disponibilidad con un servidor de reserva</h2></div>
+                    <p class="lead text-justify">
+                        La base de datos <strong>no se replica en crudo</strong>: copiar los ficheros de MariaDB en caliente puede corromperlos. Se hace por
+                        volcado, con el mismo método que uso para el resto de servicios (<a href="copias.html">réplica y copias de seguridad</a>):
+                    </p>
+                    <ol class="lead text-justify">
+                        <li><code>nextcloud-db-dump</code> (cron cada 30 min) escribe <code>db-dump.sql.gz</code> en la carpeta del proyecto, y solo
+                            sustituye el volcado bueno si el nuevo es válido.</li>
+                        <li>La réplica copia esa carpeta al servidor de reserva <strong>excluyendo <code>db/</code> y <code>.env</code></strong>.</li>
+                        <li>Al tomar el relevo, <code>nextcloud-ha-db</code> arranca solo MariaDB, importa el volcado y después se levanta el resto del stack.
+                            El reserva monta el mismo NFS, así que ve exactamente los mismos archivos.</li>
+                    </ol>
+                    <p class="lead text-justify">
+                        Lo probé de forma aislada en el servidor de reserva (sin mover la IP virtual): arrancó con los tres contenedores, importó el volcado,
+                        vio a los usuarios y las carpetas del NFS, y lo volví a dejar parado. Un relevo real de punta a punta, con el servidor principal
+                        caído, <strong>no lo he probado todavía</strong>.
+                    </p>
+
+                    <div class="text-center"><h2 id="seguridad">Seguridad y límites honestos</h2></div>
+                    <ul class="lead text-justify">
+                        <li><strong>Un Drive abierto a Internet es superficie de ataque</strong>: dominios permitidos + verificación de correo + aprobación manual,
+                            y el administrador debería usar doble factor. Revisa también la <a href="../ciberseguridad/proteccionServidor/proteccionServidor.html">protección del servidor</a>.</li>
+                        <li><strong>NFS no cifra</strong> el tráfico: úsalo solo en una red de confianza y exporta únicamente a las IP necesarias.</li>
+                        <li><strong>Sin proxy de Cloudflare</strong>, el Drive expone tu IP y no tiene su protección anti-DDoS: es el precio de poder subir ficheros grandes.</li>
+                        <li><strong>Si el servidor de archivos se apaga</strong>, las carpetas externas no se ven. Es lo que quería (no hay copias), pero conviene saberlo.</li>
+                        <li><strong>Borrar desde el Drive es borrar de verdad</strong> en el servidor de archivos. Dale al administrador una cuenta aparte de las del día a día
+                            y mantén las <a href="copias.html">copias de seguridad</a> fuera de lo que expone el Drive.</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="conclusion">Conclusión</h2></div>
+                    <p class="lead text-justify">
+                        Con un Traefik, un servidor de correo y un disco en red tienes un servicio parecido a Google Drive, con tus reglas: quién entra,
+                        dónde se guardan los archivos y qué pasa si algo se cae. Los tres repositorios son libres:
+                        <a href="https://github.com/Anthonyx82/nextcloud-drive" target="_blank" rel="noopener">nextcloud-drive</a>,
+                        <a href="https://github.com/Anthonyx82/web82-mail-server" target="_blank" rel="noopener">web82-mail-server</a> y el proxy
+                        <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a>. Con el mismo patrón
+                        publiqué también el de
+                        <a href="https://github.com/Anthonyx82/adguard" target="_blank" rel="noopener">AdGuard Home</a>, que bloquea anuncios en toda la red
+                        de casa. Si te sirve, una estrella en GitHub siempre se agradece.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+  </main>
+
+    <!-- FOOTER -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-12">
+                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2026
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  <script defer src="../../js/app.js?v=20261122b"></script>
+</body>
+
+</html>
