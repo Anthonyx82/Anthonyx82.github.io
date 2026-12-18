@@ -192,7 +192,10 @@ $OCC background:cron                  # tareas de fondo por cron (ver más abajo
                     <p class="lead text-justify">
                         Nextcloud necesita enviar correo para tres cosas: recuperar contraseñas, verificar el correo de quien se registra y
                         avisarme de las solicitudes pendientes. Usa un buzón dedicado (<code>drive@tudominio.com</code>) en tu servidor de correo y
-                        configúralo con el script del repositorio, que lee la contraseña de una variable de entorno:
+                        configúralo con el script del repositorio, que lee la contraseña de una variable de entorno. Cómo montar el servidor de correo en sí
+                        (Postfix, Dovecot, DNS y certificados) lo explico en la guía de
+                        <a href="SMTP&amp;DNS/smtp&amp;dns.html">servidor SMTP y DNS con Docker</a> y en el repositorio
+                        <a href="https://github.com/Anthonyx82/web82-mail-server" target="_blank" rel="noopener">web82-mail-server</a>:
                     </p>
                     <div class="code-demo">
                         <span class="code-demo-title">Configurar el SMTP</span>
