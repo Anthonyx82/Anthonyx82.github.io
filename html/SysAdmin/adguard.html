@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Guía para bloquear anuncios, rastreo y malware en todos los dispositivos de casa con AdGuard Home en Docker, un DNS de reserva y reglas en el router para que nadie se salte el bloqueo.">
+    <meta name="author" content="Antonio Martin Sosa">
+
+    <title>AdGuard Home en Docker: bloquea anuncios y rastreo en toda la red de casa | Antonio Martin Sosa</title>
+
+    <link rel="stylesheet" href="../../css/bootstrap.purged.css?v=20261122b">
+    <link rel="stylesheet" href="../../css/unicons.css">
+
+    <!-- FAVICON -->
+    <link rel="icon" href="../../images/Yo/favicon.ico" type="image/x-icon">
+
+    <!-- MAIN STYLE -->
+    <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/tooplate-style.css?v=20261206">
+    <link rel="canonical" href="https://www.web82.es/html/SysAdmin/adguard.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AdGuard Home en Docker: bloquea anuncios y rastreo en toda la red de casa">
+    <meta property="og:description" content="Guía para bloquear anuncios, rastreo y malware en todos los dispositivos de casa con AdGuard Home en Docker, un DNS de reserva y reglas en el router para que nadie se salte el bloqueo.">
+    <meta property="og:url" content="https://www.web82.es/html/SysAdmin/adguard.html">
+    <meta property="og:image" content="https://www.web82.es/images/project/adguard/listas.webp">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AdGuard Home en Docker: bloquea anuncios y rastreo en toda la red de casa", "description": "Guía para bloquear anuncios, rastreo y malware en todos los dispositivos de casa con AdGuard Home en Docker, un DNS de reserva y reglas en el router para que nadie se salte el bloqueo.", "inLanguage": "es", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/adguard/listas.webp", "mainEntityOfPage": "https://www.web82.es/html/SysAdmin/adguard.html", "keywords": "AdGuard Home, bloquear anuncios, DNS, Docker, Pi-hole alternativa, homelab, Traefik, DNS sobre HTTPS, bloqueo de rastreo", "isBasedOn": "https://github.com/Anthonyx82/VoidOpsDocker", "proficiencyLevel": "Intermediate"}</script>
+</head>
+
+<body>
+
+    <!-- MENU -->
+    <nav class="navbar navbar-expand-sm navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html"><i class='uil uil-user'></i>Antonio Martin</a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="lead navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a href="../../index.html#about" class="nav-link"><span data-hover="About">Sobre Mi</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../index.html#project" class="nav-link"><span
+                                data-hover="Projects">Proyectos</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../index.html#resume" class="nav-link"><span data-hover="Resume">Resumen</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../index.html#contact" class="nav-link"><span
+                                data-hover="Contact">Contactar</span></a>
+                    </li>
+                </ul>
+
+                <ul class="lead navbar-nav">
+                    <div class="color-mode">
+                        <i class="color-mode-icon"></i>
+                    </div>
+                </ul>
+            </div>
+        </div>
+    </nav>
+  <main>
+
+    <!-- FEATURES -->
+    <section class="resume py-5 d-lg-flex justify-content-center align-items-center" id="resume">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 col-md-10 mx-auto">
+                    <div class="text-center">
+                        <h1 class="mb-4">AdGuard Home en Docker: bloquea anuncios y rastreo en toda la red de casa</h1>
+                        <p class="lead"><small>DNS con bloqueo, servidor de reserva y reglas en el router para que nadie se lo salte · Diciembre de 2026</small></p>
+                    </div>
+                    <p class="lead text-justify">
+                        Un bloqueador de anuncios en el navegador solo protege al navegador. Yo quería que <strong>todo lo que se conecta a mi
+                        wifi</strong> (móviles, la tele, el portátil, la consola, los amigos que vienen a casa) dejara de hablar con los dominios de
+                        publicidad, rastreo y malware, <strong>sin instalar nada en ningún dispositivo</strong>. La solución es un
+                        <strong>DNS con bloqueo</strong>: <a href="https://github.com/AdguardTeam/AdGuardHome" target="_blank" rel="noopener">AdGuard Home</a>
+                        en Docker, con el router repartiéndolo por DHCP a toda la casa.
+                    </p>
+                    <p class="lead text-justify">
+                        Lo he publicado como repositorio libre:
+                        <a href="https://github.com/Anthonyx82/VoidOpsDocker" target="_blank" rel="noopener">github.com/Anthonyx82/VoidOpsDocker</a>.
+                        Es parte de la misma familia que
+                        <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a>
+                        (el <a href="inverso.html">proxy inverso con Traefik</a> que publica su panel) y el
+                        <a href="drive.html">Drive autoalojado</a>. Aquí te explico cómo funciona, cómo montarlo y también <strong>el fallo que
+                        tuve</strong>: el router perdió su configuración y durante días ningún dispositivo estaba usando AdGuard sin que yo lo supiera.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/adguard/adguard-arquitectura.svg" class="img-fluid" width="900" height="470"
+                            alt="Diagrama: los dispositivos reciben del router dos DNS, AdGuard principal en Docker y AdGuard de reserva como servicio nativo; ambos consultan por DNS sobre HTTPS a Quad9 y Google y el principal se sincroniza con la reserva cada diez minutos; el panel se publica con Traefik y nginx">
+                        <figcaption><small>Arquitectura: el router reparte dos DNS, los dos filtran y consultan cifrado hacia fuera.</small></figcaption>
+                    </figure>
+
+                    <div class="text-center"><h2 id="ventajas">Ventajas frente a un bloqueador en el navegador</h2></div>
+                    <ul class="lead text-justify">
+                        <li><strong>Protege a todos los dispositivos</strong>, también a los que no admiten extensiones: tele, consola, domótica, el móvil de una visita.</li>
+                        <li><strong>Bloquea más que anuncios</strong>: rastreo, telemetría, malware y phishing. En una tele inteligente se nota mucho.</li>
+                        <li><strong>Menos tráfico y páginas más rápidas</strong>: lo bloqueado ni siquiera se descarga.</li>
+                        <li><strong>Sin instalar nada</strong> en los dispositivos: solo cambias el DNS que reparte el router.</li>
+                        <li><strong>Tú decides</strong>: listas, excepciones y estadísticas en tu panel, sin que nadie más vea tus consultas.</li>
+                        <li><strong>Con red de seguridad</strong>: un segundo AdGuard de reserva evita que la casa se quede sin DNS si el principal cae.</li>
+                        <li><strong>Reproducible</strong>: todo en Git con un <code>.env.example</code> (<a href="copias.html">y con copias de seguridad</a>).</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="piezas">Las piezas</h2></div>
+                    <ul class="lead text-justify">
+                        <li><strong>AdGuard Home principal</strong> en Docker con <code>network_mode: host</code>: así escucha el puerto 53 del equipo y ve la
+                            <strong>IP real</strong> de cada dispositivo (con la red normal de Docker todos llegarían con la misma IP).</li>
+                        <li><strong>AdGuard Home de reserva</strong> en otro equipo como <strong>servicio del sistema, sin Docker</strong>: el DNS de la casa no debería
+                            depender de Docker.</li>
+                        <li><strong>nginx + Traefik</strong> para publicar el panel por HTTPS. Si el principal no responde, nginx sirve el de la reserva.</li>
+                        <li><strong>El router</strong>: reparte los dos DNS por DHCP y, con reglas de su filtro IP, impide usar cualquier otro.</li>
+                        <li><strong><code>adguard-sync</code></strong>: un script que copia por la API las listas, reglas y ajustes del principal a la reserva.</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="requisitos">Qué necesitas</h2></div>
+                    <ul class="lead text-justify">
+                        <li>Un equipo Linux con <strong>Docker</strong> y <strong>compose v2</strong>, y otro (aunque sea pequeño) para la reserva.</li>
+                        <li>Un <strong>Traefik</strong> en la red Docker <code>web</code> si quieres el panel por HTTPS
+                            (el de <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a> sirve).</li>
+                        <li>El <strong>puerto 53 libre</strong> en el equipo, y acceso al <strong>DHCP del router</strong>.</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="instalacion">Instalación paso a paso</h2></div>
+                    <div class="code-demo">
+                        <span class="code-demo-title">1. Descargar y arrancar</span>
+                        <pre><code>git clone https://github.com/Anthonyx82/VoidOpsDocker.git /mnt/raid0/adguard
+cd /mnt/raid0/adguard
+cp .env.example .env        # dominio del panel y ruta de datos
+mkdir -p conf work          # configuración y datos: NO van a Git
+docker compose --env-file .env up -d</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        La primera vez abre <code>http://IP_DEL_SERVIDOR:3000</code>, haz el asistente y pon el <strong>panel en el puerto 8053</strong>
+                        y el DNS en el 53 (el 3000 solo vale para el asistente). Si el arranque falla por el puerto 53, suele ser
+                        <code>systemd-resolved</code>; desactiva su <em>stub listener</em>:
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Liberar el puerto 53 (Debian/Ubuntu)</span>
+                        <pre><code>sudo sed -i 's/^#\?DNSStubListener=.*/DNSStubListener=no/' /etc/systemd/resolved.conf
+sudo systemctl restart systemd-resolved</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        El compose del repositorio es corto: el servicio de AdGuard en modo <em>host</em> y un nginx pequeño que lleva las etiquetas de Traefik para
+                        publicar el panel. No necesitas abrir el puerto 53 en el router hacia Internet: el DNS es solo para tu red.
+                    </p>
+
+                    <div class="text-center"><h2 id="listas">Las listas de bloqueo</h2></div>
+                    <p class="lead text-justify">
+                        Esto es lo que hace el trabajo. Yo uso cinco listas, unas <strong>574 000 reglas</strong> que se actualizan cada 12 horas: el filtro de
+                        AdGuard, <strong>HaGeZi Pro</strong> (anuncios, rastreo y telemetría), <strong>HaGeZi Threat Intelligence</strong> (malware y phishing),
+                        una de <strong>DNS cifrado</strong> (que impide que un dispositivo use su propio DNS por HTTPS para saltarse el bloqueo) y otra de rastreo
+                        nativo de <strong>Xiaomi</strong> para la tele. Las URL exactas están en el
+                        <a href="https://github.com/Anthonyx82/VoidOpsDocker" target="_blank" rel="noopener">README del repositorio</a>.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/adguard/listas.webp" class="img-fluid rounded" width="1200" height="675" loading="lazy"
+                            alt="Panel de AdGuard Home: listas de bloqueo DNS activas con su número de reglas y su última actualización">
+                        <figcaption><small>Filtros → Listas de bloqueo DNS: cinco listas y unas 574 000 reglas.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Más listas no es mejor: cuantas más, más posibilidades de que algo legítimo deje de funcionar. Empieza con pocas y añade
+                        <strong>excepciones propias</strong> (<code>@@||tudominio.com^</code>) para tus dominios y para los servicios de los que dependan tus scripts.
+                    </p>
+
+                    <div class="text-center"><h2 id="dns">El DNS de salida</h2></div>
+                    <p class="lead text-justify">
+                        AdGuard necesita preguntar a alguien lo que no bloquea. Lo hago <strong>cifrado</strong> (DNS sobre HTTPS) y a dos proveedores
+                        <strong>en paralelo</strong>, quedándose con la respuesta más rápida. Uso Quad9 en su variante <code>dns10</code>, que no filtra
+                        (el filtrado ya lo hace AdGuard), y Google. No uso <code>1.1.1.1</code>: en España, durante los partidos de fútbol, algunos operadores
+                        bloquean por orden judicial direcciones de Cloudflare.
+                    </p>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/adguard/dns.webp" class="img-fluid rounded" width="1200" height="750" loading="lazy"
+                            alt="Configuración DNS de AdGuard Home con los proveedores https://dns10.quad9.net/dns-query y https://dns.google/dns-query">
+                        <figcaption><small>Configuración → Ajustes DNS: dos proveedores cifrados.</small></figcaption>
+                    </figure>
+                    <ul class="lead text-justify">
+                        <li><strong>Caché grande y optimista</strong>: responde al instante desde la caché y la renueva por detrás. Se nota en la navegación.</li>
+                        <li><strong>Límite de peticiones a 0</strong>: el que viene por defecto se aplica por IP o por red y frenaría a toda la casa cuando
+                            varios dispositivos consultan a la vez.</li>
+                        <li><strong>Navegación segura</strong> activada (avisa de dominios peligrosos conocidos).</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="router">Que el router reparta AdGuard</h2></div>
+                    <p class="lead text-justify">
+                        En el DHCP del router pon como DNS el <strong>principal</strong> y la <strong>reserva</strong>. Los dispositivos lo cogen al renovar
+                        la IP: reconectar el wifi o, como mucho, esperar a que caduque la concesión (24 horas en mi caso). Para comprobarlo en un
+                        ordenador Linux, mira qué DNS usa y pide un dominio de publicidad:
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Comprobar que funciona</span>
+                        <pre><code>dig doubleclick.net +short      # un anuncio: debe dar 0.0.0.0
+dig example.org +short          # una web normal: su IP de siempre</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Un consejo que me habría ahorrado un disgusto: mantén las IP de tus servidores <strong>fuera del rango que reparte el DHCP</strong>
+                        (el mío es <code>.150</code>–<code>.254</code>).
+                    </p>
+
+                    <div class="text-center"><h2 id="bypass">Que nadie se salte el bloqueo</h2></div>
+                    <p class="lead text-justify">
+                        Poner el DNS por DHCP no basta. Un móvil con el DNS fijo <code>8.8.8.8</code>, o con «DNS privado» activado, ignora a AdGuard.
+                        Se cierra en el router con reglas de su <strong>filtro IP</strong> (de la LAN hacia Internet):
+                    </p>
+                    <ul class="lead text-justify">
+                        <li>Los servidores (un rango pequeño, por ejemplo <code>192.168.1.128/29</code>) pueden usar cualquier DNS.</li>
+                        <li>El resto <strong>no puede</strong> usar el puerto 53 hacia fuera, ni DNS sobre TLS (puerto 853), ni DoH (443) hacia las IP
+                            de Google, Cloudflare, Quad9 y AdGuard.</li>
+                    </ul>
+                    <p class="lead text-justify">
+                        Resultado: o usan tu AdGuard, o no resuelven. Mis reglas se crean con un script contra la interfaz del router (cada modelo es distinto,
+                        así que en el repositorio solo describo la idea). Un detalle práctico: un Android con «DNS privado» en modo <em>estricto</em> se
+                        quedará sin resolver, porque su puerto está cerrado; ponlo en «automático» o desactívalo.
+                    </p>
+
+                    <div class="text-center"><h2 id="reserva">La reserva y la sincronización</h2></div>
+                    <p class="lead text-justify">
+                        El DNS es lo primero que se nota cuando falla: si cae, «se ha ido internet» aunque la fibra esté perfecta. Por eso el router reparte
+                        <strong>dos</strong> servidores. La reserva es un AdGuard instalado como servicio en otro equipo, con el mismo usuario y contraseña, y
+                        <code>adguard-sync</code> (un temporizador de systemd cada 10 minutos) le copia listas, reglas propias, servicios bloqueados y ajustes de DNS
+                        a través de la API. Tú solo cambias cosas en el principal.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">En la reserva: sincronizar con el principal</span>
+                        <pre><code>sudo install -m 700 scripts/adguard-sync /usr/local/sbin/adguard-sync
+sudo install -m 644 scripts/systemd/adguard-sync.* /etc/systemd/system/
+sudo install -m 600 /dev/null /etc/adguard-sync.pass && sudoedit /etc/adguard-sync.pass
+sudo systemctl daemon-reload && sudo systemctl enable --now adguard-sync.timer
+sudo ADGUARD_ORIG=http://IP_PRINCIPAL:8053 ADGUARD_PASSWORD_FILE=/etc/adguard-sync.pass adguard-sync --dry-run</code></pre>
+                    </div>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/adguard/term-stack.webp" class="img-fluid rounded" width="1100" height="252" loading="lazy"
+                            alt="Terminal con los contenedores adguardhome y adguard-panel en marcha y la reserva con el servicio y el temporizador de sincronización activos">
+                        <figcaption><small>Principal en Docker; reserva como servicio, con su temporizador de sincronización.</small></figcaption>
+                    </figure>
+
+                    <div class="text-center"><h2 id="pruebas">Comprobarlo de verdad</h2></div>
+                    <figure class="text-center my-4">
+                        <img src="../../images/project/adguard/term-dns.webp" class="img-fluid rounded" width="1100" height="362" loading="lazy"
+                            alt="Terminal: dig a AdGuard devuelve 0.0.0.0 para un dominio de publicidad en el principal y en la reserva, la IP real para una web normal, y un dispositivo normal no consigue usar el DNS 8.8.8.8">
+                        <figcaption><small>El anuncio da <code>0.0.0.0</code> en las dos instancias, la web normal se resuelve y un dispositivo no puede saltarse el bloqueo.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        La última prueba la hice con una IP de prueba fuera del rango de servidores (para parecer un dispositivo normal): el DNS externo no responde,
+                        DoH tampoco, y AdGuard sí.
+                    </p>
+
+                    <div class="text-center"><h2 id="panel">El panel por HTTPS</h2></div>
+                    <p class="lead text-justify">
+                        El panel es una web de administración, así que lo publico con Traefik (certificado de Let's Encrypt) a través de un nginx que le pasa la
+                        <strong>IP real del visitante</strong>. En AdGuard hay que añadir la red de Docker a <code>trusted_proxies</code>: así su bloqueo tras varios
+                        intentos de acceso fallidos actúa sobre la IP del atacante y no sobre la del proxy (que sería la de todos). Usa una contraseña larga y
+                        revisa la <a href="../ciberseguridad/proteccionServidor/proteccionServidor.html">protección del servidor</a>. Y una advertencia:
+                        <strong>el registro de consultas del panel es sensible</strong> (muestra qué visita cada persona de casa); no lo compartas ni lo enseñes.
+                    </p>
+
+                    <div class="text-center"><h2 id="fallo">El fallo: el router perdió su configuración y nadie usaba AdGuard</h2></div>
+                    <p class="lead text-justify">
+                        Al ir a documentar esta guía miré las estadísticas de AdGuard y algo no cuadraba: <strong>15 000 consultas y solo dos bloqueadas</strong>, que eran
+                        mis propias pruebas. Los únicos clientes eran mis servidores. Ningún móvil, ni la tele, ni el portátil. Al mirar el router: <strong>repartía su
+                        propio DNS</strong>. Tras un reinicio con corte de luz, días antes, había perdido el DNS del DHCP, el rango de reparto, las reservas, los reenvíos de puertos
+                        y las reglas anti-bypass (no sé si fue un reseteo o que no guardó los cambios). Los monitores de Uptime Kuma estaban en verde, porque comprobaban que AdGuard <em>respondía</em>, no que alguien lo
+                        <em>usara</em>.
+                    </p>
+                    <ul class="lead text-justify">
+                        <li><strong>Vigila a los clientes, no solo al servicio</strong>: en el panel de control, «Clientes principales» debe mostrar tus dispositivos, no solo servidores.</li>
+                        <li><strong>Guarda la configuración del router como un script</strong> que puedas volver a ejecutar. A mí me costó ocho días notarlo y unos minutos arreglarlo.</li>
+                        <li><strong>Tras cualquier reinicio o reset del router</strong>, comprueba DHCP (DNS y rango), reenvíos y reglas de filtro.</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="limites">Límites honestos</h2></div>
+                    <ul class="lead text-justify">
+                        <li><strong>Los anuncios de YouTube, Twitch, Instagram o Spotify no se quitan</strong> por DNS: salen de los mismos dominios que el vídeo o la canción. Para eso hace falta un bloqueador en el navegador.</li>
+                        <li><strong>Un falso positivo</strong> puede romper una web o una app: mira el registro de consultas y añade una excepción.</li>
+                        <li><strong>Un dispositivo con DNS fijo hacia el propio router</strong> usa el DNS del operador sin filtro.</li>
+                        <li><strong>Mi red no usa IPv6</strong>. Si la tuya sí, revisa que el router no reparta otro DNS por IPv6.</li>
+                        <li><strong>El DNS cifrado hacia fuera</strong> oculta tus consultas a tu operador, pero las ven Quad9 y Google: es una elección, no magia.</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="conclusion">Conclusión</h2></div>
+                    <p class="lead text-justify">
+                        Con un contenedor, un segundo equipo pequeño y cambiar dos ajustes del router tienes publicidad y rastreo fuera de toda la casa, con
+                        una reserva que evita que un fallo deje a la familia sin internet. Lo difícil no es montarlo, sino <strong>mantenerlo
+                        comprobado</strong>. El código es libre en
+                        <a href="https://github.com/Anthonyx82/VoidOpsDocker" target="_blank" rel="noopener">github.com/Anthonyx82/VoidOpsDocker</a>;
+                        de la misma familia, el proxy
+                        <a href="https://github.com/Anthonyx82/BlackOpsDocker" target="_blank" rel="noopener">BlackOpsDocker</a>, el Drive
+                        <a href="https://github.com/Anthonyx82/CloudOpsDocker" target="_blank" rel="noopener">CloudOpsDocker</a> (<a href="drive.html">guía</a>),
+                        el correo <a href="https://github.com/Anthonyx82/MailOpsDocker" target="_blank" rel="noopener">MailOpsDocker</a> y los servidores de Minecraft
+                        <a href="https://github.com/Anthonyx82/MineOpsDocker" target="_blank" rel="noopener">MineOpsDocker</a> (<a href="mineopsdocker.html">guía</a>).
+                        Si te sirve, una estrella en GitHub siempre se agradece.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+  </main>
+
+    <!-- FOOTER -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-12">
+                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2026
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+  <script defer src="../../js/app.js?v=20261122b"></script>
+</body>
+
+</html>

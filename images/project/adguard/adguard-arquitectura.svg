@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">Arquitectura del bloqueo de anuncios con AdGuard Home</title>
+  <desc id="d">Los dispositivos reciben del router, por DHCP, dos servidores DNS: AdGuard principal en Docker y AdGuard de reserva como servicio nativo. El router impide usar otros DNS. Ambos consultan por DNS sobre HTTPS a Quad9 y Google, y el principal se sincroniza con la reserva cada diez minutos. El panel se publica con Traefik y nginx.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="900" height="470" fill="#f8fafc"/>
+
+  <!-- dispositivos -->
+  <rect x="20" y="195" width="180" height="90" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="110" y="228" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Móvil, tele,</text>
+  <text x="110" y="250" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">portátil, consola…</text>
+  <text x="110" y="271" font-size="13" text-anchor="middle" fill="#475569">sin instalar nada</text>
+
+  <!-- router -->
+  <rect x="250" y="190" width="200" height="100" rx="10" fill="#fff" stroke="#0ea5e9" stroke-width="2"/>
+  <text x="350" y="218" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Router</text>
+  <text x="350" y="242" font-size="13" text-anchor="middle" fill="#334155">DHCP reparte los dos DNS</text>
+  <text x="350" y="262" font-size="13" text-anchor="middle" fill="#334155">y el filtro IP bloquea</text>
+  <text x="350" y="278" font-size="13" text-anchor="middle" fill="#334155">cualquier otro DNS</text>
+
+  <!-- panel -->
+  <rect x="250" y="40" width="200" height="62" rx="10" fill="#fff" stroke="#6366f1" stroke-width="2"/>
+  <text x="350" y="67" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Panel por HTTPS</text>
+  <text x="350" y="87" font-size="13" text-anchor="middle" fill="#334155">Traefik → nginx</text>
+
+  <!-- principal -->
+  <rect x="520" y="60" width="200" height="90" rx="10" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+  <text x="620" y="90" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">AdGuard principal</text>
+  <text x="620" y="112" font-size="13" text-anchor="middle" fill="#334155">serverC · Docker</text>
+  <text x="620" y="130" font-size="13" text-anchor="middle" fill="#334155">DNS :53 · panel :8053</text>
+
+  <!-- reserva -->
+  <rect x="520" y="330" width="200" height="90" rx="10" fill="#fff" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="620" y="360" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">AdGuard de reserva</text>
+  <text x="620" y="382" font-size="13" text-anchor="middle" fill="#334155">serverC2 · servicio nativo</text>
+  <text x="620" y="400" font-size="13" text-anchor="middle" fill="#334155">sin depender de Docker</text>
+
+  <!-- upstream -->
+  <rect x="765" y="195" width="125" height="90" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+  <text x="827" y="226" font-size="15" font-weight="700" text-anchor="middle" fill="#0f172a">Internet</text>
+  <text x="827" y="248" font-size="13" text-anchor="middle" fill="#334155">DNS sobre HTTPS</text>
+  <text x="827" y="266" font-size="13" text-anchor="middle" fill="#334155">Quad9 + Google</text>
+
+  <!-- flechas -->
+  <line x1="200" y1="240" x2="248" y2="240" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="224" y="230" font-size="13" text-anchor="middle" fill="#475569">DNS</text>
+  <line x1="450" y1="215" x2="518" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="450" y1="265" x2="518" y2="352" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="440" y="165" font-size="13" text-anchor="end" fill="#475569">1.º DNS</text>
+  <text x="440" y="327" font-size="13" text-anchor="end" fill="#475569">2.º DNS</text>
+  <line x1="450" y1="75" x2="518" y2="95" stroke="#6366f1" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="720" y1="115" x2="790" y2="193" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="720" y1="375" x2="790" y2="287" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="620" y1="152" x2="620" y2="328" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="632" y="236" font-size="13" fill="#475569">adguard-sync</text>
+  <text x="632" y="254" font-size="13" fill="#475569">cada 10 min</text>
+</svg>
