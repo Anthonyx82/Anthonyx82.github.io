@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Guía de Tareas 82: dos stacks de Portainer desde Git, Traefik con HTTPS, PostgreSQL, SMTP propio y plantillas de Supabase Auth en español.">
+    <meta name="description" content="Guía de Tareas 82: dos stacks de Portainer desde Git, Traefik con HTTPS, PostgreSQL, SMTP de Mailjet y plantillas de Supabase Auth en español.">
     <meta name="author" content="Antonio Martin Sosa">
 
     <title>Supabase autoalojado con Portainer y Traefik | Antonio Martin Sosa</title>
@@ -107,12 +107,17 @@ python3 scripts/generate-secrets.py</code></pre>
                         La clave <code>service_role</code> nunca debe llegar al navegador.</p>
                     <h2>4. El correo que faltaba</h2>
                     <p>Auth lee las <a href="https://github.com/Anthonyx82/SupaOpsDocker/tree/main/app/email">plantillas en español</a> desde
-                        <code>http://tareas-app/email/</code> por la red Docker. Luego envía el mensaje mediante SMTP autenticado
-                        en el puerto 587. El enlace vuelve a Auth y, tras la verificación, redirige a la aplicación.
+                        <code>http://tareas-app/email/</code> por la red Docker. Luego envía el mensaje por SMTP a
+                        <code>in-v3.mailjet.com</code> en el puerto 587 con STARTTLS. Mantengo el remitente de mi dominio.
+                        El enlace vuelve a Auth y, tras la verificación, redirige a la aplicación.
                         Para recuperar la contraseña está autorizada la ruta <code>/reset</code>.</p>
-                    <p>Los registros MX indican dónde se recibe el correo de un dominio. No sustituyen al servidor SMTP
-                        de envío. Si no llega el mensaje, comprueba los registros de Auth, el acceso a las plantillas,
-                        la cola SMTP y la entrega en el buzón antes de dar por buena la respuesta de la API.</p>
+                    <p>El primer envío directo funcionaba entre buzones propios, pero Gmail lo rechazaba con
+                        <code>550 5.7.26</code>: no pasaba ni SPF ni DKIM. Por eso uso Mailjet para la salida,
+                        con el dominio verificado y ambos registros validados. Los MX siguen apuntando a mi
+                        servidor de recepción. No contienen las credenciales de envío ni autorizan por sí solos al remitente.</p>
+                    <p>Si no llega un correo, comprueba los registros de Auth, el acceso a las plantillas y el
+                        estado de entrega en el proveedor. Un registro aceptado por la API no implica que el
+                        mensaje haya llegado. Tras un rechazo permanente, solicita un enlace nuevo.</p>
                     <h2>5. Validar y actualizar</h2>
                     <p>Comprueba <a href="https://tareas.web82.es/healthz">la salud de nginx</a> y después prueba una cuenta nueva,
                         una tarea con imagen y el resumen en la aplicación. Antes de actualizar, respalda PostgreSQL,
