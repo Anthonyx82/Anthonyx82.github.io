@@ -7,7 +7,7 @@
     <meta name="description" content="Guía de Tareas 82: dos stacks de Portainer desde Git, Traefik con HTTPS, PostgreSQL, SMTP de Mailjet y plantillas de Supabase Auth en español.">
     <meta name="author" content="Antonio Martin Sosa">
 
-    <title>Supabase autoalojado con Portainer y Traefik | Antonio Martin Sosa</title>
+    <title>Supabase en casa: Docker, Portainer, Traefik y correo con Mailjet | Antonio Martin Sosa</title>
 
     <link rel="stylesheet" href="../../../css/bootstrap.purged.css?v=20261122b">
     <link rel="stylesheet" href="../../../css/unicons.css">
@@ -18,6 +18,15 @@
     <!-- MAIN STYLE -->
     <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../../../css/tooplate-style.css?v=20261206">
+    <link rel="canonical" href="https://www.web82.es/html/programacion/supabaseReact/selfhostingSupabase.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Supabase en casa: Docker, Portainer, Traefik y correo con Mailjet">
+    <meta property="og:description" content="Guía de Tareas 82: dos stacks de Portainer desde Git, Traefik con HTTPS, PostgreSQL, SMTP de Mailjet y plantillas de Supabase Auth en español.">
+    <meta property="og:url" content="https://www.web82.es/html/programacion/supabaseReact/selfhostingSupabase.html">
+    <meta property="og:image" content="https://www.web82.es/images/project/tareas/acceso.webp">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Supabase en casa: Docker, Portainer, Traefik y correo con Mailjet", "description": "Guía de Tareas 82: dos stacks de Portainer desde Git, Traefik con HTTPS, PostgreSQL, SMTP de Mailjet y plantillas de Supabase Auth en español.", "inLanguage": "es", "datePublished": "2024-03-23", "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/tareas/acceso.webp", "mainEntityOfPage": "https://www.web82.es/html/programacion/supabaseReact/selfhostingSupabase.html", "keywords": "Supabase, Docker, Portainer, Traefik, PostgreSQL, Supabase Studio, Mailjet, SMTP, autoalojamiento", "isBasedOn": "https://github.com/Anthonyx82/SupaOpsDocker", "proficiencyLevel": "Expert"}</script>
 </head>
 
 <body>
@@ -72,61 +81,288 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-10 col-md-10 mx-auto">
-                    <p>PFC DAM · Actualización de diciembre de 2026</p>
-                    <h1 class="mb-4">Supabase autoalojado con Portainer y Traefik</h1>
-                    <p class="lead">La primera versión se quedó a medias al llegar al correo de autenticación.
-                        Hoy puedo separar la web, la API y el envío SMTP. Para reproducir el despliegue he publicado
-                        <a href="https://github.com/Anthonyx82/SupaOpsDocker">SupaOpsDocker</a>, basado en la versión <code>self-hosted/v0.8.6</code> de Supabase.</p>
-                    <h2>1. Dos dominios, dos rutas de entrada</h2>
-                    <p>Los dos nombres DNS apuntan a mi proxy inverso. Traefik termina HTTPS y selecciona un servicio según el nombre:</p>
-                    <ul>
-                        <li><strong>tareas.web82.es</strong> → nginx. Sirve React, las rutas de la aplicación y la configuración pública.</li>
-                        <li><strong>supabase.web82.es</strong> → Envoy. Distribuye las peticiones entre Auth, PostgREST,
-                            Storage, Realtime, Edge Functions y el acceso administrativo a Studio.</li>
+                    <div class="text-center">
+                        <h1 class="mb-4">Supabase en casa: Docker, Portainer, Traefik y correo con Mailjet</h1>
+                        <p class="lead"><small>Cómo autoalojé el backend de Tareas 82 con dos stacks desde Git · Diciembre de 2026</small></p>
+                    </div>
+                    <p class="lead text-justify">
+                        El día que conseguí tener todos los contenedores en verde, el registro de <a href="supabaseReact.html">Tareas
+                        82</a> seguía sin funcionar para todo el mundo. El correo llegaba a un buzón de mi dominio y Gmail lo
+                        rechazaba. Si solo hubiera mirado Portainer habría dado el proyecto por terminado.
+                    </p>
+                    <p class="lead text-justify">
+                        En esta guía voy a montar las dos partes por separado y a probarlas juntas. Tengo en casa la aplicación, los
+                        usuarios, PostgreSQL, los adjuntos y las funciones de Supabase. Para la <strong>salida del correo</strong> uso
+                        un servicio externo, Mailjet. La recepción sigue en Docker Mailserver.
+                    </p>
+                    <p class="lead text-justify">
+                        He publicado los dos Compose, el esquema y las plantillas en <a href="https://github.com/Anthonyx82/SupaOpsDocker" target="_blank"
+                        rel="noopener">SupaOpsDocker</a>. Partí de la versión <code>self-hosted/v0.8.6</code> del <a
+                        href="https://supabase.com/docs/guides/self-hosting/docker">despliegue oficial de Supabase</a>. En mi caso he
+                        prescindido de Supavisor y no publico PostgreSQL en el host.
+                    </p>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/arquitectura.svg" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/arquitectura.svg" class="img-fluid" width="900" height="480"
+                                alt="Traefik separa la web React de la API de Supabase; Envoy reparte las peticiones y Auth usa Mailjet.">
+                        </a>
+                        <figcaption><small>Dos nombres en el navegador, dos stacks en Docker. PostgreSQL se queda dentro de la red del backend. Pulsa el esquema para ampliarlo.</small></figcaption>
+                    </figure>
+
+                    <div class="text-center"><h2 id="indice">Contenido</h2></div>
+                    <ul class="lead">
+                        <li><a href="#red">1. Dos nombres DNS y una sola entrada HTTPS</a></li>
+                        <li><a href="#variables">2. Preparar el host y las variables</a></li>
+                        <li><a href="#portainer">3. El orden de despliegue en Portainer</a></li>
+                        <li><a href="#studio">4. Cómo entrar en Supabase Studio y qué mirar</a></li>
+                        <li><a href="#correo">5. El correo: por qué llegaba a casa y no a Gmail</a></li>
+                        <li><a href="#incidencias">6. Los fallos que me encontré y cómo los distinguí</a></li>
+                        <li><a href="#copias">7. Qué guardo antes de actualizar</a></li>
                     </ul>
-                    <p>El navegador no necesita acceder al puerto de PostgreSQL. En Docker, Traefik utiliza la red externa
-                        <code>web</code>, el punto de entrada <code>websecure</code> y el resolver de certificados <code>myresolver</code>.
-                        Si usas otros nombres, ajusta las etiquetas de ambos Compose.</p>
-                    <h2>2. Preparar el host</h2>
-                    <pre><code>git clone https://github.com/Anthonyx82/SupaOpsDocker.git /mnt/raid0/supabase
+
+                    <div class="text-center"><h2 id="red">Dos nombres DNS y una sola entrada HTTPS</h2></div>
+                    <p class="lead text-justify">
+                        Necesitas Docker con Compose v2, Git, Python 3, Portainer con soporte de compilación y un servidor SMTP con un
+                        remitente autorizado. Yo ya tenía el <a href="../../SysAdmin/inverso.html">proxy inverso con Traefik</a> y la
+                        red Docker externa <code>web</code> para otros servicios, como <a
+                        href="../../SysAdmin/drive.html">Nextcloud</a>.
+                    </p>
+                    <p class="lead text-justify">
+                        En Cloudflare creé dos registros con proxy para la misma entrada HTTPS. El nombre que pide el navegador le dice
+                        a Traefik a qué contenedor enviar la petición:
+                    </p>
+                    <ul class="lead">
+                        <li><strong>tareas.web82.es</strong> → nginx, puerto interno 80. Sirve React, la configuración pública y las plantillas de correo.</li>
+                        <li><strong>supabase.web82.es</strong> → Envoy, puerto interno 8000. Distribuye las peticiones a la API, WebSocket y Studio.</li>
+                    </ul>
+                    <div class="code-demo">
+                        <span class="code-demo-title">docker-compose.yml · etiquetas del servicio de entrada a Supabase</span>
+                        <pre><code>- "traefik.http.routers.supabase.rule=Host(`${SUPABASE_DOMAIN:-supabase.web82.es}`)"
+- "traefik.http.routers.supabase.entrypoints=websecure"
+- "traefik.http.routers.supabase.tls.certresolver=myresolver"
+- "traefik.http.services.supabase.loadbalancer.server.port=8000"</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        En tu instalación cambia los dominios y revisa los nombres <code>websecure</code> y <code>myresolver</code> en
+                        ambos Compose. El segundo corresponde al resolver de certificados de Let’s Encrypt. El 8000 es el puerto al que
+                        llega Traefik dentro de Docker, no otro puerto que tengas que abrir en el router.
+                    </p>
+
+                    <div class="text-center"><h2 id="variables">Preparar el host y las variables</h2></div>
+                    <p class="lead text-justify">
+                        Hay dos copias del repositorio y cada una cumple una función. Portainer descarga la suya para leer el Compose.
+                        Docker busca los archivos montados en el disco del servidor, en la ruta que marca <code>SUPA_DIR</code>. Si
+                        solo haces la primera parte, faltarán los ficheros de Envoy y las funciones.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Terminal · primera instalación en el host Docker</span>
+                        <pre><code>git clone https://github.com/Anthonyx82/SupaOpsDocker.git /mnt/raid0/supabase
 cd /mnt/raid0/supabase
 python3 scripts/generate-secrets.py</code></pre>
-                    <p>El script crea un archivo privado <code>.env</code>. Define la ruta absoluta <code>SUPA_DIR</code>,
-                        los dominios, la URL de la API, el origen CORS, las redirecciones permitidas y los valores SMTP siguiendo
-                        <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/.env.example">la plantilla</a>. No subas el archivo real ni regeneres las claves al actualizar.</p>
-                    <h2>3. Desplegar desde Git en Portainer</h2>
-                    <p>Uso dos stacks desde la rama <code>main</code> del mismo repositorio. Así puedo cambiar React sin reiniciar la base de datos.</p>
-                    <ol>
-                        <li><strong>supabase</strong>: selecciona <code>docker-compose.yml</code> e importa las variables privadas.
-                            El clon del host proporciona los montajes persistentes. Espera a que los diez servicios estén sanos.</li>
-                        <li>Instala las tablas, políticas, buckets y publicación de Realtime en el host:</li>
-                    </ol>
-                    <pre><code>docker exec -i supabase-db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -1 &lt; sql/schema.sql</code></pre>
-                    <p>Después crea <strong>tareas</strong> desde <code>app/docker-compose.yml</code>. Solo necesita
-                        <code>APP_DOMAIN</code>, <code>SUPABASE_PUBLIC_URL</code> y <code>ANON_KEY</code>.
-                        La clave <code>service_role</code> nunca debe llegar al navegador.</p>
-                    <h2>4. El correo que faltaba</h2>
-                    <p>Auth lee las <a href="https://github.com/Anthonyx82/SupaOpsDocker/tree/main/app/email">plantillas en español</a> desde
-                        <code>http://tareas-app/email/</code> por la red Docker. Luego envía el mensaje por SMTP a
-                        <code>in-v3.mailjet.com</code> en el puerto 587 con STARTTLS. Mantengo el remitente de mi dominio.
-                        El enlace vuelve a Auth y, tras la verificación, redirige a la aplicación.
-                        Para recuperar la contraseña está autorizada la ruta <code>/reset</code>.</p>
-                    <p>El primer envío directo funcionaba entre buzones propios, pero Gmail lo rechazaba con
-                        <code>550 5.7.26</code>: no pasaba ni SPF ni DKIM. Por eso uso Mailjet para la salida,
-                        con el dominio verificado y ambos registros validados. Los MX siguen apuntando a mi
-                        servidor de recepción. No contienen las credenciales de envío ni autorizan por sí solos al remitente.</p>
-                    <p>Si no llega un correo, comprueba los registros de Auth, el acceso a las plantillas y el
-                        estado de entrega en el proveedor. Un registro aceptado por la API no implica que el
-                        mensaje haya llegado. Tras un rechazo permanente, solicita un enlace nuevo.</p>
-                    <h2>5. Validar y actualizar</h2>
-                    <p>Comprueba <a href="https://tareas.web82.es/healthz">la salud de nginx</a> y después prueba una cuenta nueva,
-                        una tarea con imagen y el resumen en la aplicación. Antes de actualizar, respalda PostgreSQL,
-                        Storage y los secretos por separado. Sincroniza el clon del host y usa «Pull and redeploy»
-                        únicamente en el stack que ha cambiado.</p>
-                    <p><a href="https://github.com/Anthonyx82/SupaOpsDocker#primera-instalación-con-portainer">Instrucciones del repositorio</a> ·
-                        <a href="https://supabase.com/docs/guides/self-hosting/docker">Documentación oficial de Supabase</a></p>
+                    </div>
+                    <p class="lead text-justify">
+                        El generador prepara un <code>.env</code> privado. Completa los valores de la <a
+                        href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/.env.example">plantilla</a> antes de importar las variables. No subas el archivo a Git ni
+                        vuelvas a generar las claves en cada actualización. Este ejemplo solo muestra la parte de rutas y dominios:
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Ejemplo · sustituye tudominio.com en todos los campos</span>
+                        <pre><code>SUPA_DIR=/mnt/raid0/supabase
+SUPABASE_DOMAIN=supabase.tudominio.com
+APP_DOMAIN=tareas.tudominio.com
+SUPABASE_PUBLIC_URL=https://supabase.tudominio.com
+API_EXTERNAL_URL=https://supabase.tudominio.com/auth/v1
+SITE_URL=https://tareas.tudominio.com
+ADDITIONAL_REDIRECT_URLS=https://tareas.tudominio.com/**
+CORS_ORIGIN_REGEX=https://tareas[.]tudominio[.]com</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Fíjate en tres detalles: la URL pública es la base que usa el cliente, <code>API_EXTERNAL_URL</code> termina en
+                        <code>/auth/v1</code> y <code>SITE_URL</code> apunta a la aplicación, no al panel. La recuperación tiene que
+                        poder volver a <code>/reset</code>. Para desarrollo autorizo localhost solo en la instancia de pruebas.
+                    </p>
+
+                    <div class="text-center"><h2 id="portainer">El orden de despliegue en Portainer</h2></div>
+                    <p class="lead text-justify">
+                        En <strong>Stacks → Add stack → Repository</strong> elijo el repositorio de GitHub y la referencia
+                        <code>refs/heads/main</code>. Utilizo el mismo entorno Docker en los dos despliegues. Estos son los campos que
+                        cambian:
+                    </p>
+                    <ul class="lead">
+                        <li><strong>1. supabase</strong> · Compose path: <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/docker-compose.yml">docker-compose.yml</a>. En «Environment variables» importo la configuración del backend, incluido el SMTP. Despliego y espero a que estén sanos los diez servicios.</li>
+                        <li><strong>2. Esquema de la aplicación</strong> · Cuando Auth y Storage ya han inicializado sus tablas, ejecuto en el host el comando siguiente. No es un tercer stack.</li>
+                    </ul>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Terminal · aplicar el esquema en una sola transacción</span>
+                        <pre><code>cd /mnt/raid0/supabase
+docker exec -i supabase-db psql -U postgres -d postgres \
+  -v ON_ERROR_STOP=1 -1 &lt; sql/schema.sql</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        El <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/sql/schema.sql">script SQL</a> crea las tablas, los triggers, las políticas, los
+                        dos buckets, las estadísticas y la publicación de Realtime. La opción <code>-1</code> agrupa la ejecución en
+                        una transacción. Si hay un error, <code>ON_ERROR_STOP</code> detiene el proceso en vez de continuar con una
+                        instalación a medias.
+                    </p>
+                    <ul class="lead">
+                        <li><strong>3. tareas</strong> · Compose path: <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/app/docker-compose.yml">app/docker-compose.yml</a>. Aquí solo paso <code>APP_DOMAIN</code>, <code>SUPABASE_PUBLIC_URL</code> y <code>ANON_KEY</code>. No importo el entorno completo del backend.</li>
+                    </ul>
+                    <p class="lead text-justify">
+                        Node 22 y Vite compilan la aplicación. nginx sirve el resultado y genera la configuración al arrancar. Cuando
+                        cambio un componente puedo desplegar solo <strong>tareas</strong> sin recrear PostgreSQL. Para probar el
+                        registro espero a tener también este stack: Auth necesita leer sus plantillas.
+                    </p>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/term-stack.webp" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/term-stack.webp" class="img-fluid rounded" width="1000" height="510" loading="lazy"
+                                alt="Salida de docker ps con tareas-app y los diez servicios de Supabase en estado healthy.">
+                        </a>
+                        <figcaption><small>Estado del despliegue: once contenedores sanos. Esta comprobación todavía no prueba que se entregue ningún correo.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Para orientarme en esa lista agrupo los servicios por el trabajo que hacen:
+                    </p>
+                    <ul class="lead">
+                        <li><strong>Envoy y Auth:</strong> puerta de entrada y gestión de usuarios, sesiones y enlaces.</li>
+                        <li><strong>PostgreSQL, PostgREST y Realtime:</strong> almacenamiento de filas, API de datos y avisos de cambios.</li>
+                        <li><strong>Storage e imgproxy:</strong> gestión de objetos y transformación de imágenes.</li>
+                        <li><strong>Edge Runtime:</strong> ejecuta la función de resumen.</li>
+                        <li><strong>Studio y postgres-meta:</strong> panel de administración y acceso a los metadatos de PostgreSQL.</li>
+                    </ul>
+
+                    <div class="text-center"><h2 id="studio">Cómo entrar en Supabase Studio y qué mirar</h2></div>
+                    <p class="lead text-justify">
+                        Para gestionar una instancia propia abre la dirección de Supabase seguida de <code>/project/default</code>. El
+                        navegador solicita las credenciales HTTP del panel: <code>DASHBOARD_USERNAME</code> y
+                        <code>DASHBOARD_PASSWORD</code> del stack <strong>supabase</strong>. Una cuenta de Tareas 82 no sirve para
+                        entrar. Restringe el acceso administrativo y no publiques las credenciales ni las incluyas en la URL.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Studio · ejemplo de dirección en tu instalación</span>
+                        <pre><code>https://supabase.tudominio.com/project/default</code></pre>
+                    </div>
+                    <ul class="lead">
+                        <li><strong>Table Editor</strong> → esquema <code>public</code>. Aquí compruebo que existen <code>profiles</code>, <code>groups</code> y <code>tasks</code>.</li>
+                        <li><strong>Database → Schemas</strong> muestra las relaciones. En <strong>SQL Editor</strong> puedo comprobar las políticas sin consultar datos de los usuarios.</li>
+                        <li><strong>Authentication → Users</strong> permite distinguir una cuenta pendiente de confirmación de una ya verificada.</li>
+                        <li><strong>Storage → Files</strong> debe mostrar <code>avatars</code> público y <code>task-images</code> privado.</li>
+                        <li><strong>Edge Functions</strong> es la sección de funciones. En esta instalación el código de <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/volumes/functions/resumen/index.ts">resumen</a> se despliega desde Git. Para seguir los eventos de las tablas está <strong>Realtime → Inspector</strong>.</li>
+                    </ul>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/tablas.svg" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/tablas.svg" class="img-fluid" width="900" height="490" loading="lazy"
+                                alt="Relaciones de auth.users con profiles, groups y tasks; group_id es opcional.">
+                        </a>
+                        <figcaption><small>El propietario de una tarea es el usuario, no el grupo. Por eso se puede borrar el grupo sin perder la tarea.</small></figcaption>
+                    </figure>
+                    <div class="code-demo">
+                        <span class="code-demo-title">SQL Editor · comprobar RLS sin leer ninguna tarea</span>
+                        <pre><code>select tablename, rowsecurity
+from pg_tables
+where schemaname = 'public'
+  and tablename in ('profiles', 'groups', 'tasks')
+order by tablename;</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Deben salir tres filas con <code>rowsecurity</code> a verdadero. Eso confirma que RLS está activada, no que las
+                        políticas estén bien escritas. En la <a href="proyectoPasoaPaso.html#permisos">guía de programación</a> explico
+                        la comprobación con dos cuentas.
+                    </p>
+
+                    <div class="text-center"><h2 id="correo">El correo: por qué llegaba a casa y no a Gmail</h2></div>
+                    <p class="lead text-justify">
+                        Al registrarme con un buzón del propio dominio recibía el mensaje. Si utilizaba una dirección de Gmail, el
+                        formulario también aceptaba el alta, pero el correo no aparecía. La pista estaba en la respuesta del servidor
+                        de destino: <strong>550 5.7.26</strong>. En aquel envío directo desde casa no pasaban ni SPF ni DKIM.
+                    </p>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/correo.svg" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/correo.svg" class="img-fluid" width="900" height="400" loading="lazy"
+                                alt="Registro en React, plantilla desde nginx, envío por SMTP a Mailjet y confirmación del enlace a través de Auth.">
+                        </a>
+                        <figcaption><small>El alta, la entrega y la confirmación son tres hechos distintos. El navegador termina en la aplicación después de que Auth verifique el enlace.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Dejé la recepción en <a href="../../SysAdmin/SMTP&amp;DNS/smtp&amp;dns.html">Docker Mailserver</a> y cambié la
+                        salida de Supabase Auth a <strong>Mailjet por SMTP</strong>. No tuve que mover los buzones ni cambiar el MX. El
+                        MX indica dónde recibir; SPF autoriza el origen del envío y DKIM permite comprobar la firma del mensaje.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Stack supabase · salida SMTP con STARTTLS</span>
+                        <pre><code>SMTP_HOST=in-v3.mailjet.com
+SMTP_PORT=587</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Verifiqué el dominio en Mailjet, revisé SPF y DKIM y mantuve el remitente de mi dominio en
+                        <code>SMTP_ADMIN_EMAIL</code>. El usuario y la contraseña SMTP se configuran en <code>SMTP_USER</code> y
+                        <code>SMTP_PASS</code> del backend. Con el cambio comprobé la entrega en un buzón propio, DKIM y DMARC y la
+                        confirmación desde el botón. Esa prueba no acredita la entrega final en Gmail.
+                    </p>
+                    <p class="lead text-justify">
+                        Auth lee las <a href="https://github.com/Anthonyx82/SupaOpsDocker/tree/main/app/email">cuatro plantillas en español</a> desde
+                        <code>http://tareas-app/email/</code> por la red compartida: confirmación, enlace mágico, recuperación y cambio
+                        de correo. Para que Mailjet no sustituya la dirección de un solo uso por una de seguimiento, marqué tanto el
+                        botón como el enlace de texto.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Plantilla de confirmación · enlace directo, sin estilos</span>
+                        <pre><code>&lt;a href="{{ .ConfirmationURL }}" rel="notrack"&gt;Confirmar mi correo&lt;/a&gt;</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        La dirección la genera Auth. No guardo el enlace de una cuenta real en el HTML del repositorio. Mailjet
+                        documenta <a
+                        href="https://documentation.mailjet.com/hc/en-us/articles/360042751854-How-to-exclude-a-link-from-being-tracked-when-click-tracking-is-enabled">cómo
+                        excluir un enlace del seguimiento</a>.
+                    </p>
+
+                    <div class="text-center"><h2 id="incidencias">Los fallos que me encontré y cómo los distinguí</h2></div>
+                    <ul class="lead">
+                        <li><strong>525 en el primer arranque.</strong> Cloudflare todavía no podía completar la conexión TLS con el origen. Revisé el estado del contenedor y la emisión del certificado en Traefik. En cuanto nginx estuvo sano y se emitió el certificado, la web abrió sin cambiar el modo de cifrado.</li>
+                        <li><strong>El alta responde, pero no hay correo.</strong> Compruebo primero Auth, después si puede leer la plantilla y finalmente la entrega en el proveedor. Un rechazo permanente como el 550 no se resuelve volviendo a crear la cuenta.</li>
+                        <li><strong>El correo sigue usando el HTML anterior.</strong> nginx ya servía la nueva plantilla, pero Auth conservaba una copia en caché. Reinicié solo <code>supabase-auth</code> en Portainer y comprobé el destino del botón en un mensaje nuevo.</li>
+                    </ul>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/reenviar.webp" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/reenviar.webp" class="img-fluid rounded" width="420" height="440" loading="lazy"
+                                alt="Formulario para solicitar un nuevo enlace de confirmación por correo.">
+                        </a>
+                        <figcaption><small>Si el primer mensaje no llegó, basta con pedir otro enlace para la misma cuenta.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Una vez corregido el envío, en la pantalla de acceso elijo <strong>Reenviar confirmación</strong>. Pido un
+                        enlace nuevo y compruebo que acaba en la aplicación. Evito compartir capturas de los mensajes con el enlace
+                        visible.
+                    </p>
+
+                    <div class="text-center"><h2 id="copias">Qué guardo antes de actualizar</h2></div>
+                    <p class="lead text-justify">
+                        Git me devuelve el código, no los datos. Antes de actualizar separo tres cosas y compruebo que puedo
+                        restaurarlas en un entorno aislado:
+                    </p>
+                    <ul class="lead">
+                        <li><strong>PostgreSQL:</strong> una copia consistente de la base y la configuración necesaria, incluido el volumen <code>db-config</code>. Copiar en caliente solo la carpeta <code>volumes/db/data</code> no sustituye una copia válida de PostgreSQL.</li>
+                        <li><strong>Storage:</strong> los objetos de <code>volumes/storage</code> y sus metadatos en la base deben corresponder al mismo punto de recuperación.</li>
+                        <li><strong>Configuración:</strong> las variables vigentes de Portainer, protegidas fuera de Git, y la revisión desplegada. Si cambié el SMTP en Portainer, no doy por hecho que el archivo local esté al día.</li>
+                    </ul>
+                    <p class="lead text-justify">
+                        Sincronizo el clon del host con la revisión que va a usar Portainer y hago <strong>Pull and redeploy</strong>
+                        solo en el stack afectado. Para el resto de la infraestructura tengo otra guía sobre <a
+                        href="../../SysAdmin/copias.html">copias de seguridad y réplica</a>.
+                    </p>
+                    <p class="lead text-justify">
+                        Acabo comprobando <a href="https://tareas.web82.es/healthz">la salud de nginx</a>, el alta con un buzón de
+                        prueba, la recuperación, una tarea con foto, el resumen y la <a href="supabaseReact.html#directo">prueba de las
+                        dos pestañas</a>. Es la diferencia entre saber que los procesos han arrancado y saber que puedo usar el
+                        proyecto.
+                    </p>
                     <hr>
-                    <nav aria-label="Más sobre Tareas 82"><a href="supabaseReact.html">Proyecto</a> · <a href="proyectoPasoaPaso.html">Paso a paso</a> · <a href="https://tareas.web82.es/">Demo</a> · <a href="https://github.com/Anthonyx82/SupaOpsDocker">GitHub</a></nav>
+                    <nav class="lead text-center" aria-label="Más sobre Tareas 82">
+                        <a href="supabaseReact.html">Proyecto</a> ·
+                        <a href="proyectoPasoaPaso.html">Paso a paso</a> ·
+                        <a href="https://tareas.web82.es/">Demo</a> ·
+                        <a href="https://github.com/Anthonyx82/SupaOpsDocker">GitHub</a> ·
+                        <a href="#indice">Volver al índice</a>
+                    </nav>
                 </div>
             </div>
         </div>
@@ -138,7 +374,7 @@ python3 scripts/generate-secrets.py</code></pre>
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-12">
-                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2025
+                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2026
                     </p>
                 </div>
             </div>

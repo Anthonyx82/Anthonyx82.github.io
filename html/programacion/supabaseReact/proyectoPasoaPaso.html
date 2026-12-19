@@ -18,6 +18,15 @@
     <!-- MAIN STYLE -->
     <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../../../css/tooplate-style.css?v=20261206">
+    <link rel="canonical" href="https://www.web82.es/html/programacion/supabaseReact/proyectoPasoaPaso.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Tareas 82 paso a paso: de React a PostgreSQL">
+    <meta property="og:description" content="Cómo guarda Tareas 82 las tareas de cada usuario, comparte cambios con Realtime y gestiona imágenes privadas, estadísticas y exportación a PDF.">
+    <meta property="og:url" content="https://www.web82.es/html/programacion/supabaseReact/proyectoPasoaPaso.html">
+    <meta property="og:image" content="https://www.web82.es/images/project/tareas/panel.webp">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tareas 82 paso a paso: de React a PostgreSQL", "description": "Cómo guarda Tareas 82 las tareas de cada usuario, comparte cambios con Realtime y gestiona imágenes privadas, estadísticas y exportación a PDF.", "inLanguage": "es", "datePublished": "2024-03-27", "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/tareas/panel.webp", "mainEntityOfPage": "https://www.web82.es/html/programacion/supabaseReact/proyectoPasoaPaso.html", "keywords": "JavaScript, React, Supabase Auth, PostgreSQL, RLS, Storage, Realtime, Edge Functions", "isBasedOn": "https://github.com/Anthonyx82/SupaOpsDocker", "proficiencyLevel": "Expert"}</script>
 </head>
 
 <body>
@@ -72,43 +81,289 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-10 col-md-10 mx-auto">
-                    <p>PFC DAM · Actualización de diciembre de 2026</p>
-                    <h1 class="mb-4">Tareas 82 paso a paso: de React a PostgreSQL</h1>
-                    <p class="lead">¿Qué ocurre entre pulsar «Añadir» en <a href="https://tareas.web82.es/">Tareas 82</a> y ver la tarea
-                        aparecer en otro dispositivo? Vamos a seguir el recorrido de una tarea con imagen.</p>
-                    <h2 id="javascript">1. JavaScript y React en el navegador</h2>
-                    <p>JavaScript es el lenguaje que ejecuta el navegador. React permite describir la pantalla mediante
-                        componentes y volver a dibujarla cuando cambian sus datos. En
-                        <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/app/src/components/TaskForm.jsx">TaskForm</a>, el título, la prioridad,
-                        el grupo y la fecha forman el estado del formulario. Al enviarlo, React llama a la función que guarda la tarea.</p>
-                    <h2>2. Identidad y permisos</h2>
-                    <p>Al registrarse se crea un perfil mediante un trigger de PostgreSQL. Auth identifica a la persona
-                        y el cliente adjunta su sesión a las peticiones. La clave pública <code>anon</code> identifica el
-                        proyecto, no concede permisos de administrador.</p>
-                    <p>Las tablas <code>profiles</code>, <code>groups</code> y <code>tasks</code> tienen seguridad por filas.
-                        Por ejemplo, la política de lectura de tareas en el <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/sql/schema.sql">esquema SQL</a> es:</p>
-                    <pre><code>create policy tasks_select on public.tasks
+                    <div class="text-center">
+                        <h1 class="mb-4">Tareas 82 paso a paso: de React a PostgreSQL</h1>
+                        <p class="lead"><small>JavaScript, autenticación, seguridad por filas, Storage y Realtime · Diciembre de 2026</small></p>
+                    </div>
+                    <p class="lead text-justify">
+                        Voy a seguir una tarea concreta de <a href="supabaseReact.html">mi proyecto de DAM</a>: «Preparar la
+                        presentación». Quiero asignarla al grupo DAM, añadir una imagen y verla en otra pestaña. ¿Quién decide de quién
+                        es? ¿Dónde se guarda la foto? ¿Por qué no aparece dos veces si el servidor me avisa de un cambio que acabo de
+                        hacer yo?
+                    </p>
+                    <p class="lead text-justify">
+                        Puedes seguirlo con la <a href="https://tareas.web82.es/">demo</a> o <a
+                        href="supabaseReact.html#SetupProyecto">arrancar React en local</a>. Todos los ejemplos salen de <a
+                        href="https://github.com/Anthonyx82/SupaOpsDocker">SupaOpsDocker</a>. Para instalar el backend desde cero he dejado una <a
+                        href="selfhostingSupabase.html">guía de sistemas aparte</a>.
+                    </p>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/realtime.svg" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/realtime.svg" class="img-fluid" width="900" height="345" loading="lazy"
+                                alt="La petición HTTP devuelve la tarea 42 y Realtime envía el cambio a las dos pestañas.">
+                        </a>
+                        <figcaption><small>La respuesta y el aviso pueden llegar en distinto orden. El resultado debe ser siempre una sola tarea por pestaña.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="indice">Contenido</h2>
+                    <ul class="lead">
+                        <li><a href="#javascript">1. JavaScript y React: qué hay en el navegador</a></li>
+                        <li><a href="#auth">2. Alta, perfil y recuperación de contraseña</a></li>
+                        <li><a href="#datos">3. Cómo se relacionan las tablas</a></li>
+                        <li><a href="#permisos">4. Por qué una cuenta no ve las tareas de otra</a></li>
+                        <li><a href="#guardar">5. Guardar, editar y borrar una tarea con imagen</a></li>
+                        <li><a href="#realtime">6. Dos respuestas para una misma tarea</a></li>
+                        <li><a href="#resumen">7. Qué calculo en SQL, en la función y en el navegador</a></li>
+                        <li><a href="#pruebas">8. Cómo compruebo que todo encaja</a></li>
+                    </ul>
+
+                    <h2 class="mt-5 mb-3" id="javascript">1. JavaScript y React: qué hay en el navegador</h2>
+                    <p class="lead text-justify">
+                        En JavaScript una petición de red devuelve una promesa. Con <code>await</code> espero su resultado dentro de la
+                        función que guarda la tarea sin bloquear el resto de la pantalla. React se ocupa de que, cuando cambie la
+                        lista, el panel vuelva a representarla.
+                    </p>
+                    <ul class="lead">
+                        <li><a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/app/src/components/TaskForm.jsx">TaskForm</a> recoge el título, el grupo, la prioridad, la fecha y el archivo.</li>
+                        <li><a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/app/src/pages/Tasks.jsx">Tasks</a> combina los filtros, la búsqueda y la ordenación. Cambiar de vista no vuelve a insertar ni a descargar las tareas.</li>
+                        <li><a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/app/src/hooks/useTaskData.js">useTaskData</a> mantiene el estado de las listas, habla con Supabase y escucha los cambios.</li>
+                    </ul>
+                    <p class="lead text-justify">
+                        La primera decisión es cómo encontrar la API. Al desarrollar, Vite lee las variables locales. En Docker, nginx
+                        genera <code>/config.js</code> al arrancar. Así puedo mover la misma compilación a otra instancia sin tener que
+                        tocar los componentes.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">app/src/lib/supabase.js · primero la configuración del contenedor</span>
+                        <pre><code>const cfg = window.__CONFIG__ || {}
+const url = cfg.SUPABASE_URL || import.meta.env.VITE_SUPABASE_URL
+const key = cfg.SUPABASE_ANON_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        La clave <code>anon</code> es pública. Identifica el proyecto, pero no dice quién está delante del teclado.
+                        Para eso hace falta la sesión que entrega Auth. La clave <code>service_role</code> tiene privilegios que saltan
+                        la seguridad por filas y no debe formar parte de la web.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="auth">2. Alta, perfil y recuperación de contraseña</h2>
+                    <p class="lead text-justify">
+                        En <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/app/src/pages/Login.jsx">Login</a> cada acción tiene su llamada. Al registrarme
+                        paso mi nombre como metadato. La inserción en <code>auth.users</code> dispara
+                        <code>on_auth_user_created</code>: PostgreSQL crea el perfil con el mismo identificador y, si falta el nombre,
+                        utiliza la parte anterior a la arroba del correo.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Login.jsx · registro y destino del enlace</span>
+                        <pre><code>const { data, error } = await supabase.auth.signUp({
+  email, password: pw,
+  options: { emailRedirectTo: origen, data: { display_name: nombre.trim() } }
+})</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Crear el perfil no significa que el correo esté confirmado. Cuando el usuario pulsa el enlace, Auth lo verifica
+                        y lo devuelve a la aplicación. El <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/app/src/context/AuthContext.jsx">contexto de
+                        autenticación</a> se encarga de la sesión y del perfil para que cada pantalla no tenga que volver a pedirlos
+                        por su cuenta.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Login.jsx · recuperación, no inicio de sesión</span>
+                        <pre><code>const { error } = await supabase.auth.resetPasswordForEmail(email, {
+  redirectTo: origen + '/reset'
+})</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        El enlace mágico sirve para entrar. El de recuperación tiene que llevar al formulario de contraseña. Si el
+                        segundo termina siempre en la portada, revisa primero las <a
+                        href="selfhostingSupabase.html#variables">redirecciones permitidas</a>.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="datos">3. Cómo se relacionan las tablas</h2>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/tablas.svg" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/tablas.svg" class="img-fluid" width="900" height="490" loading="lazy"
+                                alt="Relaciones de auth.users con profiles, groups y tasks; group_id es opcional.">
+                        </a>
+                        <figcaption><small>El propietario de una tarea es el usuario, no el grupo. Por eso se puede borrar el grupo sin perder la tarea.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Uso un UUID para identificar a la persona y enteros generados por PostgreSQL para los grupos y las tareas. El
+                        campo <code>user_id</code> toma por defecto el identificador de la sesión. No necesito enviarle el propietario
+                        desde el formulario.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">sql/schema.sql · tres columnas de public.tasks</span>
+                        <pre><code>user_id  uuid not null default auth.uid() references auth.users (id) on delete cascade,
+group_id bigint references public.groups (id) on delete set null,
+title    text not null check (char_length(title) between 1 and 200),</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Si borro «DAM», la presentación pasa a <strong>Sin grupo</strong>. Si se elimina la cuenta, sus tareas sí se
+                        eliminan en cascada. Son dos decisiones distintas en las claves externas. Además, el trigger
+                        <code>tasks_before_write</code> actualiza la fecha de modificación y rellena <code>completed_at</code> al
+                        terminar una tarea. Si la vuelvo a abrir, limpia esa fecha.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="permisos">4. Por qué una cuenta no ve las tareas de otra</h2>
+                    <p class="lead text-justify">
+                        En el <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/sql/schema.sql">esquema SQL</a> activo <strong>Row Level Security</strong> (RLS)
+                        en las tres tablas. La consulta de la aplicación pide las tareas sin indicar el propietario. Es PostgreSQL
+                        quien aplica la condición a cada fila.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">SQL · política de lectura</span>
+                        <pre><code>create policy tasks_select on public.tasks
   for select to authenticated
   using (user_id = (select auth.uid()));</code></pre>
-                    <p>Al insertar o modificar una tarea también se comprueba que el grupo pertenezca al usuario.
-                        Al borrar el grupo, la referencia se vuelve nula y las tareas se conservan en «Sin grupo».</p>
-                    <h2>3. Imágenes y datos</h2>
-                    <p>El <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/app/src/hooks/useTaskData.js">hook de tareas</a> sube la imagen a
-                        <code>task-images</code> dentro de una carpeta con el identificador del usuario. En PostgreSQL guarda
-                        la ruta, no el fichero ni un enlace permanente. El navegador solicita una URL firmada válida durante
-                        una hora. El límite por imagen es de 5 MiB. Los avatares se guardan aparte, en un espacio público de 2 MiB por archivo.</p>
-                    <h2>4. Cambios en tiempo real</h2>
-                    <p>Al entrar se descargan las tareas y los grupos. Realtime notifica las altas y modificaciones.
-                        Como la misma acción puede llegar por la respuesta HTTP y por WebSocket, la interfaz actualiza la fila
-                        por su identificador en lugar de duplicarla. Al borrar, retira de la lista el identificador recibido.</p>
-                    <h2>5. Estadísticas, resumen y PDF</h2>
-                    <p>La función SQL <code>task_stats()</code> calcula el progreso con los permisos del usuario.
-                        La <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/volumes/functions/resumen/index.ts">Edge Function de resumen</a>
-                        usa su sesión y ordena hasta 200 pendientes por fecha para destacar las próximas cinco.
-                        El botón PDF carga jsPDF en ese momento y genera el documento en el dispositivo.</p>
-                    <p>Prueba a abrir la aplicación con otra cuenta en una ventana privada. Debe empezar sin las tareas de la anterior.</p>
+                    </div>
+                    <p class="lead text-justify">
+                        Para modificar una fila hay dos preguntas: ¿puedo tocar la fila actual? y ¿puedo dejarla como propongo? La
+                        primera la resuelve <code>USING</code>. La segunda, <code>WITH CHECK</code>. En Tareas 82 no basta con que la
+                        tarea sea mía: si le asigno un grupo, también debe ser mío.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">SQL · condición de escritura de una tarea</span>
+                        <pre><code>with check (
+  user_id = (select auth.uid())
+  and (group_id is null or exists (
+    select 1 from public.groups g
+    where g.id = group_id and g.user_id = (select auth.uid())
+  ))
+)</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Para probarlo utilicé dos usuarios ficticios en una transacción que después deshice. El resultado que busco es
+                        que cada uno lea solo sus filas. Abrir el editor de Studio como administrador no reproduce los permisos de una
+                        sesión de la web.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="guardar">5. Guardar, editar y borrar una tarea con imagen</h2>
+                    <p class="lead text-justify">
+                        Primero reduzco la imagen y la subo al espacio privado <code>task-images</code>. La ruta empieza por el UUID de
+                        la cuenta y termina en un nombre aleatorio. Si no hay foto, <code>image_path</code> queda a nulo. Después
+                        guardo la fila a través de PostgREST.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">useTaskData.js · alta y respuesta con el identificador asignado</span>
+                        <pre><code>const { data, error } = await supabase.from('tasks')
+  .insert({ title, group_id: group_id || null, priority,
+    due_date: due_date || null, notes: notes || null, image_path })
+  .select().single()
+if (error) { borrarImagen(image_path); throw error }
+setTareas((l) =&gt; upsert(l, data)); refrescarStats()</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        La subida y la escritura SQL son dos operaciones. Si la segunda falla, intento retirar la foto que acabo de
+                        subir. Al sustituir una imagen espero a que la fila apunte a la nueva antes de borrar la anterior. Al borrar
+                        una tarea, primero elimino su fila y después pido a Storage que retire el adjunto.
+                    </p>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/editar.webp" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/editar.webp" class="img-fluid rounded" width="520" height="571" loading="lazy"
+                                alt="Edición de Preparar la presentación con notas, grupo DAM, prioridad alta y fecha límite.">
+                        </a>
+                        <figcaption><small>El grupo organiza la tarea. La prioridad y el vencimiento deciden qué necesito atender primero.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Para marcar la tarea como hecha actualizo la pantalla de inmediato. Si falla la petición, repongo el estado
+                        anterior y muestro el error. La condición <code>eq</code> selecciona la tarea; la política RLS decide si puedo
+                        cambiarla.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">useTaskData.js · editar solo la fila seleccionada</span>
+                        <pre><code>const { data, error } = await supabase.from('tasks')
+  .update(cambios).eq('id', t.id).select().single()</code></pre>
+                    </div>
+                    <ul class="lead">
+                        <li><strong>task-images:</strong> hasta 5 MiB por imagen. Pido las rutas que faltan con <code>createSignedUrls(faltan, 3600)</code>. Los enlaces duran una hora y la aplicación los renueva cada 50 minutos.</li>
+                        <li><strong>avatars:</strong> hasta 2 MiB por imagen. La lectura es pública. La política de escritura restringe la carpeta en la que puede guardar cada cuenta.</li>
+                    </ul>
+
+                    <h2 class="mt-5 mb-3" id="realtime">6. Dos respuestas para una misma tarea</h2>
+                    <p class="lead text-justify">
+                        Al abrir la pantalla cargo los grupos y las tareas. Mientras está abierta, el canal escucha cambios de
+                        PostgreSQL en ambas tablas. El filtro de usuario acota los avisos de altas y modificaciones.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">useTaskData.js · suscripción a cambios de tareas</span>
+                        <pre><code>const canal = supabase.channel('datos-' + user.id)
+  .on('postgres_changes', {
+    event: '*', schema: 'public', table: 'tasks', filter: `user_id=eq.${user.id}`
+  }, (p) =&gt; {
+    if (p.eventType !== 'DELETE') {
+      setTareas((l) =&gt; upsert(l, p.new)); refrescarStats()
+    }
+  })</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        Vuelve al <a href="#resume">esquema inicial</a>. Si la petición devuelve la fila 42 y un instante después llega
+                        la misma fila por WebSocket, <code>upsert</code> la reconoce por su identificador y la actualiza en vez de
+                        añadir otra. Aquí es una función de JavaScript sobre la lista en memoria, no una segunda escritura SQL.
+                    </p>
+                    <p class="lead text-justify">
+                        Los borrados se escuchan aparte: quito de la lista el identificador que llega en <code>p.old.id</code>. Al
+                        desmontar el componente se elimina el canal con <code>removeChannel</code>.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="resumen">7. Qué calculo en SQL, en la función y en el navegador</h2>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/resumen.webp" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/resumen.webp" class="img-fluid rounded" width="460" height="467" loading="lazy"
+                                alt="Resumen con cinco tareas pendientes, una vencida, una para hoy y dos de prioridad alta.">
+                        </a>
+                        <figcaption><small>Hay cinco pendientes y solo cuatro próximas: la que venció ayer se cuenta aparte.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        <strong>En PostgreSQL</strong> tengo una función que devuelve el total, hechas, pendientes, vencidas, para hoy
+                        y de prioridad alta. Con <code>security invoker</code> cuenta las filas visibles para quien la llama. Agrupo
+                        las solicitudes esperando 300 milisegundos tras el último cambio.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">React · invocar la función SQL del panel</span>
+                        <pre><code>const { data, error } = await supabase.rpc('task_stats')
+if (error) return toast.error(mensajeError(error))
+setStats(data)</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        <strong>En la <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/volumes/functions/resumen/index.ts">Edge Function resumen</a></strong>
+                        compruebo la sesión, consulto hasta 200 pendientes y preparo un texto y una lista de hasta cinco tareas
+                        fechadas desde hoy. Una vencida suma en su contador, pero no aparece entre las próximas. Con más de 200
+                        pendientes el resumen puede diferir de los totales de la función SQL.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">resumen/index.ts · consulta con la sesión de quien pide el resumen</span>
+                        <pre><code>const { data: tareas, error } = await supabase
+  .from('tasks')
+  .select('id, title, priority, due_date, groups(name)')
+  .eq('done', false)
+  .order('due_date', { ascending: true, nullsFirst: false })
+  .limit(200)</code></pre>
+                    </div>
+                    <p class="lead text-justify">
+                        <strong>En el navegador</strong> genero el PDF. Cargo jsPDF al pulsar el botón y le paso el listado filtrado.
+                        Para comprobar la diferencia, busca «presentación»: el PDF debe incluir solo las coincidencias y el contador
+                        del panel debe seguir reflejando toda la cuenta.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="pruebas">8. Cómo compruebo que todo encaja</h2>
+                    <ul class="lead">
+                        <li><strong>Identidad:</strong> confirma el alta, cierra sesión y entra con un enlace mágico. Prueba también la recuperación y el cambio de contraseña.</li>
+                        <li><strong>Datos:</strong> añade una foto y cambia de grupo la tarea. Borra el grupo y busca la tarea en «Sin grupo».</li>
+                        <li><strong>Sincronización:</strong> con dos pestañas, edita el título y marca la tarea como hecha. Debe aparecer una sola vez en «Hechas».</li>
+                        <li><strong>Aislamiento:</strong> abre otra cuenta de prueba en una ventana privada. No debe heredar tareas, grupos ni contadores de la primera.</li>
+                    </ul>
+                    <p class="lead text-justify">
+                        La parte de React termina aquí. Si el alta funciona pero el correo no llega, o la web abre y la API no
+                        responde, el siguiente paso está en la <a href="selfhostingSupabase.html#incidencias">guía de despliegue y
+                        diagnóstico</a>.
+                    </p>
                     <hr>
-                    <nav aria-label="Más sobre Tareas 82"><a href="supabaseReact.html">Proyecto</a> · <a href="selfhostingSupabase.html">Autoalojamiento</a> · <a href="https://tareas.web82.es/">Demo</a> · <a href="https://github.com/Anthonyx82/SupaOpsDocker">GitHub</a></nav>
+                    <nav class="lead text-center" aria-label="Más sobre Tareas 82">
+                        <a href="supabaseReact.html">Proyecto</a> ·
+                        <a href="selfhostingSupabase.html">Autoalojamiento</a> ·
+                        <a href="https://tareas.web82.es/">Demo</a> ·
+                        <a href="https://github.com/Anthonyx82/SupaOpsDocker">GitHub</a> ·
+                        <a href="#indice">Volver al índice</a>
+                    </nav>
                 </div>
             </div>
         </div>
@@ -120,7 +375,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-12">
-                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2025
+                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2026
                     </p>
                 </div>
             </div>

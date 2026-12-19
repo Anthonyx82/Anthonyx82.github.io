@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+  <title id="t">Tareas 82: del navegador a Supabase</title>
+  <desc id="d">Traefik dirige el tráfico de tareas.web82.es a nginx y el de supabase.web82.es a Envoy. Auth usa Mailjet para el correo. PostgREST, Realtime, Storage y la función de resumen trabajan con PostgreSQL y los datos del usuario.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#475569"/></marker>
+  </defs>
+  <rect width="900" height="480" fill="#f8fafc"/>
+  <rect x="194" y="22" width="684" height="435" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="213" y="49" font-size="16" font-weight="700" fill="#3730a3">serverC · Docker y Portainer</text>
+  <g fill="white" stroke-width="2">
+    <rect x="14" y="136" width="144" height="87" rx="10" stroke="#94a3b8"/>
+    <rect x="214" y="136" width="133" height="87" rx="10" stroke="#0ea5e9"/>
+    <rect x="400" y="69" width="199" height="85" rx="10" stroke="#16a34a"/>
+    <rect x="400" y="205" width="199" height="85" rx="10" stroke="#6366f1"/>
+    <rect x="650" y="69" width="206" height="85" rx="10" stroke="#6366f1"/>
+    <rect x="650" y="205" width="206" height="85" rx="10" stroke="#6366f1"/>
+    <rect x="650" y="343" width="206" height="85" rx="10" stroke="#0ea5e9"/>
+    <rect x="400" y="343" width="199" height="85" rx="10" stroke="#6366f1"/>
+    <rect x="14" y="343" width="144" height="85" rx="10" stroke="#f59e0b"/>
+  </g>
+  <g fill="#0f172a" font-size="16" text-anchor="middle" font-weight="700">
+    <text x="86" y="170">Navegador</text><text x="281" y="170">Traefik</text>
+    <text x="499" y="99">nginx · React</text><text x="499" y="235">Envoy</text>
+    <text x="753" y="99">Supabase Studio</text><text x="753" y="235">API y tiempo real</text>
+    <text x="753" y="374">PostgreSQL</text><text x="499" y="374">Auth · GoTrue</text>
+    <text x="86" y="374">Mailjet</text>
+  </g>
+  <g fill="#334155" font-size="14" text-anchor="middle">
+    <text x="86" y="195">PC o móvil</text><text x="281" y="195">HTTPS · 443</text>
+    <text x="499" y="122">tareas.web82.es</text><text x="499" y="141">stack tareas</text>
+    <text x="499" y="258">supabase.web82.es</text><text x="499" y="277">stack supabase</text>
+    <text x="753" y="122">Administración</text><text x="753" y="141">y postgres-meta</text>
+    <text x="753" y="258">PostgREST · Realtime</text><text x="753" y="277">Storage · Funciones</text>
+    <text x="753" y="397">Datos y políticas RLS</text><text x="753" y="416">Sin puerto público</text>
+    <text x="499" y="398">Usuarios y sesiones</text><text x="86" y="398">Correo saliente</text>
+    <text x="279" y="375">SMTP · 587</text><text x="279" y="402">STARTTLS</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M158 179H212" marker-start="url(#a)"/>
+    <path d="M347 157L398 112"/><path d="M347 202L398 247"/>
+    <path d="M599 222H623V112H648"/><path d="M599 247H648"/>
+    <path d="M499 290V341"/><path d="M753 290V341"/>
+    <path d="M599 385H648"/><path d="M400 385H160"/>
+  </g>
+</svg>

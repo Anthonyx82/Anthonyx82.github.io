@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+  <title id="t">Registro y confirmación del correo</title>
+  <desc id="d">La aplicación solicita el alta. Auth lee la plantilla de nginx, envía por Mailjet y espera. El usuario pulsa el enlace en su buzón. Auth verifica la solicitud y redirige al navegador.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#475569"/></marker>
+  </defs>
+  <rect width="900" height="400" fill="#f8fafc"/>
+  <g fill="white" stroke-width="2">
+    <rect x="10" y="16" width="164" height="45" rx="10" stroke="#0ea5e9"/>
+    <rect x="212" y="16" width="162" height="45" rx="10" stroke="#6366f1"/>
+    <rect x="407" y="16" width="166" height="45" rx="10" stroke="#16a34a"/>
+    <rect x="607" y="16" width="118" height="45" rx="10" stroke="#f59e0b"/>
+    <rect x="764" y="16" width="126" height="45" rx="10" stroke="#94a3b8"/>
+  </g>
+  <g text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">
+    <text x="92" y="45">Navegador</text><text x="293" y="45">Supabase Auth</text>
+    <text x="490" y="45">nginx</text><text x="666" y="45">Mailjet</text><text x="827" y="45">Buzón</text>
+  </g>
+  <path d="M92 61V380M293 61V380M490 61V380M666 61V380M827 61V380" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)">
+    <path d="M92 109H291"/><path d="M293 153H488"/><path d="M490 195H295"/>
+    <path d="M293 242H664"/><path d="M666 274H825"/><path d="M827 321H295"/><path d="M293 371H94"/>
+  </g>
+  <g text-anchor="middle" font-size="15" fill="#334155" stroke="#f8fafc" stroke-width="5" paint-order="stroke">
+    <text x="192" y="99">1. Crear cuenta</text><text x="392" y="143">2. Pedir plantilla</text>
+    <text x="392" y="185">HTML en español</text><text x="476" y="232">3. SMTP con STARTTLS</text>
+    <text x="746" y="264">4. Entrega</text><text x="560" y="311">5. El usuario abre el enlace de confirmación</text>
+    <text x="192" y="361">6. Volver a la app</text>
+  </g>
+</svg>

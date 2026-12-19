@@ -7,7 +7,7 @@
     <meta name="description" content="Mi proyecto final de DAM: un gestor de tareas con React, PostgreSQL, correo y sincronización en tiempo real en un Supabase autoalojado.">
     <meta name="author" content="Antonio Martin Sosa">
 
-    <title>Tareas 82: React y Supabase | Antonio Martin Sosa</title>
+    <title>Proyecto Tareas 82: React y Supabase en mi propio servidor | Antonio Martin Sosa</title>
 
     <link rel="stylesheet" href="../../../css/bootstrap.purged.css?v=20261122b">
     <link rel="stylesheet" href="../../../css/unicons.css">
@@ -18,6 +18,15 @@
     <!-- MAIN STYLE -->
     <link href="https://fonts.googleapis.com/css?family=Maven+Pro:400,700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../../../css/tooplate-style.css?v=20261206">
+    <link rel="canonical" href="https://www.web82.es/html/programacion/supabaseReact/supabaseReact.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Proyecto Tareas 82: React y Supabase en mi propio servidor">
+    <meta property="og:description" content="Mi proyecto final de DAM: un gestor de tareas con React, PostgreSQL, correo y sincronización en tiempo real en un Supabase autoalojado.">
+    <meta property="og:url" content="https://www.web82.es/html/programacion/supabaseReact/supabaseReact.html">
+    <meta property="og:image" content="https://www.web82.es/images/project/tareas/panel.webp">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Proyecto Tareas 82: React y Supabase en mi propio servidor", "description": "Mi proyecto final de DAM: un gestor de tareas con React, PostgreSQL, correo y sincronización en tiempo real en un Supabase autoalojado.", "inLanguage": "es", "datePublished": "2024-04-13", "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Antonio Martin Sosa", "url": "https://www.web82.es/"}, "image": "https://www.web82.es/images/project/tareas/panel.webp", "mainEntityOfPage": "https://www.web82.es/html/programacion/supabaseReact/supabaseReact.html", "keywords": "PFC, DAM, React, Supabase, PostgreSQL, Realtime, Docker", "isBasedOn": "https://github.com/Anthonyx82/SupaOpsDocker", "proficiencyLevel": "Beginner"}</script>
 </head>
 
 <body>
@@ -72,41 +81,204 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-10 col-md-10 mx-auto">
-                    <p>PFC DAM · Actualización de diciembre de 2026</p>
-                    <h1 class="mb-4">Tareas 82: React y Supabase</h1>
-                    <p class="lead">En mi proyecto final de DAM quería resolver una pregunta: ¿puedo registrar a un usuario,
-                        enviarle un enlace y sincronizar sus tareas sin depender de una instancia de Supabase en la nube?
-                        En 2024 hice la primera versión del bloc de tareas. En diciembre de 2026 retomé el proyecto con
-                        dominio y correo propios. La nueva versión se llama <strong>Tareas 82</strong>.</p>
-                    <p><a href="https://tareas.web82.es/">Abrir Tareas 82</a> · <a href="https://github.com/Anthonyx82/SupaOpsDocker">Descargar el código en GitHub</a></p>
-                    <h2>Una prueba en dos pestañas</h2>
-                    <ol>
-                        <li>Elige <strong>Crear cuenta</strong> y confirma el correo. También puedes pedir un enlace mágico.</li>
-                        <li>Crea el grupo «DAM» y añade la tarea «Preparar la presentación». Ponle prioridad alta y fecha de hoy.</li>
-                        <li>Abre otra pestaña con la misma cuenta y marca la tarea como hecha. Comprueba cómo cambia la lista
-                            de pendientes y la barra de progreso en la primera pestaña, sin tener que actualizarla.</li>
-                        <li>Selecciona «Hechas» y descarga el PDF. Contiene la lista filtrada, no todas tus tareas.</li>
-                    </ol>
-                    <p>Es una demo: utiliza datos de prueba. Las imágenes de tareas son privadas; las fotos de perfil son públicas.</p>
-                    <h2>Qué hace cada parte</h2>
-                    <p>React dibuja la interfaz. Vite la compila y nginx sirve los archivos. El navegador utiliza el cliente
-                        de Supabase para hablar con la API a través de Traefik y Envoy. No abre una conexión directa a PostgreSQL.</p>
-                    <p>Auth gestiona las sesiones, PostgREST ofrece una API sobre las tablas, Storage guarda las imágenes
-                        y Realtime comunica los cambios por WebSocket. Una función SQL calcula los contadores y una
-                        Edge Function prepara el resumen. La base de datos decide qué filas puede consultar cada cuenta.</p>
-                    <h2 id="SetupProyecto">Cómo empezar con el código</h2>
-                    <p>Para trabajar con la interfaz necesitas Node 22 y una instancia de desarrollo con el
-                        <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/sql/schema.sql">esquema de Tareas 82</a> instalado.</p>
-                    <pre><code>git clone https://github.com/Anthonyx82/SupaOpsDocker.git
+                    <div class="text-center">
+                        <h1 class="mb-4">Proyecto Tareas 82: React y Supabase en mi propio servidor</h1>
+                        <p class="lead"><small>Proyecto Fin de Ciclo de Desarrollo de Aplicaciones Multiplataforma (DAM) · 2024 · Diciembre de 2026</small></p>
+                    </div>
+                    <p class="lead text-justify">
+                        En 2024 hice un bloc de tareas para mi <strong>proyecto de fin de ciclo de DAM</strong>. Lo que más ganas tenía
+                        de enseñar era esto: añadir una tarea desde el ordenador y verla aparecer en el móvil sin tocar nada. Para
+                        conseguirlo quería montar en casa la misma plataforma que usaba durante el desarrollo:
+                        <strong>Supabase</strong>.
+                    </p>
+                    <p class="lead text-justify">
+                        Me quedé atascado en un sitio bastante menos vistoso: el correo. Con el dominio gratuito que tenía entonces no
+                        conseguí dejar resuelto el envío de los enlaces de registro. Dos años después, con dominio propio y <a
+                        href="../../SysAdmin/SMTP&amp;DNS/smtp&amp;dns.html">mi servidor de correo</a>, recuperé el proyecto. Ahora se
+                        llama <strong>Tareas 82</strong>.
+                    </p>
+                    <ul class="lead">
+                        <li>🌐 Demo en marcha: <a href="https://tareas.web82.es/" target="_blank" rel="noopener">tareas.web82.es</a>. Usa datos de prueba.</li>
+                        <li>⚙️ Backend: <a href="selfhostingSupabase.html">cómo monté Supabase en Docker</a>.</li>
+                        <li>💾 Código: <a href="https://github.com/Anthonyx82/SupaOpsDocker" target="_blank" rel="noopener">github.com/Anthonyx82/SupaOpsDocker</a>.</li>
+                    </ul>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/arquitectura.svg" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/arquitectura.svg" class="img-fluid" width="900" height="480"
+                                alt="Traefik separa la web React de la API de Supabase; Envoy reparte las peticiones y Auth usa Mailjet.">
+                        </a>
+                        <figcaption><small>Dos nombres en el navegador, dos stacks en Docker. PostgreSQL se queda dentro de la red del backend. Pulsa el esquema para ampliarlo.</small></figcaption>
+                    </figure>
+
+                    <h2 class="mt-5 mb-3" id="indice">Contenido</h2>
+                    <ul class="lead">
+                        <li><a href="#acceso">1. De la pantalla de acceso al primer grupo</a></li>
+                        <li><a href="#panel">2. Un día con Tareas 82</a></li>
+                        <li><a href="#directo">3. La prueba de las dos pestañas</a></li>
+                        <li><a href="#movil">4. El móvil y la cuenta</a></li>
+                        <li><a href="#SetupProyecto">5. Cómo arrancar la interfaz en local</a></li>
+                        <li><a href="#balance">6. Lo que faltaba en el proyecto de 2024</a></li>
+                    </ul>
+
+                    <h2 class="mt-5 mb-3" id="acceso">1. De la pantalla de acceso al primer grupo</h2>
+                    <p class="lead text-justify">
+                        Entra en <strong>Crear cuenta</strong>, escribe tu correo y abre el enlace de confirmación. Al volver, la
+                        aplicación ya tiene un perfil para ti. Si vas a probarla otra vez desde otro dispositivo, puedes entrar con
+                        contraseña o pedir un <strong>enlace mágico</strong>: el enlace del mensaje hace de contraseña para ese acceso.
+                    </p>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/acceso.webp" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/acceso.webp" class="img-fluid rounded" width="1200" height="750" loading="lazy"
+                                alt="Portada de Tareas 82 con las opciones Entrar, Crear cuenta y Enlace mágico.">
+                        </a>
+                        <figcaption><small>El acceso, la recuperación de contraseña y el reenvío están en la misma pantalla.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Lo primero que hago es crear el grupo «DAM» y darle un color. Añado «Preparar la presentación», pongo prioridad
+                        alta y elijo hoy como fecha límite. Esa misma tarea aparece en <strong>DAM</strong>,
+                        <strong>Pendientes</strong> y <strong>Para hoy</strong>. Si la termino, desaparece de las dos últimas vistas y
+                        sigue en el grupo.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="panel">2. Un día con Tareas 82</h2>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/panel.webp" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/panel.webp" class="img-fluid rounded" width="1250" height="865" loading="lazy"
+                                alt="Panel de escritorio con los grupos DAM, Servidor y Personal, filtros, estadísticas y tareas ordenadas.">
+                        </a>
+                        <figcaption><small>Ejemplo con datos ficticios en la interfaz real. Dos de las siete tareas están hechas: la barra marca un 29 %.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        En la captura tengo que revisar una copia de seguridad que vencía ayer y ensayar la presentación de hoy. Si
+                        pulso <strong>Vencidas</strong> veo solo la primera. Si busco «ensayar» encuentro la segunda aunque esa palabra
+                        esté en las notas y no en el título.
+                    </p>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-12">
+                            <figure class="text-center my-4">
+                                <a href="../../../images/project/tareas/editar.webp" target="_blank" rel="noopener">
+                                    <img src="../../../images/project/tareas/editar.webp" class="img-fluid rounded" width="520" height="571" loading="lazy"
+                                        alt="Edición de Preparar la presentación con notas, grupo DAM, prioridad alta y fecha límite.">
+                                </a>
+                                <figcaption><small>El grupo organiza la tarea. La prioridad y el vencimiento deciden qué necesito atender primero.</small></figcaption>
+                            </figure>
+                        </div>
+                        <div class="col-lg-6 col-md-12">
+                            <figure class="text-center my-4">
+                                <a href="../../../images/project/tareas/resumen.webp" target="_blank" rel="noopener">
+                                    <img src="../../../images/project/tareas/resumen.webp" class="img-fluid rounded" width="460" height="467" loading="lazy"
+                                        alt="Resumen con cinco tareas pendientes, una vencida, una para hoy y dos de prioridad alta.">
+                                </a>
+                                <figcaption><small>Hay cinco pendientes y solo cuatro próximas: la que venció ayer se cuenta aparte.</small></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <p class="lead text-justify">
+                        El botón <strong>Resumen</strong> me da una vista del día. <strong>PDF</strong>, en cambio, respeta la lista
+                        que tengo delante. Para llevarme a clase solo lo que me queda del proyecto, selecciono «DAM» y «Pendientes»
+                        antes de descargarlo.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="directo">3. La prueba de las dos pestañas</h2>
+                    <p class="lead text-justify">
+                        Esta es la prueba que más me gusta hacer en la demo. Abre la misma cuenta en dos pestañas, o en el ordenador y
+                        en el móvil. Espera a que las dos indiquen <strong>en vivo</strong>.
+                    </p>
+                    <ul class="lead">
+                        <li><strong>En la primera</strong>, deja a la vista todas las tareas. En la segunda, abre «Pendientes».</li>
+                        <li><strong>Marca la presentación como hecha</strong> en la primera. En la segunda debe desaparecer de pendientes sin recargar la página.</li>
+                        <li><strong>Desmárcala</strong> desde «Hechas». Comprueba que vuelve una sola vez y que se actualizan los contadores.</li>
+                    </ul>
+                    <figure class="text-center my-4">
+                        <a href="../../../images/project/tareas/realtime.svg" target="_blank" rel="noopener">
+                            <img src="../../../images/project/tareas/realtime.svg" class="img-fluid" width="900" height="345" loading="lazy"
+                                alt="La petición HTTP devuelve la tarea 42 y Realtime envía el cambio a las dos pestañas.">
+                        </a>
+                        <figcaption><small>La respuesta y el aviso pueden llegar en distinto orden. El resultado debe ser siempre una sola tarea por pestaña.</small></figcaption>
+                    </figure>
+                    <p class="lead text-justify">
+                        Una prueba distinta es entrar con otra cuenta en una ventana privada. Ahí la presentación no debe aparecer en
+                        absoluto. En la <a href="proyectoPasoaPaso.html#permisos">guía de programación</a> explico por qué ese permiso
+                        se decide en la base de datos.
+                    </p>
+
+                    <h2 class="mt-5 mb-3" id="movil">4. El móvil y la cuenta</h2>
+                    <div class="row">
+                        <div class="col-lg-5 col-md-12">
+                            <figure class="text-center my-4">
+                                <a href="../../../images/project/tareas/movil.webp" target="_blank" rel="noopener">
+                                    <img src="../../../images/project/tareas/movil.webp" class="img-fluid rounded" width="390" height="844" loading="lazy"
+                                        alt="Vista de Tareas 82 en una pantalla de 390 píxeles de ancho.">
+                                </a>
+                                <figcaption><small>La misma web a 390 píxeles, sin instalar otra aplicación.</small></figcaption>
+                            </figure>
+                        </div>
+                        <div class="col-lg-7 col-md-12">
+                            <p class="lead text-justify">
+                                En el móvil las opciones del formulario se colocan en varias filas. Puedo añadir la tarea, sacar una foto de
+                                referencia y terminar de escribir las notas en el ordenador. El botón de la luna cambia el tema.
+                            </p>
+                            <p class="lead text-justify">
+                                En <strong>Perfil</strong> se puede cambiar el nombre visible, el avatar y la contraseña. Hay una diferencia
+                                importante entre las dos clases de fotos que permite subir la aplicación:
+                            </p>
+                            <ul class="lead">
+                                <li><strong>Avatar:</strong> es público. Usa una imagen que no te importe compartir.</li>
+                                <li><strong>Adjunto de una tarea:</strong> se guarda en un espacio privado. El enlace de lectura caduca, pero quien lo tenga podrá ver la imagen mientras sea válido.</li>
+                            </ul>
+                            <p class="lead text-justify">
+                                Las capturas usan tareas inventadas. Esta es una demo de mi PFC: no la utilices para guardar documentos
+                                personales ni información sensible.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h2 class="mt-5 mb-3" id="SetupProyecto">5. Cómo arrancar la interfaz en local</h2>
+                    <p class="lead text-justify">
+                        Si quieres tocar React, necesitas Node.js 22, <a href="../nodejs/npm.html">npm</a> y una instancia de
+                        desarrollo con el <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/sql/schema.sql">esquema de Tareas 82</a> instalado. Si aún no tienes
+                        la instancia, empieza por <a href="selfhostingSupabase.html#portainer">los dos stacks de Portainer</a>.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Terminal · preparar la aplicación con las versiones del proyecto</span>
+                        <pre><code>git clone https://github.com/Anthonyx82/SupaOpsDocker.git
 cd SupaOpsDocker/app
 cp .env.example .env.local
 npm ci</code></pre>
-                    <p>Rellena <code>VITE_SUPABASE_URL</code> y <code>VITE_SUPABASE_ANON_KEY</code> en
-                        <code>.env.local</code>. Autoriza en la instancia de desarrollo el origen y las redirecciones de
-                        <code>http://localhost:5173</code>. Arranca con <code>npm run dev</code>. No uses la clave de administrador.</p>
-                    <p>Si aún no tienes un backend, empieza por la <a href="selfhostingSupabase.html">guía de autoalojamiento</a>.</p>
+                    </div>
+                    <p class="lead text-justify">
+                        Rellena <code>VITE_SUPABASE_URL</code> y <code>VITE_SUPABASE_ANON_KEY</code> en <code>.env.local</code>.
+                        Autoriza el origen de Vite y las redirecciones de acceso y recuperación solo en el entorno de desarrollo. No
+                        pongas ninguna clave administrativa en variables que recibe el navegador.
+                    </p>
+                    <div class="code-demo">
+                        <span class="code-demo-title">Terminal · desarrollo y compilación</span>
+                        <pre><code>npm run dev      # http://localhost:5173 si el puerto está libre
+# Detén Vite con Ctrl+C antes de compilar en la misma terminal
+npm run build</code></pre>
+                    </div>
+
+                    <h2 class="mt-5 mb-3" id="balance">6. Lo que faltaba en el proyecto de 2024</h2>
+                    <p class="lead text-justify">
+                        El bloc de notas me servía para enseñar las operaciones básicas. Al retomarlo añadí una forma de comprobar cada
+                        parte del servidor: las fotos para probar Storage, dos pestañas para probar Realtime y el resumen para ejecutar
+                        código en una Edge Function. El PDF, por el contrario, lo genero en el navegador.
+                    </p>
+                    <p class="lead text-justify">
+                        Lo último que di por bueno fue el registro. Los contenedores estaban sanos y el formulario respondía, pero el
+                        correo podía acabar rechazado. Lo cuento con el <a href="selfhostingSupabase.html#correo">recorrido del mensaje
+                        y el fallo de Gmail</a>. Si te interesa más el código, puedes seguir <a href="proyectoPasoaPaso.html">una tarea
+                        desde React hasta PostgreSQL</a> o comparar el enfoque con <a href="../taller/taller.html">Taller 82, mi PFC de
+                        DAW</a>.
+                    </p>
                     <hr>
-                    <nav aria-label="Más sobre Tareas 82"><a href="proyectoPasoaPaso.html">Paso a paso</a> · <a href="selfhostingSupabase.html">Autoalojamiento</a> · <a href="https://tareas.web82.es/">Demo</a> · <a href="https://github.com/Anthonyx82/SupaOpsDocker">GitHub</a></nav>
+                    <nav class="lead text-center" aria-label="Más sobre Tareas 82">
+                        <a href="proyectoPasoaPaso.html">Paso a paso</a> ·
+                        <a href="selfhostingSupabase.html">Autoalojamiento</a> ·
+                        <a href="https://tareas.web82.es/">Demo</a> ·
+                        <a href="https://github.com/Anthonyx82/SupaOpsDocker">GitHub</a> ·
+                        <a href="#indice">Volver al índice</a>
+                    </nav>
                 </div>
             </div>
         </div>
@@ -118,7 +290,7 @@ npm ci</code></pre>
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 col-12">
-                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2025
+                    <p class="copyright-text text-center">Currículum diseñado y producido por Antonio Martin Sosa © 2026
                     </p>
                 </div>
             </div>

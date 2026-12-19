@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="490" viewBox="0 0 900 490" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+  <title id="t">Tablas y relaciones de Tareas 82</title>
+  <desc id="d">Cada cuenta de auth.users tiene un perfil. Sus grupos y tareas guardan su identificador. Una tarea puede no tener grupo. Al borrar un grupo se conserva la tarea. Las imágenes se referencian por ruta.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#475569"/></marker>
+  </defs>
+  <rect width="900" height="490" fill="#f8fafc"/>
+  <g fill="white" stroke-width="2">
+    <rect x="20" y="24" width="218" height="132" rx="10" stroke="#0ea5e9"/>
+    <rect x="20" y="226" width="218" height="172" rx="10" stroke="#6366f1"/>
+    <rect x="345" y="226" width="205" height="172" rx="10" stroke="#6366f1"/>
+    <rect x="650" y="24" width="230" height="374" rx="10" stroke="#16a34a"/>
+  </g>
+  <g stroke="#cbd5e1"><path d="M20 65H238M20 267H238M345 267H550M650 65H880"/></g>
+  <g font-size="17" font-weight="700" fill="#0f172a">
+    <text x="34" y="51">auth.users</text><text x="34" y="253">public.profiles</text>
+    <text x="360" y="253">public.groups</text><text x="665" y="51">public.tasks</text>
+  </g>
+  <g font-family="monospace" font-size="15" fill="#334155">
+    <text x="35" y="91">id · UUID</text><text x="35" y="117">email</text><text x="35" y="143">email_confirmed_at</text>
+    <text x="35" y="295">id · UUID</text><text x="35" y="322">display_name</text>
+    <text x="35" y="349">avatar_path</text><text x="35" y="376">created_at</text>
+    <text x="360" y="295">id · bigint</text><text x="360" y="322">user_id · UUID</text>
+    <text x="360" y="349">name · color</text><text x="360" y="376">created_at</text>
+    <text x="665" y="91">id · bigint</text><text x="665" y="118">user_id · UUID</text>
+    <text x="665" y="145">group_id · opcional</text><text x="665" y="172">title</text>
+    <text x="665" y="199">notes</text><text x="665" y="226">priority · 1, 2, 3</text>
+    <text x="665" y="253">due_date</text><text x="665" y="280">done</text>
+    <text x="665" y="307">image_path</text><text x="665" y="334">created_at</text>
+    <text x="665" y="361">updated_at</text><text x="665" y="388">completed_at</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M129 156V224"/><path d="M238 85H648"/><path d="M238 124H448V224"/>
+    <path d="M550 290H600V140H648"/>
+  </g>
+  <g font-size="15" fill="#475569">
+    <text x="143" y="195">1 perfil</text><text x="332" y="71">1 usuario → muchas tareas</text>
+    <text x="265" y="148">Muchos grupos</text><text x="613" y="250" transform="rotate(-90 613 250)">0 o 1 grupo</text>
+  </g>
+  <rect x="20" y="423" width="860" height="48" rx="10" fill="#eef2ff"/>
+  <text x="450" y="453" text-anchor="middle" fill="#3730a3" font-size="16" font-weight="700">Al borrar un grupo, sus tareas se conservan: group_id pasa a NULL.</text>
+</svg>
