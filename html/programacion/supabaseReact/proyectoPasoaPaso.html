@@ -4,10 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="El proyecto consiste en un bloc de tareas en el cual cada usuario se autentica utilizando un magic link y puede agregar, borrar y marcar como completadas s">
-    <meta name="author" content="">
+    <meta name="description" content="Cómo guarda Tareas 82 las tareas de cada usuario, comparte cambios con Realtime y gestiona imágenes privadas, estadísticas y exportación a PDF.">
+    <meta name="author" content="Antonio Martin Sosa">
 
-    <title>Descripción del proyecto | Antonio Martin Sosa</title>
+    <title>Tareas 82 paso a paso: de React a PostgreSQL | Antonio Martin Sosa</title>
 
     <link rel="stylesheet" href="../../../css/bootstrap.purged.css?v=20261122b">
     <link rel="stylesheet" href="../../../css/unicons.css">
@@ -72,263 +72,46 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-10 col-md-10 mx-auto">
-                    <div class="text-center">
-                        <h2 class="mb-4">Descripción del proyecto</h2>
-                    </div>
-                    <p class="lead text-justify">
-                        El proyecto consiste en un bloc de tareas en el cual cada usuario se autentica utilizando un
-                        magic link y puede agregar, borrar y marcar como completadas sus tareas. Además de poder
-                        agruparlas en grupos de tareas y poder descargar un pdf con todas las tareas de ese grupo,
-                        también se puede agregar una imagen a cada tarea para poder indentificarla.
-                    </p>
-                    <p class="lead text-justify">
-                        El proyecto utiliza las tecnologías: react, supabase, docker, nodejs y npm que son las que hemos
-                        enseñado a
-                        introducirlas en un proyecto
-                    </p>
-                    <div class="text-center">
-                        <h2 class="mb-4">Desarrollo de supabase</h2>
-                    </div>
-                    <p class="lead text-justify">
-                        A la hora de desarrollar con supabase tenemos que conocer como funciona su <a
-                            href="https://github.com/supabase/supabase-js">librería</a> (En este
-                        caso para javascript), en función de lenguaje de programación estes utilizando tendrás que usar
-                        la que corresponda
-                    </p>
-                    <p class="lead text-justify">
-                        La librería de Supabase tiene que ser capaz de gestionar todo un backend con lo que conlleva
-                        (base de datos, autenticación del usuario, lógica, etc.). Para hacer todo esto, utiliza:
-                    </p>
-                    <ul class="lead text-justify">
-                        <li>- <a class="lead" href="https://www.postgresql.org/">PostgreSQL</a> como base de
-                            datos relacional.
-                            PostgreSQL es una base de datos de código abierto y altamente potente y escalable.</li> <br>
-                        <li>- Realtime Postgres. Supabase utiliza la funcionalidad de
-                            notificaciones de PostgreSQL para
-                            proporcionar actualizaciones en tiempo real a través de WebSockets.</li><br>
-                        <li>- <a class="lead" href="https://postgrest.org/">PostgREST</a> como capa de API
-                            REST. PostgREST es una
-                            herramienta que genera una API RESTful sobre una base de datos PostgreSQL, lo que permite
-                            interactuar con la base de datos utilizando peticiones HTTP.</li><br>
-                        <li>- Auth. Supabase utiliza un sistema de autenticación basado en JWT (<a
-                                href="https://jwt.io/">JSON Web Tokens</a>) para autenticar usuarios y gestionar
-                            sesiones de usuario de forma segura.</li><br>
-                        <li>- Storage. Supabase proporciona un servicio de almacenamiento de
-                            archivos, que utiliza
-                            almacenamiento en la nube (como <a class="lead" href="https://aws.amazon.com/s3/">AWS
-                                S3</a>) para
-                            almacenar los archivos de los usuarios.</li><br>
-                        <li>- <a class="lead" href="https://graphql.org/">GraphQL</a>. Supabase ofrece soporte
-                            para GraphQL, lo que
-                            permite a los desarrolladores consultar y manipular los datos utilizando un lenguaje de
-                            consulta flexible y poderoso.</li><br>
-                        <li>- WebSockets. Supabase utiliza WebSockets para proporcionar
-                            funcionalidades en tiempo real,
-                            como notificaciones y actualizaciones automáticas de datos.</li><br>
-                    </ul>
-                    <p class="lead text-justify">
-                        Gracias a estas tecnologías supabase nos proporciana funciones de autenticación del usuario como
-                        puede ser <code class="lead"> supabase.auth.getUser() </code>la cual nos da en JSON toda la
-                        información
-                        acerca del usuario que esta autenticado o <code class="lead"> supabase.auth.signOut() </code>
-                        que nos permite
-                        deslogear al usuario en cualquier contexto
-                    </p>
-                    <p class="lead text-justify">
-                        También podemos utilizar <code class="lead"> supabase.from("tabla") </code> que nos permite
-                        seleccionar
-                        cualquier tabla de la base de datos para poder hacer operaciones crud en ella
-                    </p>
-                    <ul class="lead text-justify">
-                        <li><code class="lead"> supabase.from("tabla").insert() </code></li>
-                        <li><code class="lead"> supabase.from("tabla").update() </code></li>
-                        <li><code class="lead"> supabase.from("tabla").delete() </code></li>
-                        <li><code class="lead"> supabase.from("tabla").select() </code></li>
-                    </ul>
-                    <br>
-                    <p class="lead text-justify">
-                        Por supuesto que podemos hacer comprobaciones a lo hora de hacer update, delete o select
-                        utilizando la función <code class="lead">.eq()</code>
-                    </p>
-                    <p class="lead text-justify">
-                        Y el resultado de la operacion la podemos recoger añadiendo la función <code
-                            class="lead"> .select() </code>
-                        al final de la sentencia. Por ejemplo para añadir una tarea en nuestro proyecto y recoger el
-                        resultado de la operacion haremos lo siguiente:
-                    </p>
-                    <ul class="lead text-justify">
-                        <li><code class="lead">const user = supabase.auth.getUser(); </code></li>
-                        <li><code class="lead"> const { error, data } = await supabase.from("tasks").insert({
-                            name: taskName, 
-                            userid: (await user).data.user.id,
-                        }).select() </code></li>
-                    </ul>
-                    <br>
-                    <p class="lead text-justify">
-                        Como podemos ver se recoje el usuario para hacer el insert de la tarea con su usuario insertado,
-                        y hacemos el insert dentro de la tabla "tasks", y para recoger el resultado y guardar el
-                        <code class="lead">{data, error}</code> de este utilizamos la sentencia <code
-                            class="lead"> .select() </code> al
-                        final
-                    </p>
-                    <p class="lead text-justify">
-                        Por ultimo, a la hora de realizar la subida y descarga de archivos para que se muestren y
-                        eliminarlos en el caso de que la tarea a la que están asociados se borre.
-                    </p>
-                    <p class="lead text-justify">
-                        Para ello utilizamos los buckets los cuales son almacenes de archivos con permisos propios los
-                        cuales nos ayudan a gestionar la subida de archivos. Estos se pueden crear y gestionar desde la
-                        interfaz web de supabase como hemos explicado en el <a
-                            href="supabaseReact.html#SetupProyecto">setup del proyecto</a> pero también podemos hacerlo
-                        desde react utilizando algo así como un "CRUD" pero para buckets:
-                    </p>
-                    <ul class="lead text-justify">
-                        <li><code class="lead"> supabase.storage.createBucket() </code></li>
-                        <li><code class="lead"> supabase.storage.getBucket() </code></li>
-                        <li><code class="lead"> supabase.storage.updateBucket() </code></li>
-                        <li><code class="lead"> supabase.storage.deleteBucket() </code></li>
-                    </ul>
-                    <br>
-                    <p class="lead text-justify">
-                        Obviamente que tenemos más opciones para trabajar con buckets pero no son tan importantes por lo
-                        que os dejo la <a
-                            href="https://supabase.com/docs/reference/javascript/storage-createbucket">referencia</a> a
-                        la documentación por si queréis más información
-                    </p>
-                    <p class="lead text-justify">
-                        Ahora para subir nuestra imagen en nuestro proyecto simplemente tendremos que hacer otro CRUD
-                        muy sencillo y parecido al que hemos hecho antes pero para poder subir, descargar y eliminar
-                        archivos
-                    </p>
-                    <ul class="lead text-justify">
-                        <li><code class="lead"> supabase.storage.from("bucket").upload() </code></li>
-                        <li><code class="lead"> supabase.storage.from("bucket").download() </code></li>
-                        <li><code class="lead"> supabase.storage.from("bucket").remove() </code></li>
-                    </ul>
-                    <br>
-                    <p class="lead text-justify">
-                        Recordemos que tenemos opciones para mover, copiar, listar todos los archivos de un bucket,
-                        etc... pero no son tan importantes y no son tan usadas igualmente puedes ver todas estas
-                        operaciones <a
-                            href="https://supabase.com/docs/reference/javascript/storage-from-upload">aquí</a>
-                    </p>
-                    <p class="lead text-justify">
-                        A la hora de guardar la tarear de la misma forma de la que lo hemos hecho antes, vamos a
-                        insertar la imagenes
-                        tanto la ruta en el campo de la base de datos como el archivo en el bucket, lo que nos quedaria
-                        así:
-                    </p>
-                    <ul class="lead text-justify">
-                        <li><code class="lead">const { data, error } = await supabase.storage</code></li>
-                        <li><code class="lead">.from("tasks")
-                            .upload(<code class="lead">task_images/${image.name}</code>, image);<br>
-                        taskData.image_url = data.path;</code></li>
-                    </ul>
-                    <br>
-                    <p class="lead text-justify">
-                        De esta forma ya sabemos como podemos hacer cualquier operacion realacionada con la base de
-                        datos, subida de archivos y con la autenticación del usuario, si quieres saber más información
-                        puedes encontrar
-                        cualquier cosa sobre supabase en su <a class="lead"
-                            href="https://supabase.com/docs">documentación</a> que
-                        esta muy bien explicada y te será muy sencillo encontrarlo. Por ultimo, es interesante revisar
-                        la <a class="lead" href="https://supabase.com/docs">documentación</a> periodicamente ya que
-                        hacen bastantes
-                        cambios de una version a otra
-                    </p>
-                    <div class="text-center">
-                        <h2 class="mb-4">Desarrollo de React</h2>
-                    </div>
-                    <p class="lead text-justify">
-                        A la hora de desarrollar con React o con cualquier otro lenguale de programación debemos tener
-                        en cuenta las caracteristicas y fundamentos bases del lenguaje y es lo que hemos utilizado para
-                        desarrollar nuestro proyecto, usar funcionalidades basicas e intentar abordarlas todas para que
-                        sirva de ejemplo para desarrollar cualquier otro proyecto.
-                    </p>
-                    <p class="lead text-justify">
-                        Lo primero que tenemos que tener en cuenta es que React no es un lenguaje de programación como
-                        tal si no que es un framework de javascript, por lo que los fundamentos/principios son los
-                        mismos que en javascript ovbiamente no va a ser exactemente iguales pero al final "el que sabe
-                        arreglar una moto sabe arreglar una bici"
-                    </p>
-                    <div class="text-center">
-                        <h3 id="javascript">Como funciona javascript?</h3>
-                    </div>
-                    <p class="lead text-justify">
-                        Entonces, ¿qué es JavaScript? ¿Y cómo funciona? <a
-                            href="https://developer.mozilla.org/es/docs/Web/JavaScript">JavaScript</a> es un lenguaje de
-                        programación
-                        interpretado que se utiliza principalmente para crear contenido dinámico en las páginas web. A
-                        diferencia de <a class="lead" href="../DesarrolloWeb.html#html">HTML</a> y <a
-                            href="../DesarrolloWeb.html#css">CSS</a>, que se utilizan para la estructura y el diseño de
-                        una página, JavaScript permite que los desarrolladores implementen funcionalidades interactivas,
-                        como la manipulación del <a class="lead" href="../DesarrolloWeb.html#dom">DOM</a>, la validación
-                        de
-                        formularios, la creación de gráficos animados y la comunicación asíncrona con servidores a
-                        través de AJAX. JavaScript se ejecuta en el navegador del usuario, lo que significa que puede
-                        responder rápidamente a las acciones del usuario sin necesidad de recargar la página.
-                    </p>
-                    <p class="lead text-justify">
-                        Los fundamentos de JavaScript incluyen variables, operadores, estructuras de control de flujo
-                        (como bucles y condicionales), funciones, y objetos. Una característica distintiva de JavaScript
-                        es su capacidad de trabajar de manera asíncrona, lo que permite que el código continúe
-                        ejecutándose mientras se esperan respuestas de operaciones como llamadas a servidores. Además,
-                        JavaScript soporta la orientación a objetos basada en prototipos, lo que facilita la
-                        reutilización de código y la creación de aplicaciones más complejas y mantenibles.
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>IMPORTANTE:</strong> a la hora de conocer javascript tenemos que tener muy en cuenta <a
-                            href="../nodejs/npm.html">nodejs</a>
-                    </p>
-                    <div class="text-center">
-                        <h3>Como funciona react y se utiliza en el proyecto?</h3>
-                    </div>
-                    <p class="lead text-justify">
-                        Una vez ya sabiendo los fundamentos de JavaScript podemos empezar a utilizar react en nuestro
-                        proyecto. Pongamos un ejemplo
-                    </p>
-                    <p class="lead text-justify">
-                        Una vez declarada nuestra conexión con supabase en react podemos exportar la conexión para poder
-                        utilizar las funciones en cualquier sitio de nuestro proyecto. Entonces simplemente usamos
-                        <code class="lead">export const supabase = createClient(supabaseUrl, supabaseAnonKey)</code> y
-                        ya tenemos la
-                        variable supabase para importarla desde cuaqluier otro sitio para usarla
-                        <code class="lead">import { supabase } from "../supabase/client"</code> esto es la función
-                        principal de react
-                        y se considera un "hook"
-                    </p>
-                    <p class="lead text-justify">
-                        También podemos utilizar estados de <code class="lead">input</code> y demas componentes para
-                        controlarlos muy parecido a como hariamos en kotlin por ejemplo con
-                        <code class="lead">onChange={(e) => setEmail(e.target.value)}</code> podremos recoger el email
-                        del usuario
-                        para autenticarlo
-                    </p>
-                    <p class="lead text-justify">
-                        Otro apartado muy importante de react y que utilizamos en nuestro proyecto es la gestión de
-                        rutas y roles para esto utilizamos la dependencia <a
-                            href="https://www.npmjs.com/package/react-router-dom">react-router-dom</a> que podemos
-                        agregar con <code class="lead">npm install react-router-dom</code> y podremos gestionar las
-                        rutas y roles de
-                        nuestra aplicación, así que en nuestra App.js que es como el main de nuestra aplicación
-                        agregaremos las rutas y en ella indicaremos las paginas que tenemos declarada en nuestra
-                        carpeta/paquete para ser redireccionadas y la aplicación sepa que pagina mostrar en función de
-                        la url. También en la App.js con <code class="lead">navigate</code> (que es otra función de esta
-                        librería)
-                        podremos navegar entre las rutas y así en el caso de que el usuario no este autenticado
-                        hacer que vaya una ruta especifica de esta forma no podra salir de hay hasta que no se
-                        autentifique, de esta forma podemos hacer al gestión de roles de nuestra aplicación.
-                    </p>
-                    <p class="lead text-justify">
-                        A continuacion se ofrece el proyecto en github para poder acceder al código completo
-                    </p>
-                    <div class="text-center">
-                        <a class="lead"
-                            href="https://github.com/Anthonyx82/Anthonyx82.github.io/tree/main/SupabaseReactProyect"
-                            class="btn custom-btn custom-btn-bg custom-btn-link">PROYECTO</a>
-                    </div>
+                    <p>PFC DAM · Actualización de diciembre de 2026</p>
+                    <h1 class="mb-4">Tareas 82 paso a paso: de React a PostgreSQL</h1>
+                    <p class="lead">¿Qué ocurre entre pulsar «Añadir» en <a href="https://tareas.web82.es/">Tareas 82</a> y ver la tarea
+                        aparecer en otro dispositivo? Vamos a seguir el recorrido de una tarea con imagen.</p>
+                    <h2 id="javascript">1. JavaScript y React en el navegador</h2>
+                    <p>JavaScript es el lenguaje que ejecuta el navegador. React permite describir la pantalla mediante
+                        componentes y volver a dibujarla cuando cambian sus datos. En
+                        <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/app/src/components/TaskForm.jsx">TaskForm</a>, el título, la prioridad,
+                        el grupo y la fecha forman el estado del formulario. Al enviarlo, React llama a la función que guarda la tarea.</p>
+                    <h2>2. Identidad y permisos</h2>
+                    <p>Al registrarse se crea un perfil mediante un trigger de PostgreSQL. Auth identifica a la persona
+                        y el cliente adjunta su sesión a las peticiones. La clave pública <code>anon</code> identifica el
+                        proyecto, no concede permisos de administrador.</p>
+                    <p>Las tablas <code>profiles</code>, <code>groups</code> y <code>tasks</code> tienen seguridad por filas.
+                        Por ejemplo, la política de lectura de tareas en el <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/sql/schema.sql">esquema SQL</a> es:</p>
+                    <pre><code>create policy tasks_select on public.tasks
+  for select to authenticated
+  using (user_id = (select auth.uid()));</code></pre>
+                    <p>Al insertar o modificar una tarea también se comprueba que el grupo pertenezca al usuario.
+                        Al borrar el grupo, la referencia se vuelve nula y las tareas se conservan en «Sin grupo».</p>
+                    <h2>3. Imágenes y datos</h2>
+                    <p>El <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/app/src/hooks/useTaskData.js">hook de tareas</a> sube la imagen a
+                        <code>task-images</code> dentro de una carpeta con el identificador del usuario. En PostgreSQL guarda
+                        la ruta, no el fichero ni un enlace permanente. El navegador solicita una URL firmada válida durante
+                        una hora. El límite por imagen es de 5 MiB. Los avatares se guardan aparte, en un espacio público de 2 MiB por archivo.</p>
+                    <h2>4. Cambios en tiempo real</h2>
+                    <p>Al entrar se descargan las tareas y los grupos. Realtime notifica las altas y modificaciones.
+                        Como la misma acción puede llegar por la respuesta HTTP y por WebSocket, la interfaz actualiza la fila
+                        por su identificador en lugar de duplicarla. Al borrar, retira de la lista el identificador recibido.</p>
+                    <h2>5. Estadísticas, resumen y PDF</h2>
+                    <p>La función SQL <code>task_stats()</code> calcula el progreso con los permisos del usuario.
+                        La <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/volumes/functions/resumen/index.ts">Edge Function de resumen</a>
+                        usa su sesión y ordena hasta 200 pendientes por fecha para destacar las próximas cinco.
+                        El botón PDF carga jsPDF en ese momento y genera el documento en el dispositivo.</p>
+                    <p>Prueba a abrir la aplicación con otra cuenta en una ventana privada. Debe empezar sin las tareas de la anterior.</p>
+                    <hr>
+                    <nav aria-label="Más sobre Tareas 82"><a href="supabaseReact.html">Proyecto</a> · <a href="selfhostingSupabase.html">Autoalojamiento</a> · <a href="https://tareas.web82.es/">Demo</a> · <a href="https://github.com/Anthonyx82/SupaOpsDocker">GitHub</a></nav>
                 </div>
             </div>
+        </div>
     </section>
   </main>
 

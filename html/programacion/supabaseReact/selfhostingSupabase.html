@@ -4,10 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Como ya hemos indicado supabase es de código abierto por lo que cualquiera puede descargar el código y correrlo en su equipo de forma autonoma. Esto es lo ">
-    <meta name="author" content="">
+    <meta name="description" content="Guía de Tareas 82: dos stacks de Portainer desde Git, Traefik con HTTPS, PostgreSQL, SMTP propio y plantillas de Supabase Auth en español.">
+    <meta name="author" content="Antonio Martin Sosa">
 
-    <title>Self-hosting Supabase | Antonio Martin Sosa</title>
+    <title>Supabase autoalojado con Portainer y Traefik | Antonio Martin Sosa</title>
 
     <link rel="stylesheet" href="../../../css/bootstrap.purged.css?v=20261122b">
     <link rel="stylesheet" href="../../../css/unicons.css">
@@ -72,120 +72,56 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-10 col-md-10 mx-auto">
-                    <div class="text-center">
-                        <h2 class="mb-4">Self-hosting Supabase</h2>
-                    </div>
-                    <p class="lead text-justify">
-                        Como ya hemos indicado supabase es de código abierto por lo que cualquiera puede descargar el
-                        código y correrlo en su equipo de forma autonoma. Esto es lo que vamos a hacer y es algo muy
-                        simple.
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 1: </strong> Vamos a clonar el repositorio de git de supabase y vamos a traer todas
-                        las imagenes de docker hub
-                        <br>
-                        <code class="lead">
-                            #Clonar<br>
-                            git clone --depth 1 https://github.com/supabase/supabase<br><br>
-                            
-                            #Ir al código<br>
-                            cd supabase/docker<br><br>
-                            
-                            #Copiamos la config por defecto<br>
-                            cp .env.example .env<br><br>
-                            
-                            #Traemos imagenes de docker<br>
-                            docker compose pull<br><br>
-                            
-                            #Arrancamos los contenedores<br>
-                            docker compose up -d<br>
-                        </code>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 2: </strong> Ahora nos conectaremos utilizando cualquier navegador a la direccion
-                        del dashboard que por defecto es: <code class="lead">http://localhost:8000</code> y con el
-                        usuario-contraseña por defecto
-                    <ul class="lead text-justify">
-                        <li>Username: <code class="lead">supabase</code></li>
-                        <li>Password: <code class="lead">this_password_is_insecure_and_should_be_updated</code></li>
+                    <p>PFC DAM · Actualización de diciembre de 2026</p>
+                    <h1 class="mb-4">Supabase autoalojado con Portainer y Traefik</h1>
+                    <p class="lead">La primera versión se quedó a medias al llegar al correo de autenticación.
+                        Hoy puedo separar la web, la API y el envío SMTP. Para reproducir el despliegue he publicado
+                        <a href="https://github.com/Anthonyx82/SupaOpsDocker">SupaOpsDocker</a>, basado en la versión <code>self-hosted/v0.8.6</code> de Supabase.</p>
+                    <h2>1. Dos dominios, dos rutas de entrada</h2>
+                    <p>Los dos nombres DNS apuntan a mi proxy inverso. Traefik termina HTTPS y selecciona un servicio según el nombre:</p>
+                    <ul>
+                        <li><strong>tareas.web82.es</strong> → nginx. Sirve React, las rutas de la aplicación y la configuración pública.</li>
+                        <li><strong>supabase.web82.es</strong> → Envoy. Distribuye las peticiones entre Auth, PostgREST,
+                            Storage, Realtime, Edge Functions y el acceso administrativo a Studio.</li>
                     </ul>
-                    <br>
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/0.1.jpg" alt="Captura de pantalla paso 1"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 3: </strong> Ahora mismo ya tendremos acceso a nuestro propio supabase pero vamos a
-                        cambiar la contraseña para no usar la contraseña por defecto ya que es insegura. Para ello,
-                        tenemos que editar el archivo .env que anterior mente hemos usado en el paso 1 y cambiar los
-                        valores
-                    <ul class="lead text-justify">
-                        <li><code class="lead">DASHBOARD_USERNAME: </code></li>
-                        <li><code class="lead">DASHBOARD_PASSWORD: </code></li>
-                    </ul><br>
-                    <p class="lead text-justify">
-                        Una vez cambiada la contraseña, reiniciamos todos los contenedores de supabase y hemos terminado
-                        <br>
-                        <br>
-                        <code class="lead">
-                            # Parar contenedores<br>
-                            docker compose down<br>
-
-                            # Encender contenedores<br>
-                            docker compose up -d<br>
-                        </code>
-                    </p>
-                    <p class="lead text-justify">
-                        NOTA: tener en cuenta que antes de empezar a trabajar en nuestro proyecto tenemos que asignar
-                        un token de seguridad para la api y demas servicios, para ello vamos a editar el archivo .env
-                        que
-                        hemos usado en el paso número 3 y cambiaremos las siguientes variables:<br>
-                        <br>
-                        <code class="lead">
-                            JWT_SECRET<br>
-                            ANON_KEY<br>
-                            SERVICE_ROLE_KEY<br>
-                        </code>
-                        <br>
-                        El valor de estas variables va a ser el generado en la documentación oficial donde explican como
-                        <a target="_blank" rel="noopener noreferrer"
-                            href="https://supabase.com/docs/guides/self-hosting/docker#securing-your-services">
-                            autohostear nuestro propio supabase</a> tendremos que escribir nosotros un JWT secreto y
-                        darle a generate JWT
-                        tanto para crear una anon key como una service key como esto es algo privado no puedo enseñarlo
-                        pero
-                        siguiendo los pasos es muy sencillo conseguirlo
-                        <br>
-                        <br>
-                        <img src="../../../images/project/supabseReact/0.2.jpg" alt="Captura de pantalla paso 2"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                        <br>
-                        <br>
-                        <img src="../../../images/project/supabseReact/0.3.jpg" alt="Captura de pantalla paso 2"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                        <br>
-                        <br>
-                        Por ultimo reiniciamos el servidor con el comando indicado en el paso 3 y ya lo tenemos
-                        configurado
-                    </p>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>IMPORTANTE: </strong>Normalmente siempre se recomienda leer la documentación oficial
-                        este caso no es que se recomiende sino que es practicamente obligatorio devido a la buenisima
-                        claridad y sencillez de la documentación de supabase, <a rel="noopener noreferrer"
-                            href="https://supabase.com/docs/guides/self-hosting"> pulsa
-                            aquí</a> y podrás ver la documentación sobre cómo puedes autohostear supabase
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>NOTA: </strong>Supabase nos ofrece la posibilidad de enviar correos a nuestros usuarios
-                        por ejemplo correos de autenticación como magic link o de confirmacion como 2fa, pero para que
-                        esto funcione necesitamos de un servidor smtp propio o externo y también disponer de un dns
-                        propio o externo, en cualquier caso dejo <a rel="noopener noreferrer"
-                            href="../../SysAdmin/SMTP&DNS/smtp&dns.html"> más información
-                            aquí</a> ya que es interesante conocer esto si queremos que esta caracteristica de supabase
-                        funcione
-                    </p>
+                    <p>El navegador no necesita acceder al puerto de PostgreSQL. En Docker, Traefik utiliza la red externa
+                        <code>web</code>, el punto de entrada <code>websecure</code> y el resolver de certificados <code>myresolver</code>.
+                        Si usas otros nombres, ajusta las etiquetas de ambos Compose.</p>
+                    <h2>2. Preparar el host</h2>
+                    <pre><code>git clone https://github.com/Anthonyx82/SupaOpsDocker.git /mnt/raid0/supabase
+cd /mnt/raid0/supabase
+python3 scripts/generate-secrets.py</code></pre>
+                    <p>El script crea un archivo privado <code>.env</code>. Define la ruta absoluta <code>SUPA_DIR</code>,
+                        los dominios, la URL de la API, el origen CORS, las redirecciones permitidas y los valores SMTP siguiendo
+                        <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/.env.example">la plantilla</a>. No subas el archivo real ni regeneres las claves al actualizar.</p>
+                    <h2>3. Desplegar desde Git en Portainer</h2>
+                    <p>Uso dos stacks desde la rama <code>main</code> del mismo repositorio. Así puedo cambiar React sin reiniciar la base de datos.</p>
+                    <ol>
+                        <li><strong>supabase</strong>: selecciona <code>docker-compose.yml</code> e importa las variables privadas.
+                            El clon del host proporciona los montajes persistentes. Espera a que los diez servicios estén sanos.</li>
+                        <li>Instala las tablas, políticas, buckets y publicación de Realtime en el host:</li>
+                    </ol>
+                    <pre><code>docker exec -i supabase-db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -1 &lt; sql/schema.sql</code></pre>
+                    <p>Después crea <strong>tareas</strong> desde <code>app/docker-compose.yml</code>. Solo necesita
+                        <code>APP_DOMAIN</code>, <code>SUPABASE_PUBLIC_URL</code> y <code>ANON_KEY</code>.
+                        La clave <code>service_role</code> nunca debe llegar al navegador.</p>
+                    <h2>4. El correo que faltaba</h2>
+                    <p>Auth lee las <a href="https://github.com/Anthonyx82/SupaOpsDocker/tree/main/app/email">plantillas en español</a> desde
+                        <code>http://tareas-app/email/</code> por la red Docker. Luego envía el mensaje mediante SMTP autenticado
+                        en el puerto 587. El enlace vuelve a Auth y, tras la verificación, redirige a la aplicación.
+                        Para recuperar la contraseña está autorizada la ruta <code>/reset</code>.</p>
+                    <p>Los registros MX indican dónde se recibe el correo de un dominio. No sustituyen al servidor SMTP
+                        de envío. Si no llega el mensaje, comprueba los registros de Auth, el acceso a las plantillas,
+                        la cola SMTP y la entrega en el buzón antes de dar por buena la respuesta de la API.</p>
+                    <h2>5. Validar y actualizar</h2>
+                    <p>Comprueba <a href="https://tareas.web82.es/healthz">la salud de nginx</a> y después prueba una cuenta nueva,
+                        una tarea con imagen y el resumen en la aplicación. Antes de actualizar, respalda PostgreSQL,
+                        Storage y los secretos por separado. Sincroniza el clon del host y usa «Pull and redeploy»
+                        únicamente en el stack que ha cambiado.</p>
+                    <p><a href="https://github.com/Anthonyx82/SupaOpsDocker#primera-instalación-con-portainer">Instrucciones del repositorio</a> ·
+                        <a href="https://supabase.com/docs/guides/self-hosting/docker">Documentación oficial de Supabase</a></p>
+                    <hr>
+                    <nav aria-label="Más sobre Tareas 82"><a href="supabaseReact.html">Proyecto</a> · <a href="proyectoPasoaPaso.html">Paso a paso</a> · <a href="https://tareas.web82.es/">Demo</a> · <a href="https://github.com/Anthonyx82/SupaOpsDocker">GitHub</a></nav>
                 </div>
             </div>
         </div>

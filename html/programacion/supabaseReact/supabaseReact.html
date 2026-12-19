@@ -4,10 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Supabase es una plataforma de código abierto que ofrece una solución integral para el desarrollo de aplicaciones web y móviles, proporcionando una base de ">
-    <meta name="author" content="">
+    <meta name="description" content="Mi proyecto final de DAM: un gestor de tareas con React, PostgreSQL, correo y sincronización en tiempo real en un Supabase autoalojado.">
+    <meta name="author" content="Antonio Martin Sosa">
 
-    <title>Supabase | Antonio Martin Sosa</title>
+    <title>Tareas 82: React y Supabase | Antonio Martin Sosa</title>
 
     <link rel="stylesheet" href="../../../css/bootstrap.purged.css?v=20261122b">
     <link rel="stylesheet" href="../../../css/unicons.css">
@@ -72,220 +72,41 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-10 col-md-10 mx-auto">
-                    <div class="text-center">
-                        <h2 class="mb-4">Supabase</h2>
-                    </div>
-                    <p class="lead text-justify">
-
-                        <a class="lead" href="https://supabase.com/" target="_blank"
-                            rel="noopener noreferrer">Supabase</a> es una
-                        plataforma de código abierto que ofrece una solución integral para el desarrollo
-                        de aplicaciones web y móviles, proporcionando una base de datos <a
-                            href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer">PostgreSQL</a>
-                        escalable y segura, así como herramientas para la autenticación de usuarios, almacenamiento de
-                        archivos y API RESTful. Con un enfoque en la facilidad de uso y la flexibilidad, Supabase
-                        permite a los desarrolladores crear aplicaciones potentes de manera rápida y eficiente,
-                        aprovechando tecnologías modernas y estándares abiertos.
-                    </p>
-                    <p class="lead text-justify">
-                        Gracias a esto podemos crear aplicaciones web sin necesidad de un backend y tan solo con un
-                        frontend. Esto sistema fue desarrollado por primera vez en 2011 por <a
-                            href="https://firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase</a>
-                        cumpliendo la misma función pero siendo de pago y privativo, todo lo contrario a supabase que
-                        es de código abierto (aunque ambas ofrecen versiones de pago y gratuitas más simples).
-                    </p>
-                    <div class="text-center">
-                        <h2 class="mb-4">React</h2>
-                    </div>
-                    <p class="lead text-justify">
-                        <a class="lead" href="https://es.reactjs.org/" target="_blank"
-                            rel="noopener noreferrer">React</a> es una
-                        biblioteca de <a class="lead" href="proyectoPasoaPaso.html#javascript">JavaScript</a> de código
-                        abierto
-                        utilizada para construir
-                        interfaces de usuario (UI) interactivas y eficientes para aplicaciones web y móviles.
-                        Desarrollado por <a class="lead" href="https://www.facebook.com/" target="_blank"
-                            rel="noopener noreferrer">Facebook</a>,React permite a los desarrolladores crear componentes
-                        reutilizables que representandiferentes partes de una interfaz de usuario. Utiliza un paradigma
-                        de programación declarativa,lo que significa que los desarrolladores describen cómo debería ser
-                        la interfaz de usuario enfunción del estado de la aplicación, y React se encarga de actualizar
-                        la interfaz de usuario demanera eficiente cuando cambia el estado. React utiliza un enfoque
-                        basado en componentes y emplea el concepto de un árbol de componentes para representar la
-                        interfaz de usuario, lo quefacilita la creación y mantenimiento de aplicaciones complejas.
-                    </p>
-                    <div class="text-center">
-                        <h2 id="SetupProyecto" class="mb-4">Supabase y React 🤝</h2>
-                    </div>
-                    <p class="lead text-justify">
-                        Lo que vamos a hacer es utilizar supabase para tener un backend que vamos a poder utilziar con
-                        un frontend en react. Recuerda que podemos usar supabase autohosteandolo nosotros
-                        mismos o desde la pagina web oficial dependiendo de los servidores de supabase, en mi caso lo
-                        autohosteare pero si tu no quieres hacerlo el proceso es el mismo solo que nos ahorramos esta
-                        parte.
-                        Si te interesa saber cómo autohostearlo aquí te dejo <a class="lead"
-                            href="selfhostingSupabase.html" target="_blank" rel="noopener noreferrer"> más información
-                        </a>
-                    </p>
-                    <p class="lead text-justify">
-                        A continuacion vamos a explicar como realizar el setup de nuestro proyecto con react y supabase.
-                        Al
-                        final para todos aquellos que quieran aprender como realizar un proyecto con funcionalidades
-                        reales y
-                        completas podrán encontrar más información sobre cómo hacerlo paso a paso
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 1: </strong> Creamos y configuramos el proyecto de supabase pulsando en "Start your
-                        proyect"
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/1.jpg" alt="Captura de pantalla paso 1"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 2: </strong> Ponemos nombre y una contraseña para la base de datos
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/2.jpg" alt="Captura de pantalla paso 2"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 3: </strong> Vamos al apartado de "Table editor" y vamos a crear una tabla de
-                        tareas donde se almacenaran las tareas del usuario, la crearemos con los campos id, created_at
-                        name y done. Con estos campos se almacenaran las tareas de cada usuario. Podemos elegir el tipo
-                        de campo y si será un campo nullable o no
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/3.jpg" alt="Captura de pantalla paso 3"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    <br>
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/3.1.jpg" alt="Captura de pantalla paso 3-1"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 4: </strong> No necesitamos crear una tabla de usuario porque de eso ya se encarga
-                        supabase de forma automática
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/4.jpg" alt="Captura de pantalla paso 4"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 5: </strong> Vamos a crear ahora un bucket donde vamos a almacenar los archivos y
-                        dentro crearemos una carpeta para guardar hay los archivos, en este caso solo permitiremos que
-                        solo se puedan subir imagenes de cualquier tipo
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/5.jpg" alt="Captura de pantalla paso 5"
-                            style="max-width: 100%; height: auto;">
-                    </div>
-                    <br>
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/6.jpg" alt="Captura de pantalla paso 6"
-                            style="max-width: 100%; height: auto;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 6: </strong> Agregamos los permisos necesarios al bucket para que todo funcione sin
-                        problemas, y solo los usuarios autenticados podrás acceder al bucket
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/7.jpg" alt="Captura de pantalla paso 7"
-                            style="max-width: 100%; height: auto;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 7: </strong> Agregamos la tabla de grupos y el campo a con la clave foranea a la
-                        tabla task
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/8.png" alt="Captura de pantalla paso 8"
-                            style="max-width: 100%; height: auto;">
-                    </div>
-                    <br>
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/8.1.png" alt="Captura de pantalla paso 8-1"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 8: </strong> Con esto ya terminamos el setup por supabase así que vamos a crear el
-                        proyecto de react con el comando:
-                        <code class="lead">npx create-react-app Supabase-React</code>
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/9.jpg" alt="Captura de pantalla paso 9"
-                            style="max-width: 100%; height: auto;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 9: </strong> Añadiremos la <a class="lead"
-                            href="https://github.com/supabase/supabase-js" target="_blank"
-                            rel="noopener noreferrer">librería de supabase</a> a nuestro proyecto
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/10.png" alt="Captura de pantalla paso 10"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 10: </strong> Vamos a borrar todos los archivos de la carpeta src para quedarnos
-                        solo
-                        con lo que se ven en la captura, ya que estos son archivos predeterminados que no nos hacen
-                        falta,
-                        Y en el archivo App.js vamos a hacer un hola mundo
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/11.png" alt="Captura de pantalla paso 11"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 11: </strong> Vamos a crear una carpeta que se va a encargar de llevar a cabo
-                        todas las operaciones del backend y lo primero que vamos a hacer va ser configurar la librería
-                        de supabase
-                        Para esto primero vamos a crear el siguiente archivo donde importaremos la librería de supabase
-                        y declararemos la conexión
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/12.png" alt="Captura de pantalla paso 12"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 12: </strong> Para declarar una conexión segura vamos a utilizar un fichero .env
-                        que nos ayude a mantener seguras las credenciales de la conexión
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/13.png" alt="Captura de pantalla paso 13"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 13: </strong> Usamos las variables de entorno que hemos creado para declarar la
-                        conexión
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/14.png" alt="Captura de pantalla paso 14"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        <strong>Paso 14: </strong> Ahora vamos a ejecutar el proyecto, importante tener instalador el
-                        paquete de ejecucion de scripts
-                        que lo instalaremos con el comando
-                        <code class="lead">npm install react-scripts</code>
-                        Y con el comando <code class="lead">npm start lo ejecutaremos</code>
-                    <div class="text-center">
-                        <img src="../../../images/project/supabseReact/15.png" alt="Captura de pantalla paso 15"
-                            style="max-width: 100%; height: auto; display: inline-block;">
-                    </div>
-                    </p>
-                    <p class="lead text-justify">
-                        Con esto ya habriamos terminado el setup de nuestro proyecto y para todos aquellos que aun
-                        quieran
-                        seguir aprendiendo sobre react y supabase vamos a pasar a documentar un proyecto que hemos
-                        realizado
-                        sobre un block de tareas donde podrás aprender operaciones crud, autenticación, y mucho más
-                        sobre estas tecnologías
-                    </p>
-                    <div class="text-center">
-                        <a class="lead" href="proyectoPasoaPaso.html"
-                            class="btn custom-btn custom-btn-bg custom-btn-link">¡Proyecto!</a>
-                    </div>
+                    <p>PFC DAM · Actualización de diciembre de 2026</p>
+                    <h1 class="mb-4">Tareas 82: React y Supabase</h1>
+                    <p class="lead">En mi proyecto final de DAM quería resolver una pregunta: ¿puedo registrar a un usuario,
+                        enviarle un enlace y sincronizar sus tareas sin depender de una instancia de Supabase en la nube?
+                        En 2024 hice la primera versión del bloc de tareas. En diciembre de 2026 retomé el proyecto con
+                        dominio y correo propios. La nueva versión se llama <strong>Tareas 82</strong>.</p>
+                    <p><a href="https://tareas.web82.es/">Abrir Tareas 82</a> · <a href="https://github.com/Anthonyx82/SupaOpsDocker">Descargar el código en GitHub</a></p>
+                    <h2>Una prueba en dos pestañas</h2>
+                    <ol>
+                        <li>Elige <strong>Crear cuenta</strong> y confirma el correo. También puedes pedir un enlace mágico.</li>
+                        <li>Crea el grupo «DAM» y añade la tarea «Preparar la presentación». Ponle prioridad alta y fecha de hoy.</li>
+                        <li>Abre otra pestaña con la misma cuenta y marca la tarea como hecha. Comprueba cómo cambia la lista
+                            de pendientes y la barra de progreso en la primera pestaña, sin tener que actualizarla.</li>
+                        <li>Selecciona «Hechas» y descarga el PDF. Contiene la lista filtrada, no todas tus tareas.</li>
+                    </ol>
+                    <p>Es una demo: utiliza datos de prueba. Las imágenes de tareas son privadas; las fotos de perfil son públicas.</p>
+                    <h2>Qué hace cada parte</h2>
+                    <p>React dibuja la interfaz. Vite la compila y nginx sirve los archivos. El navegador utiliza el cliente
+                        de Supabase para hablar con la API a través de Traefik y Envoy. No abre una conexión directa a PostgreSQL.</p>
+                    <p>Auth gestiona las sesiones, PostgREST ofrece una API sobre las tablas, Storage guarda las imágenes
+                        y Realtime comunica los cambios por WebSocket. Una función SQL calcula los contadores y una
+                        Edge Function prepara el resumen. La base de datos decide qué filas puede consultar cada cuenta.</p>
+                    <h2 id="SetupProyecto">Cómo empezar con el código</h2>
+                    <p>Para trabajar con la interfaz necesitas Node 22 y una instancia de desarrollo con el
+                        <a href="https://github.com/Anthonyx82/SupaOpsDocker/blob/main/sql/schema.sql">esquema de Tareas 82</a> instalado.</p>
+                    <pre><code>git clone https://github.com/Anthonyx82/SupaOpsDocker.git
+cd SupaOpsDocker/app
+cp .env.example .env.local
+npm ci</code></pre>
+                    <p>Rellena <code>VITE_SUPABASE_URL</code> y <code>VITE_SUPABASE_ANON_KEY</code> en
+                        <code>.env.local</code>. Autoriza en la instancia de desarrollo el origen y las redirecciones de
+                        <code>http://localhost:5173</code>. Arranca con <code>npm run dev</code>. No uses la clave de administrador.</p>
+                    <p>Si aún no tienes un backend, empieza por la <a href="selfhostingSupabase.html">guía de autoalojamiento</a>.</p>
+                    <hr>
+                    <nav aria-label="Más sobre Tareas 82"><a href="proyectoPasoaPaso.html">Paso a paso</a> · <a href="selfhostingSupabase.html">Autoalojamiento</a> · <a href="https://tareas.web82.es/">Demo</a> · <a href="https://github.com/Anthonyx82/SupaOpsDocker">GitHub</a></nav>
                 </div>
             </div>
         </div>
